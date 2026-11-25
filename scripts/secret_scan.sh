@@ -7,7 +7,7 @@ set -eu
 MODE="${1:-staged}"
 
 # Real-looking keys only, so the fake examples in .env.example and the docs don't trip it.
-PATTERN='nvapi-[A-Za-z0-9_-]{20,}|tvly-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}'
+PATTERN='xpl_[A-Za-z0-9]{24,}|nvapi-[A-Za-z0-9_-]{20,}|tvly-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}'
 
 if command -v gitleaks >/dev/null 2>&1; then
   if [ "$MODE" = "--history" ]; then

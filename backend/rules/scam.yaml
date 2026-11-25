@@ -1,0 +1,38 @@
+version: "1"
+rows:
+  red_flags:
+    value:
+      - key: guaranteed_result
+        patterns: ["guarantee", "guaranteed", "100% approval", "100 % approval", "sure approval", "garantizad", "garantía", "garanti", "গ্যারান্টি", "مضمون", "نضمن"]
+        reason: "Promises a guaranteed result. No one can guarantee an immigration outcome."
+        source: https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams
+      - key: odd_payment
+        patterns: ["zelle", "gift card", "giftcard", "tarjeta de regalo", "cash app", "cashapp", "venmo", "western union", "bitcoin", "crypto", "itunes", "google play card", "kat kado", "গিফট কার্ড", "بطاقة هدايا"]
+        reason: "Asks for payment by Zelle, gift card or a payment app. USCIS and ICE never take fees this way."
+        source: https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams
+      - key: agency_on_messaging
+        patterns: ["whatsapp", "telegram", "signal", "imo", "facebook messenger"]
+        agency_words: ["ice", "uscis", "immigration", "inmigración", "imigrasyon", "ইমিগ্রেশন", "الهجرة", "officer", "agent", "agente", "oficial"]
+        reason: "Someone claims to be a government agency on WhatsApp or another chat app. Agencies don't contact people this way about cases."
+        source: https://www.propublica.org/article/trump-immigration-scams-complaints-doubled-ice
+      - key: threat
+        patterns: ["arrest", "arrested", "deport you", "deported today", "within 24 hours", "within 2 hours", "last chance", "arrestar", "deportar", "arete", "depòte", "গ্রেপ্তার", "ترحيلك", "اعتقال"]
+        reason: "Uses threats or a short deadline to scare you into paying."
+        source: https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams
+      - key: notario
+        patterns: ["notario", "notary public can", "immigration consultant", "consultor de inmigración"]
+        reason: "Offers legal help from a notario or consultant. Only lawyers and accredited representatives may give immigration legal advice."
+        source: https://consumer.ftc.gov/articles/notario-fraud
+    source_url: https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/common-scams
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  official_listings:
+    value:
+      - {name: "EOIR recognized organizations and accredited representatives roster", url: "https://www.justice.gov/eoir/recognition-accreditation-roster-reports"}
+      - {name: "EOIR list of pro bono legal service providers", url: "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers"}
+      - {name: "New York attorney search (Unified Court System)", url: "https://iapps.courts.state.ny.us/attorneyservices/search"}
+    source_url: https://www.justice.gov/eoir/recognition-accreditation-roster-reports
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

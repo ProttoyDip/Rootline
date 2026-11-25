@@ -1,0 +1,46 @@
+version: "1"
+rows:
+  test_rules:
+    value: {bank_size: 128, asked: 20, pass_at: 12, fail_at_wrong: 9}
+    source_url: https://www.federalregister.gov/documents/2025/09/18/2025-18050/notice-of-implementation-of-2025-naturalization-civics-test
+    effective_from: 2025-10-20
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  naturalization:
+    value: {years_lpr: 5, years_lpr_married_citizen: 3, early_filing_days: 90, long_trip_days: 180}
+    source_url: https://www.uscis.gov/citizenship/learn-about-citizenship/citizenship-and-naturalization
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  practice_questions:
+    # A practice subset with stable answers. Not the full 128-question bank.
+    value:
+      - {id: q1, q: "What is the supreme law of the land?", a: ["constitution", "the constitution"]}
+      - {id: q2, q: "How many U.S. senators are there?", a: ["100", "one hundred"]}
+      - {id: q3, q: "We elect a U.S. senator for how many years?", a: ["6", "six"]}
+      - {id: q4, q: "Who is the Commander in Chief of the U.S. military?", a: ["president", "the president"]}
+      - {id: q5, q: "How many justices are on the Supreme Court?", a: ["9", "nine"]}
+      - {id: q6, q: "What is the capital of the United States?", a: ["washington", "washington dc", "washington, d.c.", "washington d.c."]}
+      - {id: q7, q: "When do we celebrate Independence Day?", a: ["july 4", "july 4th", "4th of july", "fourth of july"]}
+      - {id: q8, q: "Who wrote the Declaration of Independence?", a: ["thomas jefferson", "jefferson"]}
+      - {id: q9, q: "What ocean is on the East Coast of the United States?", a: ["atlantic", "atlantic ocean"]}
+      - {id: q10, q: "What ocean is on the West Coast of the United States?", a: ["pacific", "pacific ocean"]}
+      - {id: q11, q: "Who was the first President?", a: ["george washington", "washington"]}
+      - {id: q12, q: "What do we call the first ten amendments to the Constitution?", a: ["bill of rights", "the bill of rights"]}
+      - {id: q13, q: "How many amendments does the Constitution have?", a: ["27", "twenty-seven", "twenty seven"]}
+      - {id: q14, q: "Who was President during the Civil War?", a: ["abraham lincoln", "lincoln"]}
+      - {id: q15, q: "In what month do we vote for President?", a: ["november"]}
+      - {id: q16, q: "We elect a President for how many years?", a: ["4", "four"]}
+      - {id: q17, q: "What are the two major political parties in the United States?", a: ["democratic and republican", "republican and democratic", "democrats and republicans"]}
+      - {id: q18, q: "What is the name of the national anthem?", a: ["the star-spangled banner", "star-spangled banner", "star spangled banner"]}
+      - {id: q19, q: "How many voting members are in the House of Representatives?", a: ["435", "four hundred thirty-five"]}
+      - {id: q20, q: "Name one branch or part of the government.", a: ["congress", "legislative", "president", "executive", "the courts", "judicial", "courts"]}
+      - {id: q21, q: "What stops one branch of government from becoming too powerful?", a: ["checks and balances", "separation of powers"]}
+      - {id: q22, q: "What did Susan B. Anthony do?", a: ["fought for women's rights", "women's rights", "civil rights", "fought for civil rights"]}
+      - {id: q23, q: "What is one right in the First Amendment?", a: ["speech", "religion", "assembly", "press", "petition the government", "freedom of speech"]}
+      - {id: q24, q: "What is the capital of New York State?", a: ["albany"]}
+      - {id: q25, q: "Name one U.S. territory.", a: ["puerto rico", "guam", "u.s. virgin islands", "american samoa", "northern mariana islands"]}
+    source_url: https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test
+    effective_from: 2025-10-20
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

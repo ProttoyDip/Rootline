@@ -1,0 +1,88 @@
+version: "1"
+rows:
+  plan.NY:
+    value:
+      state_name: New York
+      steps:
+        - {key: contacts, label: "Choose two emergency contacts who can act fast"}
+        - {key: caregiver, label: "Name a caregiver for your children"}
+        - {key: legal_form, label: "Sign a Designation of Person in Parental Relation (New York General Obligations Law 5-1551) so the caregiver can deal with school and doctors", url: "https://www.nycourts.gov/courthelp/"}
+        - {key: standby_guardian, label: "Ask your representative about a standby guardian (New York Surrogate's Court Procedure Act 1726)", url: "https://www.nycourts.gov/courthelp/"}
+        - {key: documents, label: "Put copies of passports, birth certificates and your A-number in one safe place"}
+        - {key: school_pickup, label: "Add the caregiver to each child's school pickup list"}
+    source_url: https://www.nycourts.gov/courthelp/
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  plan.NJ:
+    value:
+      state_name: New Jersey
+      steps:
+        - {key: contacts, label: "Choose two emergency contacts who can act fast"}
+        - {key: caregiver, label: "Name a caregiver for your children"}
+        - {key: legal_form, label: "Ask your representative about a power of attorney for your children's care in New Jersey", url: "https://www.njcourts.gov/self-help"}
+        - {key: standby_guardian, label: "Ask your representative about standby guardianship in New Jersey (N.J.S.A. 3B:12-67)", url: "https://www.njcourts.gov/self-help"}
+        - {key: documents, label: "Put copies of passports, birth certificates and your A-number in one safe place"}
+        - {key: school_pickup, label: "Add the caregiver to each child's school pickup list"}
+    source_url: https://www.njcourts.gov/self-help
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  school.nudge:
+    value: {missed_days: 3, max_nudges_per_streak: 1}
+    source_url: https://www.the74million.org/article/as-ice-actions-ramp-up-study-cites-81k-lost-school-days-after-california-raids/
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  benefits.NY:
+    # Per-person screening, never a decision. Every result also routes to a representative.
+    value:
+      SNAP:
+        us_citizen: likely_eligible
+        lpr: ask_representative
+        asylee_or_refugee: likely_eligible
+        asylum_pending: likely_not_eligible
+        other: ask_representative
+      Medicaid/CHIP:
+        us_citizen: likely_eligible
+        lpr: ask_representative
+        asylee_or_refugee: likely_eligible
+        asylum_pending: ask_representative
+        other: ask_representative
+      WIC:
+        rule: "Women who are pregnant or recently gave birth, and children under 5. No immigration status rule."
+        child_max_age: 4
+    source_url: https://www.fns.usda.gov/snap/recipient/eligibility/non-citizen
+    sources:
+      SNAP: https://www.fns.usda.gov/snap/recipient/eligibility/non-citizen
+      Medicaid/CHIP: https://www.health.ny.gov/health_care/medicaid/
+      WIC: https://www.fns.usda.gov/wic/wic-eligibility-requirements
+    effective_from: 2026-01-01
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
+  credentials:
+    value:
+      goals:
+        licensed_engineer:
+          evaluation: course_by_course
+          why: "Engineering licensing boards review each course, so a course-by-course evaluation is needed."
+          licence_steps:
+            - "Have your degree evaluated course by course by an approved evaluator"
+            - "Pass the Fundamentals of Engineering (FE) exam (NCEES)"
+            - "Work under a licensed engineer for the required years"
+            - "Pass the Principles and Practice of Engineering (PE) exam"
+            - "Apply to the New York State Education Department, Office of the Professions"
+          licence_url: https://www.op.nysed.gov/professions/professional-engineering
+          fields: [civil_engineering, mechanical_engineering, electrical_engineering]
+          match_fields: [engineering]
+        office_job:
+          evaluation: document_by_document
+          why: "Most employers only need to know your degree level, so a document-by-document evaluation is enough."
+          licence_steps: []
+          licence_url: null
+          fields: []
+          match_fields: [operations, administration, engineering]
+    source_url: https://www.op.nysed.gov/professions/professional-engineering
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

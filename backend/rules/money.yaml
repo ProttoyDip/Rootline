@@ -1,0 +1,36 @@
+version: "1"
+rows:
+  remittance.cash_tax:
+    value: {rate: 0.01, applies_to: [cash], exempt: [card, bank]}
+    source_url: https://www.westernunion.com/blog/en/us-remittance-tax/
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  remittance.example_quotes:
+    # Example quotes only, clearly labelled in the UI. Not live prices. People enter their own quote.
+    value:
+      US-BD: [{provider: "Example quote A", fee_usd: 3.99, fx_margin_pct: 1.2}, {provider: "Example quote B", fee_usd: 0, fx_margin_pct: 2.5}]
+      US-MX: [{provider: "Example quote A", fee_usd: 2.99, fx_margin_pct: 0.9}, {provider: "Example quote B", fee_usd: 5.0, fx_margin_pct: 0.4}]
+      US-HT: [{provider: "Example quote A", fee_usd: 4.99, fx_margin_pct: 2.0}, {provider: "Example quote B", fee_usd: 7.5, fx_margin_pct: 1.1}]
+    source_url: https://remittanceprices.worldbank.org/
+    effective_from: 2026-11-01
+    review_by: 2027-02-28
+    reviewed_by: Example data
+  min_wage.NY.nyc:
+    value: {usd_per_hour: 17.00, region: "New York City, Long Island and Westchester"}
+    source_url: https://dol.ny.gov/minimum-wage-0
+    effective_from: 2026-01-01
+    review_by: 2026-12-31
+    reviewed_by: Rootline build (needs attorney review)
+  min_wage.NY.rest:
+    value: {usd_per_hour: 16.00, region: "Rest of New York State"}
+    source_url: https://dol.ny.gov/minimum-wage-0
+    effective_from: 2026-01-01
+    review_by: 2026-12-31
+    reviewed_by: Rootline build (needs attorney review)
+  complaint.NY:
+    value: {agency: "New York State Department of Labor", url: "https://dol.ny.gov/unpaid-wages-and-wage-theft"}
+    source_url: https://dol.ny.gov/unpaid-wages-and-wage-theft
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

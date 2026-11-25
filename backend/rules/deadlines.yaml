@@ -1,0 +1,53 @@
+version: "1"
+rows:
+  hearing_reminders:
+    value:
+      offsets:
+        - {offset: 7d, days_before: 7, at: "09:00"}
+        - {offset: 2d, days_before: 2, at: "09:00"}
+        - {offset: morning_of, days_before: 0, at: "07:00"}
+    source_url: https://www.povertyactionlab.org/evaluation/text-message-reminders-decreased-failure-appear-court-new-york-city
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  hearing_consequence:
+    value:
+      en: "If you miss this hearing, the judge can order you removed from the US without hearing your side."
+      es: "Si falta a esta audiencia, el juez puede ordenar su deportación sin escuchar su versión."
+      bn: "এই শুনানিতে না গেলে, বিচারক আপনার কথা না শুনেই আপনাকে যুক্তরাষ্ট্র থেকে বের করে দেওয়ার আদেশ দিতে পারেন।"
+      ht: "Si ou rate odyans sa a, jij la ka bay lòd pou yo retire w nan peyi Etazini san li pa tande vèsyon pa w."
+      ar: "إذا فاتتك هذه الجلسة، يمكن للقاضي أن يأمر بترحيلك من الولايات المتحدة دون أن يسمع روايتك."
+    source_url: https://www.americanimmigrationcouncil.org/research/measuring-absentia-removal-immigration-court
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  biometrics_consequence:
+    value:
+      en: "If you miss this appointment, USCIS may treat your application as abandoned and deny it."
+      es: "Si falta a esta cita, USCIS puede considerar abandonada su solicitud y negarla."
+      bn: "এই অ্যাপয়েন্টমেন্টে না গেলে, USCIS আপনার আবেদন পরিত্যক্ত ধরে নিয়ে বাতিল করতে পারে।"
+      ht: "Si ou rate randevou sa a, USCIS ka konsidere aplikasyon w lan abandone epi refize l."
+      ar: "إذا فاتك هذا الموعد، قد تعتبر دائرة الهجرة طلبك متروكًا وترفضه."
+    source_url: https://www.uscis.gov/forms/filing-guidance/preparing-for-your-biometric-services-appointment
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  address_change:
+    value:
+      eoir_days: 5
+      uscis_days: 10
+      steps:
+        - {key: eoir33, form: EOIR-33, days: 5, url: "https://www.justice.gov/eoir/form-eoir-33-eoir-online"}
+        - {key: ar11, form: AR-11, days: 10, url: "https://www.uscis.gov/ar-11"}
+        - {key: tell_lawyer, form: null, days: 5, url: null}
+    source_url: https://www.uscis.gov/ar-11
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)
+  ead_renewal:
+    value:
+      earliest_days_before_expiry: 180
+    source_url: https://www.uscis.gov/i-765
+    effective_from: 2025-10-30
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

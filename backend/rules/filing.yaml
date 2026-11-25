@@ -1,0 +1,38 @@
+version: "1"
+rows:
+  fee.I-765.c8_initial:
+    value: {usd: 550}
+    source_url: https://www.uscis.gov/g-1055
+    effective_from: 2025-07-22
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
+  fee.I-765.c8_renewal:
+    value: {usd: 275}
+    source_url: https://www.uscis.gov/g-1055
+    effective_from: 2025-07-22
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
+  edition.I-765:
+    # We don't record an edition we haven't confirmed. This row always sends the person to the form page.
+    value: {edition: null, check_official: true}
+    source_url: https://www.uscis.gov/i-765
+    effective_from: 2026-01-01
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
+  evidence.I-765.c8:
+    value:
+      items:
+        - {key: asylum_receipt, label: "Copy of your asylum application receipt (I-589) or proof it was filed", doc_kinds: [uscis_notice]}
+        - {key: id_document, label: "Copy of a passport or other government ID", doc_kinds: [passport]}
+        - {key: photos, label: "Two passport-style photos", doc_kinds: []}
+        - {key: i94, label: "Copy of your I-94 record, if you have one", doc_kinds: [], optional: true}
+    source_url: https://www.uscis.gov/i-765
+    effective_from: 2026-01-01
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
+  signature.I-765:
+    value: {required: true, note: "Sign in ink. A missing signature is a common rejection reason."}
+    source_url: https://www.uscis.gov/forms/filing-guidance/signature-requirements
+    effective_from: 2026-01-01
+    review_by: 2027-03-31
+    reviewed_by: Rootline build (needs attorney review)
