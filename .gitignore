@@ -42,3 +42,5 @@ Thumbs.db
 
 # The original kit archive (its files are committed at the root)
 rootline-kit.zip
+frontend/.next/
+frontend/next-env.d.ts

@@ -81,8 +81,11 @@ def logout(response: Response, all: bool = False, db: Session = Depends(get_db),
 
 
 @router.get("/me")
-def me(user: User = Depends(current_user)) -> dict[str, Any]:
-    return me_dict(user)
+def me(db: Session = Depends(get_db), user: User = Depends(current_user)) -> dict[str, Any]:
+    from app.features.common import open_case
+
+    case = open_case(db, user.household_id) if user.household_id else None
+    return {**me_dict(user), "case_id": case.id if case else None}
 
 
 class LocaleIn(BaseModel):

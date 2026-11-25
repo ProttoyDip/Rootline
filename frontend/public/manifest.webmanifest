@@ -1,0 +1,9 @@
+{
+  "name": "Rootline",
+  "short_name": "Rootline",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6F5",
+  "theme_color": "#1D4E6B",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
