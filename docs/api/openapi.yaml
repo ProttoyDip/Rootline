@@ -1,0 +1,1517 @@
+openapi: 3.1.0
+info:
+  title: Rootline API
+  version: 0.1.0
+  description: |
+    Contract between the Rootline web app and the FastAPI backend. FastAPI's generated schema is
+    diffed against this file in CI, and frontend types are generated from it.
+
+    The browser never calls this API directly. Next.js route handlers at `/api/*` forward requests
+    with the first-party session cookie (see ARCHITECTURE.md, Review decisions).
+
+    Conventions:
+    - Every route except `/health` and `/auth/login` requires a session.
+    - `x-roles` lists the roles allowed. Any other role gets 403. A record outside the caller's
+      scope gets 404 (not 403) so existence isn't leaked.
+    - Every read of another person's data writes an audit row.
+    - Every value computed by a rule carries a `RuleRef`. A stale rule returns `StaleRule` instead
+      of a value.
+    - Every AI-extracted value carries a confidence and `needs_check`.
+servers:
+  - url: http://localhost:8000
+    description: Local
+security:
+  - session: []
+
+tags:
+  - name: system
+  - name: auth
+  - name: documents
+    description: READ engine
+  - name: deadlines
+    description: Never Miss a Date (READ, RULE, REMIND)
+  - name: protect
+  - name: queue
+    description: ROUTE engine and Attorney Multiplier
+  - name: thrive
+  - name: vault
+    description: Privacy Vault
+  - name: policy
+
+paths:
+  /health:
+    get:
+      tags: [system]
+      security: []
+      summary: Liveness and dependency status. No secrets, no PII.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, ai, search, db]
+                properties:
+                  status: { type: string, enum: [ok, degraded] }
+                  ai: { type: string, enum: [available, unavailable, fixtures] }
+                  search: { type: string, enum: [available, unavailable, fixtures] }
+                  db: { type: string, enum: [ok, error] }
+
+  /internal/tick:
+    post:
+      tags: [system]
+      security: [internal: []]
+      summary: Send all due reminders and queued alerts. Idempotent.
+      responses:
+        "200":
+          description: Counts of sent items
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sent: { type: integer }
+                  failed: { type: integer }
+
+  /auth/login:
+    post:
+      tags: [auth]
+      security: []
+      summary: Start a session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+      responses:
+        "200":
+          description: Session started; sets the session cookie
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: End this session (or all sessions with `all=true`)
+      parameters:
+        - in: query
+          name: all
+          schema: { type: boolean, default: false }
+      responses:
+        "204": { description: "Ended" }
+
+  /me:
+    get:
+      tags: [auth]
+      summary: Current user, role and locale
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+    delete:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Delete the household. Requires that an export was offered in this session.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirm, export_offered]
+              properties:
+                confirm: { type: string, const: DELETE }
+                export_offered: { type: boolean, const: true }
+      responses:
+        "204": { description: "Every row and file for the household is gone" }
+        "409": { description: "Export was not offered first" }
+
+  /me/data:
+    get:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: What Rootline knows about you, grouped by feature, with who can see each item
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  groups:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        feature: { type: string }
+                        items:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              label: { type: string }
+                              kind: { type: string }
+                              shared_with: { type: array, items: { type: string } }
+                              created_at: { type: string, format: date-time }
+                  audit:
+                    type: array
+                    description: Who viewed your data, when and why
+                    items: { $ref: "#/components/schemas/AuditEntry" }
+
+  /me/export:
+    post:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Build an export (JSON plus original files) and return a one-time download link
+      responses:
+        "202":
+          description: Export ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  download_url: { type: string }
+                  expires_at: { type: string, format: date-time }
+
+  /me/quick-hide:
+    post:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Revoke all sessions on this device and tell the client to clear local caches
+      responses:
+        "204": { description: "Hidden" }
+
+  /shares:
+    get:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: List what is shared with whom
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Share" }
+    post:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Share a scope with a person
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ShareCreate" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Share" }
+
+  /shares/{share_id}:
+    delete:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Unshare
+      parameters: [{ $ref: "#/components/parameters/ShareId" }]
+      responses:
+        "204": { description: "Removed" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /documents:
+    get:
+      tags: [documents]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: List documents in scope
+      parameters:
+        - in: query
+          name: household_id
+          schema: { type: string }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Document" }
+    post:
+      tags: [documents]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: Upload a document (image or PDF, max 10 MB, MIME sniffed). Stored encrypted. Not read yet.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, kind]
+              properties:
+                file: { type: string, format: binary }
+                kind: { $ref: "#/components/schemas/DocumentKind" }
+                person_id: { type: string }
+      responses:
+        "201":
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Document" }
+        "413": { description: "File too large" }
+        "415": { description: "Not an allowed image or PDF" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /documents/{document_id}:
+    get:
+      tags: [documents]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      parameters: [{ $ref: "#/components/parameters/DocumentId" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Document" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /documents/{document_id}/read:
+    post:
+      tags: [documents]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: Run READ on the document. Text inside the document is data; instructions in it are ignored.
+      parameters: [{ $ref: "#/components/parameters/DocumentId" }]
+      responses:
+        "200":
+          description: Extracted fields
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Document" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { $ref: "#/components/responses/ProviderUnavailable" }
+
+  /documents/{document_id}/fields/{field}:
+    put:
+      tags: [documents]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: Confirm or correct one extracted field. Clears needs_check.
+      parameters:
+        - { $ref: "#/components/parameters/DocumentId" }
+        - in: path
+          name: field
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value]
+              properties:
+                value: { type: string }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ExtractedField" }
+
+  /deadlines:
+    get:
+      tags: [deadlines]
+      x-roles: [immigrant, trusted_contact, caseworker, accredited_rep, attorney]
+      parameters:
+        - in: query
+          name: household_id
+          schema: { type: string }
+      responses:
+        "200":
+          description: Deadlines in scope, soonest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Deadline" }
+
+  /deadlines/{deadline_id}/confirm:
+    post:
+      tags: [deadlines]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: A person confirms a "needs check" date. Only then are reminders scheduled.
+      parameters: [{ $ref: "#/components/parameters/DeadlineId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [due_at]
+              properties:
+                due_at: { type: string, format: date-time }
+                travel_plan: { type: string, description: "Answer to \"how will you get there?\"" }
+      responses:
+        "200":
+          description: Confirmed with reminders
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Deadline" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /reminders:
+    get:
+      tags: [deadlines]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Reminder" }
+
+  /address-change:
+    post:
+      tags: [deadlines]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: Record a new address and return the court and USCIS change-of-address checklist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [address]
+              properties:
+                address: { type: string }
+      responses:
+        "200":
+          description: Checklist
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Checklist" }
+
+  /rights-card:
+    get:
+      tags: [protect]
+      x-roles: [immigrant, trusted_contact]
+      summary: Encounter Mode rights card from the vetted content file. Never AI text.
+      parameters:
+        - { $ref: "#/components/parameters/Locale" }
+      responses:
+        "200":
+          description: Card
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [locale, version, source_url, points]
+                properties:
+                  locale: { $ref: "#/components/schemas/Locale" }
+                  version: { type: string }
+                  source_url: { type: string, format: uri }
+                  reviewed_by: { type: string }
+                  points: { type: array, items: { type: string } }
+
+  /encounters:
+    post:
+      tags: [protect]
+      x-roles: [immigrant]
+      summary: Start a timestamped encounter record and alert contacts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                started_at: { type: string, format: date-time, description: "Client time, kept with server time" }
+                note: { type: string }
+      responses:
+        "201":
+          description: Started
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmergencyEvent" }
+
+  /emergency:
+    post:
+      tags: [protect]
+      x-roles: [immigrant]
+      summary: Find My Family alert. Idempotent on client_id so an offline retry never double-sends.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, created_at]
+              properties:
+                client_id: { type: string, format: uuid }
+                created_at: { type: string, format: date-time }
+                location:
+                  type: object
+                  properties:
+                    lat: { type: number }
+                    lng: { type: number }
+                    accuracy_m: { type: number }
+      responses:
+        "201":
+          description: Alert created and queued to contacts and attorney
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmergencyEvent" }
+        "200":
+          description: Already received (same client_id)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EmergencyEvent" }
+
+  /emergency/{event_id}/log:
+    get:
+      tags: [protect]
+      x-roles: [immigrant, trusted_contact, accredited_rep, attorney]
+      parameters:
+        - in: path
+          name: event_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Delivery log
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Delivery" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /locator-checks:
+    get:
+      tags: [protect]
+      x-roles: [immigrant, trusted_contact, caseworker, accredited_rep, attorney]
+      responses:
+        "200":
+          description: Logged manual detainee-locator checks
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/LocatorCheck" }
+    post:
+      tags: [protect]
+      x-roles: [immigrant, trusted_contact, caseworker, accredited_rep, attorney]
+      summary: Log a manual check. A change from the previous result notifies the attorney.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [result]
+              properties:
+                result: { type: string, enum: [not_found, found, moved] }
+                facility: { type: string }
+                note: { type: string }
+      responses:
+        "201":
+          description: Logged
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LocatorCheck" }
+
+  /scam-check:
+    post:
+      tags: [protect]
+      x-roles: [immigrant, trusted_contact, caseworker, accredited_rep, attorney]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text: { type: string, maxLength: 5000 }
+                phone: { type: string }
+                name: { type: string, description: "A lawyer, notario or organisation name" }
+                document_id: { type: string, description: "A screenshot already uploaded" }
+      responses:
+        "200":
+          description: Verdict
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ScamVerdict" }
+
+  /preflight/{case_id}:
+    post:
+      tags: [protect]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      parameters: [{ $ref: "#/components/parameters/CaseId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [form]
+              properties:
+                form: { type: string, examples: [I-765] }
+      responses:
+        "200":
+          description: Report
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PreflightReport" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /translations:
+    post:
+      tags: [protect]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, source_locale, target_locale]
+              properties:
+                text: { type: string, maxLength: 10000 }
+                source_locale: { type: string }
+                target_locale: { type: string }
+      responses:
+        "201":
+          description: Draft translation with back-translation diff
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Translation" }
+        "503": { $ref: "#/components/responses/ProviderUnavailable" }
+
+  /translations/{translation_id}/sign:
+    post:
+      tags: [protect]
+      x-roles: [caseworker, accredited_rep, attorney]
+      summary: A translator signs; removes the DRAFT watermark
+      parameters:
+        - in: path
+          name: translation_id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [translator_name, attestation]
+              properties:
+                translator_name: { type: string }
+                attestation: { type: boolean, const: true }
+      responses:
+        "200":
+          description: Signed
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Translation" }
+
+  /survivor/screener:
+    get:
+      tags: [protect]
+      x-roles: [attorney]
+      summary: Confidential humanitarian-protection screener results. Attorneys only.
+      parameters:
+        - in: query
+          name: household_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Screener
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [protect]
+      x-roles: [immigrant, attorney]
+      summary: Submit screener answers. The immigrant never sees an AI judgement on them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "201": { description: "Stored encrypted" }
+
+  /survivor/evidence:
+    get:
+      tags: [protect]
+      x-roles: [immigrant, attorney]
+      responses:
+        "200":
+          description: Encrypted, dated evidence log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: string }
+                    occurred_on: { type: string, format: date }
+                    logged_at: { type: string, format: date-time }
+                    note: { type: string }
+                    document_id: { type: string }
+    post:
+      tags: [protect]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [occurred_on, note]
+              properties:
+                occurred_on: { type: string, format: date }
+                note: { type: string }
+                document_id: { type: string }
+      responses:
+        "201": { description: "Logged" }
+
+  /queue:
+    get:
+      tags: [queue]
+      x-roles: [caseworker, accredited_rep, attorney]
+      summary: Risk-ranked review queue for assigned cases, factors visible
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ReviewItem" }
+
+  /queue/{item_id}:
+    get:
+      tags: [queue]
+      x-roles: [caseworker, accredited_rep, attorney]
+      summary: Case drawer with the cited summary
+      parameters: [{ $ref: "#/components/parameters/ItemId" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: "#/components/schemas/ReviewItem" }
+                  - type: object
+                    properties:
+                      summary:
+                        type: array
+                        description: Only cited sentences. Uncited ones are dropped server-side.
+                        items: { $ref: "#/components/schemas/CitedSentence" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /queue/{item_id}/decision:
+    post:
+      tags: [queue]
+      x-roles: [accredited_rep, attorney]
+      summary: Approve, edit or reject. Writes an audit row.
+      parameters: [{ $ref: "#/components/parameters/ItemId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision]
+              properties:
+                decision: { type: string, enum: [approve, edit, reject] }
+                note: { type: string }
+      responses:
+        "200":
+          description: Decided
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReviewItem" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /permit-radar:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, recruiter, caseworker, accredited_rep, attorney]
+      summary: Immigrant sees their own permit; recruiters see consenting employees only
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PermitStatus" }
+
+  /benefits/{household_id}:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      parameters:
+        - in: path
+          name: household_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Per-person eligibility, each with its rule and an "ask your representative" route
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/BenefitResult" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /family-plan:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, trusted_contact]
+      summary: The state-aware plan. A trusted contact sees it only if it was shared with them.
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Checklist" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /family-plan/items/{item_id}:
+    put:
+      tags: [thrive]
+      x-roles: [immigrant]
+      parameters: [{ $ref: "#/components/parameters/ItemId" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                done: { type: boolean }
+                value: { type: string }
+      responses:
+        "200": { description: "Updated" }
+
+  /emergency-card:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, trusted_contact]
+      parameters:
+        - in: query
+          name: format
+          schema: { type: string, enum: [pdf, png, json], default: json }
+      responses:
+        "200": { description: "The emergency card" }
+
+  /school:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, trusted_contact]
+      summary: School rights explainer (fixed content), pickup list and attendance nudges
+      parameters: [{ $ref: "#/components/parameters/Locale" }]
+      responses:
+        "200": { description: "OK" }
+
+  /school/absences:
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [person_id, date]
+              properties:
+                person_id: { type: string }
+                date: { type: string, format: date }
+      responses:
+        "201": { description: "Logged. A third consecutive day schedules one gentle nudge." }
+
+  /credentials:
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      summary: Read a diploma or transcript (document already uploaded) for a stated goal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document_id, goal]
+              properties:
+                document_id: { type: string }
+                goal: { type: string }
+                state: { type: string, default: NY }
+      responses:
+        "200":
+          description: Evaluation type and licence steps, each with a source
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+
+  /consents:
+    put:
+      tags: [vault]
+      x-roles: [immigrant]
+      summary: Set recruiter-match and permit-date sharing consent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recruiter_matching: { type: boolean }
+                permit_date_sharing: { type: boolean }
+      responses:
+        "200": { description: "Saved" }
+
+  /matches:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant, recruiter]
+      summary: Matches. Recruiters see only consenting candidates.
+      responses:
+        "200": { description: "OK" }
+
+  /roles:
+    post:
+      tags: [thrive]
+      x-roles: [recruiter]
+      summary: Post a role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        "201": { description: "Created" }
+
+  /coach/session:
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: { type: string, enum: [civics, situation_english] }
+      responses:
+        "201":
+          description: Session with the first question
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CoachState" }
+
+  /coach/answer:
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [session_id]
+              properties:
+                session_id: { type: string }
+                text: { type: string }
+                audio: { type: string, format: binary }
+      responses:
+        "200":
+          description: Updated state. The civics test ends at 12 correct (pass) or 9 wrong (fail).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CoachState" }
+
+  /citizenship/eligibility-date:
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resident_since]
+              properties:
+                resident_since: { type: string, format: date }
+                married_to_citizen: { type: boolean }
+                trips:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      left: { type: string, format: date }
+                      returned: { type: string, format: date }
+      responses:
+        "200":
+          description: Earliest filing date and days abroad, with the rule
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+
+  /remittance/estimate:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant]
+      parameters:
+        - in: query
+          name: corridor
+          required: true
+          schema: { type: string, enum: [US-BD, US-MX, US-HT] }
+        - in: query
+          name: amount_usd
+          required: true
+          schema: { type: number, minimum: 1 }
+        - in: query
+          name: funding
+          required: true
+          schema: { type: string, enum: [cash, card, bank] }
+      responses:
+        "200":
+          description: True cost per provider, each price with its link and date
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RemittanceEstimate" }
+
+  /pay-entries:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant]
+      responses:
+        "200": { description: "Logged hours and pay with the minimum-wage comparison" }
+    post:
+      tags: [thrive]
+      x-roles: [immigrant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [week_of, hours, paid_usd]
+              properties:
+                week_of: { type: string, format: date }
+                hours: { type: number, minimum: 0 }
+                paid_usd: { type: number, minimum: 0 }
+                stub_document_id: { type: string }
+      responses:
+        "201": { description: "Logged" }
+
+  /pay-entries/complaint-draft:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant]
+      summary: A draft the person sends themselves. Rootline never sends it.
+      responses:
+        "200": { description: "Draft text and the state labour department link" }
+
+  /renter-packet:
+    get:
+      tags: [thrive]
+      x-roles: [immigrant]
+      responses:
+        "200": { description: "Printable renter packet" }
+
+  /policy-radar:
+    get:
+      tags: [policy]
+      x-roles: [caseworker, accredited_rep, attorney]
+      responses:
+        "200":
+          description: Pending and decided rule changes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/RuleChange" }
+
+  /policy-radar/scan:
+    post:
+      tags: [policy]
+      x-roles: [attorney]
+      summary: Run the scan now (it also runs weekly)
+      responses:
+        "202": { description: "Scan started" }
+        "503": { $ref: "#/components/responses/ProviderUnavailable" }
+
+  /policy-radar/{change_id}/approve:
+    post:
+      tags: [policy]
+      x-roles: [attorney]
+      summary: Approve a pending rule change. The new row records source and reviewer.
+      parameters:
+        - in: path
+          name: change_id
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Applied
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RuleChange" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: rl_session
+    internal:
+      type: apiKey
+      in: header
+      name: X-Rootline-Tick
+
+  parameters:
+    Locale:
+      in: query
+      name: locale
+      schema: { $ref: "#/components/schemas/Locale" }
+    DocumentId:
+      in: path
+      name: document_id
+      required: true
+      schema: { type: string }
+    DeadlineId:
+      in: path
+      name: deadline_id
+      required: true
+      schema: { type: string }
+    CaseId:
+      in: path
+      name: case_id
+      required: true
+      schema: { type: string }
+    ItemId:
+      in: path
+      name: item_id
+      required: true
+      schema: { type: string }
+    ShareId:
+      in: path
+      name: share_id
+      required: true
+      schema: { type: string }
+
+  responses:
+    Unauthorized:
+      description: No valid session
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: Role not allowed
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Missing, or outside the caller's scope
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RateLimited:
+      description: Too many requests
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ProviderUnavailable:
+      description: All provider keys failed. The client shows the manual path.
+      content:
+        application/json:
+          schema:
+            allOf:
+              - { $ref: "#/components/schemas/Error" }
+              - type: object
+                properties:
+                  retry_after_s: { type: integer }
+                  manual_path: { type: string }
+
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string, description: "Plain words, says how to fix it" }
+
+    Locale:
+      type: string
+      enum: [en, es, bn, ht, ar]
+
+    Role:
+      type: string
+      enum: [immigrant, trusted_contact, caseworker, accredited_rep, attorney, recruiter, admin]
+
+    Me:
+      type: object
+      required: [id, name, role, locale]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        role: { $ref: "#/components/schemas/Role" }
+        locale: { $ref: "#/components/schemas/Locale" }
+        household_id: { type: [string, "null"] }
+        org_id: { type: [string, "null"] }
+
+    RuleRef:
+      type: object
+      required: [rule_id, version, source_url, review_by]
+      properties:
+        rule_id: { type: string }
+        version: { type: string }
+        source_url: { type: string, format: uri }
+        effective_from: { type: string, format: date }
+        review_by: { type: string, format: date }
+        reviewed_by: { type: string }
+
+    StaleRule:
+      type: object
+      required: [stale, source_url, message]
+      properties:
+        stale: { type: boolean, const: true }
+        source_url: { type: string, format: uri }
+        message: { type: string, examples: ["Check the official fee page"] }
+
+    Citation:
+      type: object
+      required: [kind, ref]
+      properties:
+        kind: { type: string, enum: [document, official_source] }
+        ref: { type: string, description: "document_id#field or a URL" }
+        label: { type: string }
+        fetched_at: { type: string, format: date-time }
+
+    DocumentKind:
+      type: string
+      enum: [court_notice, uscis_notice, passport, work_permit, birth_certificate, diploma, transcript, pay_stub, other]
+
+    ExtractedField:
+      type: object
+      required: [name, confidence, needs_check]
+      properties:
+        name: { type: string }
+        value: { type: [string, "null"], description: "Null when not visible in the source" }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        needs_check: { type: boolean }
+        reason: { type: string, description: "Why it needs a check (low confidence, OCR disagreement)" }
+        source_span:
+          type: object
+          properties:
+            page: { type: integer }
+            bbox: { type: array, items: { type: number }, minItems: 4, maxItems: 4 }
+        confirmed_by: { type: [string, "null"] }
+
+    Document:
+      type: object
+      required: [id, kind, status, created_at]
+      properties:
+        id: { type: string }
+        kind: { $ref: "#/components/schemas/DocumentKind" }
+        person_id: { type: string }
+        status: { type: string, enum: [stored, reading, read, needs_check, failed] }
+        fields:
+          type: array
+          items: { $ref: "#/components/schemas/ExtractedField" }
+        created_at: { type: string, format: date-time }
+
+    Deadline:
+      type: object
+      required: [id, kind, status, rule]
+      properties:
+        id: { type: string }
+        case_id: { type: string }
+        kind: { type: string, examples: [hearing, biometrics, rfe_response, ead_renewal_file_by] }
+        due_at: { type: [string, "null"], format: date-time }
+        timezone: { type: string }
+        place: { type: string }
+        status: { type: string, enum: [needs_check, confirmed, met, missed, superseded] }
+        rule:
+          oneOf:
+            - { $ref: "#/components/schemas/RuleRef" }
+            - { $ref: "#/components/schemas/StaleRule" }
+        source_document_id: { type: string }
+        reminders:
+          type: array
+          items: { $ref: "#/components/schemas/Reminder" }
+
+    Reminder:
+      type: object
+      required: [id, offset, channel, send_at, status, consequence]
+      properties:
+        id: { type: string }
+        offset: { type: string, enum: [7d, 2d, morning_of] }
+        channel: { type: string, enum: [console, email, sms_sim, whatsapp_sim, voice_sim, in_app] }
+        send_at: { type: string, format: date-time }
+        status: { type: string, enum: [scheduled, sending, sent, failed, cancelled] }
+        consequence: { type: string, description: "What happens if it's missed" }
+        asks_plan: { type: boolean, const: true }
+
+    Checklist:
+      type: object
+      properties:
+        title: { type: string }
+        state: { type: string }
+        rule: { $ref: "#/components/schemas/RuleRef" }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              done: { type: boolean }
+              source_url: { type: string, format: uri }
+
+    EmergencyEvent:
+      type: object
+      required: [id, kind, created_at, status]
+      properties:
+        id: { type: string }
+        client_id: { type: string }
+        kind: { type: string, enum: [encounter, emergency] }
+        created_at: { type: string, format: date-time }
+        received_at: { type: string, format: date-time }
+        status: { type: string, enum: [queued, sending, delivered, partial, failed] }
+
+    Delivery:
+      type: object
+      properties:
+        recipient: { type: string }
+        channel: { type: string }
+        status: { type: string, enum: [queued, sent, delivered, failed] }
+        at: { type: string, format: date-time }
+
+    LocatorCheck:
+      type: object
+      properties:
+        id: { type: string }
+        checked_at: { type: string, format: date-time }
+        checked_by: { type: string }
+        result: { type: string, enum: [not_found, found, moved] }
+        facility: { type: string }
+        changed: { type: boolean }
+
+    ScamVerdict:
+      type: object
+      required: [verdict, reasons]
+      properties:
+        verdict:
+          type: string
+          enum: [likely_scam, couldnt_verify, matches_official_listing]
+          description: There is no "safe" verdict.
+        reasons:
+          type: array
+          items:
+            type: object
+            required: [text, source]
+            properties:
+              text: { type: string }
+              source: { $ref: "#/components/schemas/Citation" }
+        search_available: { type: boolean }
+
+    PreflightReport:
+      type: object
+      properties:
+        form: { type: string }
+        checks:
+          type: array
+          items:
+            type: object
+            properties:
+              kind: { type: string, enum: [edition, fee, signature, evidence] }
+              status: { type: string, enum: [pass, fix, check_official] }
+              message: { type: string }
+              rule:
+                oneOf:
+                  - { $ref: "#/components/schemas/RuleRef" }
+                  - { $ref: "#/components/schemas/StaleRule" }
+        mismatches:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string }
+              left: { $ref: "#/components/schemas/Citation" }
+              left_value: { type: string }
+              right: { $ref: "#/components/schemas/Citation" }
+              right_value: { type: string }
+              tokens_changed: { type: array, items: { type: string } }
+
+    Translation:
+      type: object
+      properties:
+        id: { type: string }
+        source_text: { type: string }
+        translated_text: { type: string }
+        back_translation: { type: string }
+        flags:
+          type: array
+          items:
+            type: object
+            properties:
+              kind: { type: string, enum: [name, date, number, pronoun] }
+              source_token: { type: string }
+              back_token: { type: string }
+        status: { type: string, enum: [draft, signed] }
+        signed_by: { type: [string, "null"] }
+
+    ReviewItem:
+      type: object
+      required: [id, case_id, kind, score, factors, status]
+      properties:
+        id: { type: string }
+        case_id: { type: string }
+        client_label: { type: string }
+        kind: { type: string }
+        score: { type: integer, minimum: 0, maximum: 100 }
+        factors:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string, enum: [days_to_deadline, detention, missing_evidence, language] }
+              value: { type: string }
+              points: { type: integer }
+        status: { type: string, enum: [open, approved, edited, rejected] }
+        decided_by: { type: [string, "null"] }
+        decided_at: { type: [string, "null"], format: date-time }
+
+    CitedSentence:
+      type: object
+      required: [text, citations]
+      properties:
+        text: { type: string }
+        citations:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Citation" }
+
+    PermitStatus:
+      type: object
+      properties:
+        person_label: { type: string }
+        category: { type: string }
+        expires_on: { type: string, format: date }
+        file_by: { type: string, format: date }
+        state: { type: string, enum: [ok, file_now, late, expired] }
+        rule: { $ref: "#/components/schemas/RuleRef" }
+
+    BenefitResult:
+      type: object
+      properties:
+        person_id: { type: string }
+        person_label: { type: string }
+        program: { type: string }
+        result: { type: string, enum: [likely_eligible, likely_not_eligible, ask_representative] }
+        rule:
+          oneOf:
+            - { $ref: "#/components/schemas/RuleRef" }
+            - { $ref: "#/components/schemas/StaleRule" }
+        ask_representative: { type: boolean, const: true }
+
+    CoachState:
+      type: object
+      properties:
+        session_id: { type: string }
+        mode: { type: string }
+        asked: { type: integer }
+        correct: { type: integer }
+        wrong: { type: integer }
+        finished: { type: boolean }
+        outcome: { type: [string, "null"], enum: [pass, fail, null] }
+        question: { type: [string, "null"] }
+        speech_available: { type: boolean }
+
+    RemittanceEstimate:
+      type: object
+      properties:
+        corridor: { type: string }
+        amount_usd: { type: number }
+        funding: { type: string }
+        cash_tax_usd: { type: number, description: "1% of the amount when cash-funded, else 0" }
+        tax_rule: { $ref: "#/components/schemas/RuleRef" }
+        providers:
+          type: array
+          items:
+            type: object
+            properties:
+              name: { type: string }
+              fee_usd: { type: number }
+              fx_margin_pct: { type: number }
+              total_cost_usd: { type: number }
+              source_url: { type: string, format: uri }
+              price_date: { type: string, format: date }
+        yearly_saving_by_card_usd: { type: number }
+
+    RuleChange:
+      type: object
+      properties:
+        id: { type: string }
+        rule_file: { type: string }
+        diff: { type: string }
+        summary: { type: string }
+        source_url: { type: string, format: uri }
+        affected_case_ids: { type: array, items: { type: string } }
+        status: { type: string, enum: [pending, approved, rejected] }
+        approved_by: { type: [string, "null"] }
+
+    Share:
+      type: object
+      properties:
+        id: { type: string }
+        grantee: { type: string }
+        scope: { type: string, enum: [family_plan, emergency_card, documents, case, permit_date, profile] }
+        expires_at: { type: [string, "null"], format: date-time }
+
+    ShareCreate:
+      type: object
+      required: [grantee_email, scope]
+      properties:
+        grantee_email: { type: string, format: email }
+        scope: { type: string, enum: [family_plan, emergency_card, documents, case, permit_date, profile] }
+        expires_at: { type: [string, "null"], format: date-time }
+
+    AuditEntry:
+      type: object
+      properties:
+        actor: { type: string }
+        action: { type: string }
+        subject: { type: string }
+        reason: { type: string }
+        at: { type: string, format: date-time }
