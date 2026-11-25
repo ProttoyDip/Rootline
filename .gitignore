@@ -44,3 +44,5 @@ Thumbs.db
 rootline-kit.zip
 frontend/.next/
 frontend/next-env.d.ts
+frontend/test-results/
+frontend/playwright-report/

@@ -6,7 +6,10 @@ from dataclasses import dataclass
 from datetime import date, time
 
 A_NUMBER = re.compile(r"\bA[\s#:-]*(\d{3})[\s-]?(\d{3})[\s-]?(\d{3})\b|\bA[\s#:-]*(\d{8})\b")
-RECEIPT = re.compile(r"\b((?:IOE|MSC|EAC|WAC|LIN|SRC|NBC|YSC|DEMO)\s?\d{9,10})\b")
+RECEIPT = re.compile(r"\b((?:IOE|MSC|EAC|WAC|LIN|SRC|NBC|YSC)\s?\d{10}|DEMO\s?\d{9})\b")
+RECEIPT_FULL = re.compile(r"^(?:[A-Z]{3}\d{10}|DEMO\d{9})$")
+A_NUMBER_FULL = re.compile(r"^A\d{3}-\d{3}-\d{3}$")
+REPEAT_RUN = re.compile(r"(\d)\1{4,}")
 TIME = re.compile(r"\b(\d{1,2})[:.](\d{2})\s*([AaPp])\.?\s*[Mm]\.?", re.I)
 COURT = re.compile(r"([A-Z][A-Za-z .'-]{2,60}?Immigration Court)")
 
@@ -31,6 +34,17 @@ class Found:
     value: str
     start: int
     end: int
+
+
+def format_problem(name: str, value: str) -> str | None:
+    """Rule-based guards that two readers agreeing can't replace (found live: an extra zero in a long run)."""
+    if name == "receipt_number" and not RECEIPT_FULL.match(value):
+        return "bad_format"
+    if name == "a_number" and not A_NUMBER_FULL.match(value):
+        return "bad_format"
+    if name in {"receipt_number", "a_number", "document_number"} and REPEAT_RUN.search(value):
+        return "repeated_digits"
+    return None
 
 
 def a_numbers(text: str) -> list[Found]:

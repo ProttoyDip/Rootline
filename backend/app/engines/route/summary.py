@@ -34,7 +34,11 @@ def parse_cited(raw: str, facts: list[Fact]) -> tuple[list[dict[str, Any]], int]
             continue
         m = LINE.match(line)
         ids = [i.strip() for i in m.group(2).split(",")] if m else []
-        cites = [by_id[i].citation for i in ids if i in by_id]
+        cites: list[dict[str, Any]] = []
+        for i in ids:
+            c = by_id.get(i)
+            if c and c.citation["ref"].split("#")[0] not in {x["ref"].split("#")[0] for x in cites}:
+                cites.append(c.citation)  # one chip per source document
         if not m or not cites:
             dropped += 1
             continue

@@ -442,3 +442,27 @@ def test_health_has_no_secrets(client) -> None:  # type: ignore[no-untyped-def]
 
 def test_dates_are_not_naive(app_db) -> None:  # type: ignore[no-untyped-def]
     assert date.today()  # the clock is the only source of "now" in app code
+
+
+def test_concurrent_emergency_retries_never_500(login, app_db, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """Found in e2e: two offline flushes posted the same client_id at once and the second insert raised."""
+    from app.models import EmergencyEvent
+
+    c = login("immigrant")
+    body = {"client_id": str(uuid.uuid4()), "created_at": "2026-11-26T09:41:52-05:00"}
+    first = c.post("/emergency", json=body).json()
+    # Simulate the race: the "already exists?" lookup misses, so the insert collides with the first row.
+    calls = {"n": 0}
+    orig = __import__("sqlalchemy.orm", fromlist=["Session"]).Session.scalar
+
+    def scalar_miss_once(self, stmt, *a, **k):  # type: ignore[no-untyped-def]
+        if "emergency_event" in str(stmt) and calls["n"] == 0:
+            calls["n"] += 1
+            return None
+        return orig(self, stmt, *a, **k)
+
+    monkeypatch.setattr(__import__("sqlalchemy.orm", fromlist=["Session"]).Session, "scalar", scalar_miss_once)
+    again = c.post("/emergency", json=body)
+    assert again.status_code == 200 and again.json()["id"] == first["id"]
+    with app_db() as db:
+        assert len(db.scalars(select(EmergencyEvent)).all()) == 1

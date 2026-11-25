@@ -50,14 +50,19 @@ def queue(db: Session = Depends(get_db), user: User = Depends(require(*STAFF))) 
 def case_facts(db: Session, case: Case) -> list[Fact]:
     facts: list[Fact] = []
     n = 0
+    from app.models import Person
+
     for d in db.scalars(select(Document).where(Document.household_id == case.household_id).order_by(Document.created_at)):
+        owner = db.get(Person, d.person_id) if d.person_id else None
+        whose = f"{owner.full_name}'s {d.kind.replace('_', ' ')}" if owner else f"The {d.kind.replace('_', ' ')}"
         for f in d.fields or []:
             if not f.get("value") or f.get("needs_check"):
                 continue
             n += 1
             label = FIELD_LABELS.get(f["name"], f["name"].replace("_", " "))
-            facts.append(Fact(f"F{n}", f"The {d.kind.replace('_', ' ')} shows {label}: {f['value']}.",
-                              {"kind": "document", "ref": f"{d.id}#{f['name']}", "label": d.kind.replace("_", " ")}))
+            facts.append(Fact(f"F{n}", f"{whose} shows {label}: {f['value']}.",
+                              {"kind": "document", "ref": f"{d.id}#{f['name']}",
+                               "label": f"{owner.full_name.split()[-1] + ', ' if owner and owner.relation != 'self' else ''}{d.kind.replace('_', ' ')}"}))
     for dl in db.scalars(select(Deadline).where(Deadline.case_id == case.id, Deadline.status == "confirmed")):
         n += 1
         facts.append(Fact(f"F{n}", f"{dl.title} is confirmed for {as_utc(dl.due_at).date().isoformat() if dl.due_at else 'a date to confirm'}"

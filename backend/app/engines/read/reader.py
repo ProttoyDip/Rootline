@@ -82,7 +82,9 @@ def _field(name: str, items: list[P.Found], text: str, *, conf: float = 0.97) ->
     if len(distinct) > 1:
         return ExtractedField(name=name, value=distinct[0], confidence=0.5, needs_check=True,
                               reason="several_values", source_span=_span(text, items[0]))
-    return ExtractedField(name=name, value=distinct[0], confidence=conf, needs_check=conf < CONFIDENCE_FLOOR,
+    problem = P.format_problem(name, distinct[0])
+    return ExtractedField(name=name, value=distinct[0], confidence=conf if not problem else 0.5,
+                          needs_check=conf < CONFIDENCE_FLOOR or problem is not None, reason=problem,
                           source_span=_span(text, items[0]))
 
 
@@ -208,6 +210,7 @@ def cross_check(name: str, value: str | None, conf: float, quote: str | None, tr
     checks_numbers = name in {"hearing_date", "date_of_birth", "expiry_date", "a_number", "receipt_number", "hearing_time"}
     if checks_numbers and value not in second:
         reason = reason or "second_reader_disagrees"
+    reason = reason or P.format_problem(name, value)
     span = SourceSpan(text=quote[:300]) if quote else None
     return ExtractedField(name=name, value=value, confidence=conf if not reason else min(conf, 0.5),
                           needs_check=reason is not None, reason=reason, source_span=span)

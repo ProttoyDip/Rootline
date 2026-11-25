@@ -11,6 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.ai.client import ai, prompt
@@ -111,7 +112,15 @@ def emergency(body: EmergencyIn, db: Session = Depends(get_db), user: User = Dep
                        created_at=datetime.fromisoformat(body.created_at.replace("Z", "+00:00")),
                        location=body.location, note=body.note)
     db.add(e)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # A concurrent retry with the same client_id won the race: return that alert, never a 500.
+        db.rollback()
+        won = db.scalar(select(EmergencyEvent).where(EmergencyEvent.client_id == body.client_id))
+        if not won or won.household_id != user.household_id:
+            raise not_found("alert") from None
+        return JSONResponse(_event_dict(db, won), status_code=200)
     notifier.deliver_emergency(db, e, _recipients(db, user.household_id or ""), _alert_body(db, user, e))
     return _event_dict(db, e)
 

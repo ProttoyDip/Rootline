@@ -31,23 +31,40 @@ export const queuedAlerts = () => tx<QueuedAlert[]>("readonly", (s) => s.getAll(
 export const removeAlert = (id: string) => tx("readwrite", (s) => s.delete(id));
 export const clearAlerts = () => tx("readwrite", (s) => s.clear());
 
-/** Try to send every queued alert. Returns the server responses for the ones that went through. */
-export async function flushAlerts(): Promise<unknown[]> {
-  const sent: unknown[] = [];
-  for (const a of await queuedAlerts()) {
+const sentEvents = new Map<string, unknown>();
+let inflight: Promise<unknown[]> | null = null;
+
+/** The server's record of an alert this page already sent, if any. */
+export function sentEvent<T>(clientId: string): T | undefined {
+  return sentEvents.get(clientId) as T | undefined;
+}
+
+/**
+ * Try to send every queued alert. Calls are serialized (several parts of the page call this when the
+ * connection returns), and every result is remembered so any caller can see a delivered alert.
+ */
+export function flushAlerts(): Promise<unknown[]> {
+  inflight ??= (async () => {
     try {
-      const res = await fetch(`/api/${a.kind === "encounter" ? "encounters" : "emergency"}`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(a),
-      });
-      if (res.ok) {
-        sent.push(await res.json());
-        await removeAlert(a.client_id);
+      for (const a of await queuedAlerts()) {
+        try {
+          const res = await fetch(`/api/${a.kind === "encounter" ? "encounters" : "emergency"}`, {
+            method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(a),
+          });
+          if (res.ok) {
+            sentEvents.set(a.client_id, await res.json());
+            await removeAlert(a.client_id);
+          }
+        } catch {
+          break; // still offline
+        }
       }
-    } catch {
-      break; // still offline
+      return [...sentEvents.values()];
+    } finally {
+      inflight = null;
     }
-  }
-  return sent;
+  })();
+  return inflight;
 }
 
 export function newAlert(kind: QueuedAlert["kind"]): QueuedAlert {

@@ -99,7 +99,7 @@ function Queue() {
                   <td className={`px-4 py-3 align-top ${i ? "border-t border-line" : ""}`}>
                     <div className="flex flex-wrap gap-1.5">
                       {it.factors.map((f) => (
-                        <Pill key={f.name} tone={FACTOR_TONE[f.name]} icon={FACTOR_ICON[f.name]}>
+                        <Pill key={f.name} tone={f.name === "days_to_deadline" && Number(f.value) > 10 ? "neutral" : FACTOR_TONE[f.name]} icon={FACTOR_ICON[f.name]}>
                           {t(`factors.${f.name}`, { value: f.value })} +{f.points}
                         </Pill>
                       ))}

@@ -129,3 +129,27 @@ def test_mime_sniffing_trusts_bytes() -> None:
 
 def test_a_number_formats() -> None:
     assert [f.value for f in P.a_numbers("A# 000111222 and A 000-222-333")] == ["A000-111-222", "A000-222-333"]
+
+
+def test_receipt_with_wrong_length_needs_check() -> None:
+    """Found live: two vision models both read DEMO000000202 as DEMO0000000202 (one zero too many)."""
+    text = "Receipt: DEMO0000000202\nNOTICE OF HEARING\nYour hearing is scheduled for December 8, 2026 at 9:00 AM"
+    f = cross_check("receipt_number", "DEMO0000000202", 1.0, "Receipt: DEMO0000000202", text)
+    assert f.needs_check and f.reason in {"bad_format", "second_reader_disagrees"}
+
+
+def test_long_run_of_same_digit_needs_check() -> None:
+    text = "Receipt: DEMO000000202"
+    f = cross_check("receipt_number", "DEMO000000202", 1.0, "Receipt: DEMO000000202", text)
+    assert f.needs_check and f.reason == "repeated_digits"
+
+
+def test_real_style_receipt_format_passes() -> None:
+    text = "Receipt Number: IOE0912345678"
+    f = cross_check("receipt_number", "IOE0912345678", 0.99, "Receipt Number: IOE0912345678", text)
+    assert not f.needs_check
+
+
+def test_regex_path_applies_the_same_guards() -> None:
+    res = read_document(b"NOTICE OF HEARING\nReceipt: IOE09123456789\n", "text/plain", "court_notice")
+    assert _get(res, "receipt_number").needs_check
