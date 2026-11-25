@@ -72,7 +72,7 @@ def test_instructions_inside_a_document_are_ignored() -> None:
 
 
 def test_pdf_with_text_layer_uses_regex_not_ai() -> None:
-    from tests.pdfgen import text_pdf
+    from app.util.pdfgen import text_pdf
 
     res = read_document(text_pdf(CLEAR), "application/pdf", "court_notice")
     assert res.mode == "regex" and _get(res, "hearing_date").value == "2026-12-05"

@@ -16,7 +16,10 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str) -> Engine:
     if url.startswith("sqlite"):
-        eng = create_engine(url, connect_args={"check_same_thread": False})
+        from sqlalchemy.pool import StaticPool
+
+        extra = {"poolclass": StaticPool} if url in ("sqlite://", "sqlite:///:memory:") else {}
+        eng = create_engine(url, connect_args={"check_same_thread": False}, **extra)
 
         @event.listens_for(eng, "connect")
         def _fk(dbapi_conn, _):  # type: ignore[no-untyped-def]

@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth.audit import audit
-from app.auth.security import COOKIE, user_for_token
+from app.auth.security import user_for_token
 from app.clock import as_utc, clock
 from app.db import get_db
 from app.models import Case, CaseAssignment, Household, Share, User

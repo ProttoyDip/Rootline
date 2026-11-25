@@ -137,6 +137,26 @@ paths:
         "204": { description: "Every row and file for the household is gone" }
         "409": { description: "Export was not offered first" }
 
+  /me/locale:
+    put:
+      tags: [auth]
+      summary: Change the signed-in person's language
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [locale]
+              properties:
+                locale: { $ref: "#/components/schemas/Locale" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+
   /me/data:
     get:
       tags: [vault]
@@ -189,7 +209,6 @@ paths:
   /me/quick-hide:
     post:
       tags: [vault]
-      x-roles: [immigrant]
       summary: Revoke all sessions on this device and tell the client to clear local caches
       responses:
         "204": { description: "Hidden" }
@@ -902,6 +921,12 @@ paths:
         "200": { description: "OK" }
 
   /roles:
+    get:
+      tags: [thrive]
+      x-roles: [recruiter]
+      summary: The recruiter's posted roles
+      responses:
+        "200": { description: OK }
     post:
       tags: [thrive]
       x-roles: [recruiter]

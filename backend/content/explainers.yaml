@@ -1,0 +1,85 @@
+# Fixed explainers. Written at build time; NOT yet reviewed by an attorney or fluent speakers.
+version: "2026.11-draft1"
+review_status: needs attorney review and fluent-speaker review before launch
+reviewed_by: null
+school:
+  source_url: https://www.justice.gov/crt/fact-sheet-ensuring-equal-access-public-schools-all-children
+  en:
+    title: "Every child has the right to go to public school"
+    points:
+      - "Public schools must enroll children no matter their or their parents' immigration status (Plyler v. Doe, 1982)."
+      - "Schools should not ask about immigration status, and you do not have to share it."
+      - "You choose who may pick up your child. Keep the school's pickup list up to date."
+      - "If your child is afraid to go to school, talk to the school counselor."
+  es:
+    title: "Todo niño tiene derecho a ir a la escuela pública"
+    points:
+      - "Las escuelas públicas deben inscribir a los niños sin importar su estatus migratorio ni el de sus padres (Plyler v. Doe, 1982)."
+      - "La escuela no debe preguntar por el estatus migratorio, y usted no tiene que compartirlo."
+      - "Usted decide quién puede recoger a su hijo. Mantenga al día la lista de la escuela."
+      - "Si su hijo tiene miedo de ir a la escuela, hable con el consejero escolar."
+  bn:
+    title: "প্রতিটি শিশুর সরকারি স্কুলে পড়ার অধিকার আছে"
+    points:
+      - "শিশু বা তার বাবা-মায়ের অভিবাসন অবস্থা যাই হোক, সরকারি স্কুল শিশুকে ভর্তি নিতে বাধ্য (প্লাইলার বনাম ডো, ১৯৮২)।"
+      - "স্কুলের অভিবাসন অবস্থা জিজ্ঞাসা করা উচিত নয়, আর আপনাকেও তা জানাতে হবে না।"
+      - "আপনার সন্তানকে কে স্কুল থেকে নিতে পারবে তা আপনি ঠিক করবেন। স্কুলের তালিকাটি হালনাগাদ রাখুন।"
+      - "আপনার সন্তান স্কুলে যেতে ভয় পেলে স্কুলের কাউন্সেলরের সাথে কথা বলুন।"
+  ht:
+    title: "Chak timoun gen dwa ale lekòl piblik"
+    points:
+      - "Lekòl piblik yo dwe enskri timoun yo kèlkeswa estati imigrasyon yo oswa paran yo (Plyler v. Doe, 1982)."
+      - "Lekòl la pa ta dwe mande estati imigrasyon, epi ou pa oblije di l."
+      - "Se ou ki chwazi kiyès ki ka vin chèche pitit ou. Kenbe lis lekòl la ajou."
+      - "Si pitit ou pè ale lekòl, pale ak konseye lekòl la."
+  ar:
+    title: "لكل طفل الحق في الذهاب إلى المدرسة العامة"
+    points:
+      - "يجب على المدارس العامة تسجيل الأطفال بغض النظر عن وضع الهجرة لهم أو لوالديهم (قضية بلايلر ضد دو، ١٩٨٢)."
+      - "لا ينبغي للمدرسة أن تسأل عن وضع الهجرة، ولست مضطرًا للإفصاح عنه."
+      - "أنت من يقرر من يمكنه اصطحاب طفلك. حافظ على تحديث قائمة الاصطحاب في المدرسة."
+      - "إذا كان طفلك خائفًا من الذهاب إلى المدرسة، تحدث مع المرشد المدرسي."
+public_charge:
+  source_url: https://www.uscis.gov/green-card/green-card-processes-and-procedures/public-charge
+  en:
+    title: "Will using benefits hurt my immigration case?"
+    points:
+      - "Public charge is a test used in some green card cases. It does not apply to everyone."
+      - "Benefits your US citizen children receive are not counted against you."
+      - "Many people, like asylees and refugees, are not subject to the public charge test."
+      - "Rules can change. Ask your representative before you apply if you are worried."
+  es:
+    title: "¿Usar beneficios afectará mi caso migratorio?"
+    points:
+      - "La carga pública es una prueba que se usa en algunos casos de residencia. No se aplica a todos."
+      - "Los beneficios que reciben sus hijos ciudadanos no cuentan en su contra."
+      - "Muchas personas, como asilados y refugiados, no están sujetas a la prueba de carga pública."
+      - "Las reglas pueden cambiar. Pregunte a su representante antes de solicitar si le preocupa."
+  bn:
+    title: "সুবিধা নিলে কি আমার অভিবাসন মামলার ক্ষতি হবে?"
+    points:
+      - "পাবলিক চার্জ কিছু গ্রিন কার্ড মামলায় ব্যবহৃত একটি পরীক্ষা। এটি সবার ক্ষেত্রে প্রযোজ্য নয়।"
+      - "আপনার মার্কিন নাগরিক সন্তানরা যে সুবিধা পায়, তা আপনার বিরুদ্ধে গণনা করা হয় না।"
+      - "আশ্রয়প্রাপ্ত ও শরণার্থীসহ অনেকের ক্ষেত্রে পাবলিক চার্জ পরীক্ষা প্রযোজ্য নয়।"
+      - "নিয়ম বদলাতে পারে। চিন্তা থাকলে আবেদনের আগে আপনার প্রতিনিধিকে জিজ্ঞাসা করুন।"
+  ht:
+    title: "Èske itilize benefis ap fè dosye imigrasyon m mal?"
+    points:
+      - "Chaj piblik se yon tès yo itilize nan kèk dosye kat vèt. Li pa aplike pou tout moun."
+      - "Benefis pitit ou ki sitwayen ameriken resevwa pa konte kont ou."
+      - "Anpil moun, tankou azile ak refijye, pa sijè a tès chaj piblik la."
+      - "Règ yo ka chanje. Mande reprezantan w anvan ou aplike si w gen enkyetid."
+  ar:
+    title: "هل يضر استخدام المساعدات بقضية الهجرة الخاصة بي؟"
+    points:
+      - "العبء العام اختبار يُستخدم في بعض قضايا البطاقة الخضراء، ولا ينطبق على الجميع."
+      - "المساعدات التي يتلقاها أطفالك المواطنون الأمريكيون لا تُحتسب ضدك."
+      - "كثير من الناس، مثل الحاصلين على اللجوء واللاجئين، لا يخضعون لاختبار العبء العام."
+      - "قد تتغير القواعد. اسأل ممثلك القانوني قبل التقديم إذا كنت قلقًا."
+facility_scripts:
+  source_url: https://www.ice.gov/detain/detention-management
+  en:
+    - "Hello. I am calling about my family member. Their name is [name] and their A-number is [A-number]."
+    - "Is this person at your facility? If not, can you tell me where they were moved?"
+    - "Can they receive legal mail or a call from their attorney, [attorney name]?"
+    - "What are the visiting hours and what ID do visitors need?"

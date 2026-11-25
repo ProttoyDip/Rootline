@@ -1,0 +1,57 @@
+# Encounter Mode rights card. Fixed content: the rights screen never shows AI-generated text (C1.3).
+# Points follow the widely used ILRC "red card" guidance. Written at build time; NOT yet reviewed.
+version: "2026.11-draft1"
+source_url: https://www.ilrc.org/red-cards-tarjetas-rojas
+review_status: needs attorney review and fluent-speaker review before launch
+reviewed_by: null
+cards:
+  en:
+    title: "Know your rights"
+    points:
+      - "You have the right to remain silent. You can say: I choose to remain silent."
+      - "Do not open the door unless an officer shows a warrant signed by a judge. Ask them to slide it under the door."
+      - "You do not have to answer questions about where you were born or your immigration status."
+      - "Do not sign anything without talking to a lawyer first."
+      - "If you are arrested, ask for a lawyer. Do not lie and do not show false documents."
+      - "Stay calm. Do not run and do not resist."
+    footer: "This card is general information, not legal advice."
+  es:
+    title: "Conozca sus derechos"
+    points:
+      - "Tiene derecho a guardar silencio. Puede decir: Elijo guardar silencio."
+      - "No abra la puerta a menos que el agente muestre una orden firmada por un juez. Pida que la pase por debajo de la puerta."
+      - "No tiene que responder preguntas sobre dónde nació ni sobre su estatus migratorio."
+      - "No firme nada sin hablar primero con un abogado."
+      - "Si lo arrestan, pida un abogado. No mienta y no muestre documentos falsos."
+      - "Mantenga la calma. No corra y no se resista."
+    footer: "Esta tarjeta es información general, no asesoría legal."
+  bn:
+    title: "আপনার অধিকার জানুন"
+    points:
+      - "আপনার চুপ থাকার অধিকার আছে। আপনি বলতে পারেন: আমি চুপ থাকতে চাই।"
+      - "বিচারকের সই করা ওয়ারেন্ট না দেখালে দরজা খুলবেন না। দরজার নিচ দিয়ে ওয়ারেন্টটি দিতে বলুন।"
+      - "আপনি কোথায় জন্মেছেন বা আপনার অভিবাসন অবস্থা নিয়ে প্রশ্নের উত্তর দিতে আপনি বাধ্য নন।"
+      - "আইনজীবীর সাথে কথা না বলে কোনো কাগজে সই করবেন না।"
+      - "গ্রেপ্তার হলে আইনজীবী চান। মিথ্যা বলবেন না এবং ভুয়া কাগজ দেখাবেন না।"
+      - "শান্ত থাকুন। দৌড়াবেন না, বাধা দেবেন না।"
+    footer: "এই কার্ডটি সাধারণ তথ্য, আইনি পরামর্শ নয়।"
+  ht:
+    title: "Konnen dwa w"
+    points:
+      - "Ou gen dwa pou w pa di anyen. Ou ka di: Mwen chwazi rete an silans."
+      - "Pa louvri pòt la sof si ofisye a montre yon manda yon jij siyen. Mande l pase l anba pòt la."
+      - "Ou pa oblije reponn kesyon sou kote ou fèt oswa sou estati imigrasyon w."
+      - "Pa siyen anyen san ou pa pale ak yon avoka anvan."
+      - "Si yo arete w, mande yon avoka. Pa bay manti epi pa montre fo papye."
+      - "Rete kalm. Pa kouri epi pa reziste."
+    footer: "Kat sa a se enfòmasyon jeneral, se pa konsèy legal."
+  ar:
+    title: "اعرف حقوقك"
+    points:
+      - "لك الحق في التزام الصمت. يمكنك أن تقول: أختار التزام الصمت."
+      - "لا تفتح الباب إلا إذا أظهر الضابط أمرًا موقّعًا من قاضٍ. اطلب منه أن يمرّره من تحت الباب."
+      - "لست مضطرًا للإجابة عن أسئلة حول مكان ولادتك أو وضعك في الهجرة."
+      - "لا توقّع على أي شيء قبل التحدث مع محامٍ."
+      - "إذا تم القبض عليك، اطلب محاميًا. لا تكذب ولا تُظهر وثائق مزوّرة."
+      - "ابقَ هادئًا. لا تهرب ولا تقاوم."
+    footer: "هذه البطاقة معلومات عامة وليست استشارة قانونية."

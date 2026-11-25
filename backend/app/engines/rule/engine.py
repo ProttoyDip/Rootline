@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -55,7 +55,7 @@ class RuleMissing(KeyError):
     pass
 
 
-@lru_cache(maxsize=None)
+@cache
 def load_file(name: str, rules_dir: Path = RULES_DIR) -> dict[str, Any]:
     data = yaml.safe_load((rules_dir / f"{name}.yaml").read_text(encoding="utf-8"))
     return data if isinstance(data, dict) else {}

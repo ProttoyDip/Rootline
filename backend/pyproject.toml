@@ -3,7 +3,7 @@ testpaths = ["tests"]
 addopts = "-q"
 
 [tool.ruff]
-line-length = 120
+line-length = 140
 target-version = "py312"
 
 [tool.ruff.lint]
@@ -14,3 +14,7 @@ ignore = ["B008"]
 python_version = "3.12"
 ignore_missing_imports = true
 warn_unused_ignores = false
+
+[tool.ruff.lint.per-file-ignores]
+"app/features/*.py" = ["E501"]
+"app/seed.py" = ["E501"]

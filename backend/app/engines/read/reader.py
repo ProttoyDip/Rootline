@@ -150,7 +150,7 @@ def read_labelled_text(text: str, keys: list[str]) -> ReadResult:
 def _downscale(data: bytes) -> tuple[bytes, str]:
     from PIL import Image
 
-    img = Image.open(io.BytesIO(data))
+    img: Image.Image = Image.open(io.BytesIO(data))
     img = img.convert("L") if img.mode not in ("L", "RGB") else img
     quality, side = 85, 1600
     while True:
