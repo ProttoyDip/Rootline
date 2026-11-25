@@ -84,7 +84,8 @@ def refresh_review(db: Session, case: Case) -> ReviewItem:
     days = risk.days_until(future[0], now) if future else None
     score, factors = risk.score(days_to_deadline=days, detained=case.detained, missing_evidence=case.missing_evidence or [],
                                 language=case.language)
-    item = db.scalar(select(ReviewItem).where(ReviewItem.case_id == case.id, ReviewItem.status == "open"))
+    item = db.scalar(select(ReviewItem).where(ReviewItem.case_id == case.id, ReviewItem.kind == "case_review",
+                                              ReviewItem.status == "open"))
     if not item:
         item = ReviewItem(case_id=case.id, kind="case_review")
         db.add(item)

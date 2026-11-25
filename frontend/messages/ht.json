@@ -118,7 +118,12 @@
     "remindersCreated": "{count, plural, =0 {Poko gen rapèl} one {# rapèl mete} other {# rapèl mete}}",
     "remindersWait": "N ap mete rapèl yo lè ou konfime dat la.",
     "readBy": "Li pa {mode}",
-    "modes": { "regex": "rechèch tèks", "ai": "AI, verifye ak paj la", "manual": "ou menm", "seed": "done demonstrasyon" }
+    "modes": {
+      "regex": "rechèch tèks",
+      "ai": "AI, verifye ak paj la",
+      "manual": "ou menm",
+      "seed": "done demonstrasyon"
+    }
   },
   "field": {
     "hearing_date": "Dat",
@@ -155,7 +160,11 @@
     "plan": "Kijan w ap rive la?",
     "planPlaceholder": "Pa egzanp: bis 12 a 7:15, Farida mennen timoun yo",
     "rule": "Règ {id}, vèsyon {version}",
-    "offsets": { "7d": "7 jou anvan", "2d": "2 jou anvan", "morning_of": "Maten jou a" },
+    "offsets": {
+      "7d": "7 jou anvan",
+      "2d": "2 jou anvan",
+      "morning_of": "Maten jou a"
+    },
     "moved": "Mwen demenaje",
     "moveTitle": "Di tribinal la ak USCIS ou demenaje",
     "moveDate": "Dat ou demenaje",
@@ -176,7 +185,11 @@
     "openLocator": "Louvri lokalizatè ofisyèl la",
     "log": "Ekri yon rechèch",
     "result": "Ki sa ou jwenn?",
-    "results": { "not_found": "Pa jwenn", "found": "Jwenn", "moved": "Transfere" },
+    "results": {
+      "not_found": "Pa jwenn",
+      "found": "Jwenn",
+      "moved": "Transfere"
+    },
     "facility": "Non sant lan (si li parèt)",
     "note": "Nòt",
     "submit": "Anrejistre rechèch sa a",
@@ -216,8 +229,18 @@
     "submit": "Fè verifikasyon an",
     "risks": "{count, plural, =0 {Pa gen risk refi} one {# risk refi jwenn} other {# risk refi jwenn}}",
     "checks": "Verifikasyon",
-    "kinds": { "edition": "Edisyon fòm lan", "fee": "Frè", "signature": "Siyati", "evidence": "Prèv" },
-    "status": { "pass": "Oke", "fix": "Korije sa", "check": "Verifye", "check_official": "Gade paj ofisyèl la" },
+    "kinds": {
+      "edition": "Edisyon fòm lan",
+      "fee": "Frè",
+      "signature": "Siyati",
+      "evidence": "Prèv"
+    },
+    "status": {
+      "pass": "Oke",
+      "fix": "Korije sa",
+      "check": "Verifye",
+      "check_official": "Gade paj ofisyèl la"
+    },
     "mismatches": "Non ak dat ki pa koresponn",
     "noMismatch": "Non ak dat yo koresponn sou dokiman w yo.",
     "fix": "Korije dokiman ki pa bon an, oswa mande reprezantan w kiyès pou sèvi."
@@ -233,7 +256,12 @@
     "back": "Retradui",
     "flags": "Chanjman pou gade",
     "noFlags": "Nou pa jwenn chanjman nan non, dat, nimewo oswa pwonon. Yon tradiktè toujou dwe siyen l.",
-    "flagKinds": { "name": "Non", "date": "Dat", "number": "Nimewo", "pronoun": "Pwonon" },
+    "flagKinds": {
+      "name": "Non",
+      "date": "Dat",
+      "number": "Nimewo",
+      "pronoun": "Pwonon"
+    },
     "sign": "Siyen kòm tradiktè",
     "translator": "Non konplè tradiktè a",
     "attest": "Mwen konfime tradiksyon sa a konplè epi egzat.",
@@ -278,7 +306,11 @@
   "benefits": {
     "title": "Benefis",
     "intro": "Nou gade chak moun nan fanmi w apa, paske règ yo depann de chak moun.",
-    "results": { "likely_eligible": "Sanble ka aplike", "likely_not_eligible": "Sanble pa ka aplike", "ask_representative": "Mande anvan" },
+    "results": {
+      "likely_eligible": "Sanble ka aplike",
+      "likely_not_eligible": "Sanble pa ka aplike",
+      "ask_representative": "Mande anvan"
+    },
     "publicCharge": "Èske itilize benefis ap fè dosye m mal?",
     "whoSees": "Ki moun ki pral wè sa"
   },
@@ -308,11 +340,17 @@
     "title": "Karyè",
     "intro": "Di nou objektif ou. Nou li diplòm ou epi nou montre w ki kalite evalyasyon ou bezwen ak pwochen etap yo.",
     "goal": "Objektif ou",
-    "goals": { "licensed_engineer": "Enjenyè ki gen lisans", "office_job": "Travay biwo oswa operasyon" },
+    "goals": {
+      "licensed_engineer": "Enjenyè ki gen lisans",
+      "office_job": "Travay biwo oswa operasyon"
+    },
     "diploma": "Diplòm ou",
     "submit": "Montre etap mwen yo",
     "evaluation": "Evalyasyon ou bezwen",
-    "evaluations": { "course_by_course": "Evalyasyon kou pa kou", "document_by_document": "Evalyasyon dokiman pa dokiman" },
+    "evaluations": {
+      "course_by_course": "Evalyasyon kou pa kou",
+      "document_by_document": "Evalyasyon dokiman pa dokiman"
+    },
     "steps": "Etap pou lisans lan",
     "matches": "Travay ki koresponn",
     "consent": "Kite patwon yo wè pwofil mwen",
@@ -323,10 +361,18 @@
     "title": "Voye lajan lakay",
     "intro": "Gade vrè pri a: frè a, maj to chanj lan ak taks 1% sou lajan kach.",
     "corridor": "Voye bay",
-    "corridors": { "US-BD": "Bangladèch", "US-MX": "Meksik", "US-HT": "Ayiti" },
+    "corridors": {
+      "US-BD": "Bangladèch",
+      "US-MX": "Meksik",
+      "US-HT": "Ayiti"
+    },
     "amount": "Kantite an dola",
     "funding": "Kijan ou peye",
-    "fundings": { "cash": "Kach", "card": "Kat debi", "bank": "Kont labank" },
+    "fundings": {
+      "cash": "Kach",
+      "card": "Kat debi",
+      "bank": "Kont labank"
+    },
     "times": "Konbyen fwa pa ane",
     "tax": "Taks sou kach (1%)",
     "noTax": "Pa gen taks sou kach lè ou peye ak kat oswa labank.",
@@ -455,5 +501,14 @@
   },
   "demo": {
     "banner": "Mòd demonstrasyon: done envante. Rezilta AI yo soti nan repons ki te anrejistre."
+  },
+  "ask": {
+    "title": "Mande reprezantan w",
+    "intro": "Ekri kesyon w. Rootline pa reponn kesyon legal. Nou voye l bay ekip legal ou, epi yon moun ap reponn ou.",
+    "label": "Kesyon w",
+    "submit": "Voye bay ekip legal mwen",
+    "sent": "Voye bay ekip legal ou. Yon moun ap reponn ou.",
+    "emergency": "Sa sanble yon ijans. Peze bouton ijans lan kounye a.",
+    "openEmergency": "Ale nan bouton ijans lan"
   }
 }

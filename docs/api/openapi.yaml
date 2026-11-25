@@ -711,6 +711,34 @@ paths:
       responses:
         "201": { description: "Logged" }
 
+  /questions:
+    post:
+      tags: [queue]
+      x-roles: [immigrant]
+      summary: Ask your representative. Never answered by Rootline; routed to a person. Emergency phrases open the emergency flow.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 2, maxLength: 2000 }
+      responses:
+        "201":
+          description: Routed, or an emergency redirect
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emergency: { type: boolean }
+                  routed: { type: boolean }
+                  next: { type: string }
+                  guard: { type: string, enum: [safe, unsafe, unchecked] }
+                  message: { type: string }
+
   /queue:
     get:
       tags: [queue]

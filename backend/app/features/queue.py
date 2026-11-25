@@ -33,7 +33,7 @@ def item_dict(db: Session, it: ReviewItem) -> dict[str, Any]:
             "case_kind": case.kind if case else None, "language": case.language if case else None,
             "detained": case.detained if case else False, "score": it.score, "factors": it.factors, "status": it.status,
             "decided_by": it.decided_by, "decided_at": as_utc(it.decided_at).isoformat() if it.decided_at else None,
-            "note": it.note}
+            "note": it.note, "detail": it.detail}
 
 
 @router.get("/queue")

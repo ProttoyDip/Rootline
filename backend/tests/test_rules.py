@@ -204,3 +204,9 @@ def test_family_plan_differs_by_state() -> None:
     ny, nj = compute.family_plan_steps("NY"), compute.family_plan_steps("NJ")
     assert isinstance(ny, Rule) and isinstance(nj, Rule)
     assert ny.value["steps"][2]["label"] != nj.value["steps"][2]["label"]
+
+
+def test_civics_short_answer_inside_a_phrase() -> None:
+    """Found by the eval: 'six years' must match the accepted answer 'six'."""
+    assert compute.civics_check("six years", ["6", "six"])
+    assert not compute.civics_check("sixteen", ["6", "six"])

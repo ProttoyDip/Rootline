@@ -329,6 +329,10 @@ def coach_session(body: CoachIn, db: Session = Depends(get_db), user: User = Dep
                              timeout=25)
         except ProviderUnavailable:
             return {"mode": body.mode, "lesson": None, "event": event, "message": "ai_unavailable"}
+        from app.ai import guard
+
+        if guard.check(lesson, role="assistant").blocked:
+            return {"mode": body.mode, "lesson": None, "event": event, "message": "ai_unavailable"}
         return {"mode": body.mode, "lesson": lesson, "event": event, "lesson_mode": ai.mode}
     rules = engine.require("civics", "test_rules").value
     bank = [q["id"] for q in engine.require("civics", "practice_questions").value]

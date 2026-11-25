@@ -90,7 +90,7 @@ def normalise_answer(text: str) -> str:
 
 def civics_check(answer: str, accepted: list[str]) -> bool:
     a = normalise_answer(answer)
-    return any(a == normalise_answer(x) or (len(x) > 3 and normalise_answer(x) in a) for x in accepted)
+    return any(a == normalise_answer(x) or re.search(rf"\b{re.escape(normalise_answer(x))}\b", a) is not None for x in accepted)
 
 
 def naturalization_date(resident_since: date, married_to_citizen: bool, trips: list[tuple[date, date]]) -> dict[str, Any]:

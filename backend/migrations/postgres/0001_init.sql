@@ -360,6 +360,7 @@ CREATE TABLE review_item (
 	decided_by VARCHAR(32), 
 	decided_at TIMESTAMP WITH TIME ZONE, 
 	note TEXT, 
+	detail TEXT, 
 	PRIMARY KEY (id), 
 	FOREIGN KEY(case_id) REFERENCES legal_case (id) ON DELETE CASCADE
 );

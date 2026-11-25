@@ -315,8 +315,18 @@ PRONOUNS = {
 }
 
 
+NUMBER_WORDS = {
+    "once": "1", "twice": "2", "thrice": "3", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6",
+    "seven": "7", "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "twenty": "20", "thirty": "30",
+    "forty": "40", "fifty": "50", "hundred": "100", "thousand": "1000",
+}
+
+
 def _numbers(s: str) -> list[str]:
-    return re.findall(r"\d+(?:[.,:/]\d+)*", s)
+    """Whole number tokens, with number words normalised ("twice" -> 2). Compared as tokens, never substrings."""
+    digits = re.findall(r"\b\d+(?:[.,:/]\d+)*\b", s)
+    words = [NUMBER_WORDS[w] for w in re.findall(r"[a-z]+", s.lower()) if w in NUMBER_WORDS]
+    return sorted(digits + words)
 
 
 def _caps(s: str) -> set[str]:
@@ -334,9 +344,12 @@ def _pronoun_counts(s: str, lang: str) -> dict[str, int]:
 
 def translation_flags(source: str, back: str, lang: str = "en") -> list[dict[str, Any]]:
     flags: list[dict[str, Any]] = []
-    for n in _numbers(source):
-        if n not in back:
-            flags.append({"kind": "number", "source_token": n, "back_token": None})
+    src_n, back_n = _numbers(source), _numbers(back)
+    for n in src_n:
+        if src_n.count(n) != back_n.count(n):
+            others = [b for b in back_n if b not in src_n]
+            flags.append({"kind": "number", "source_token": n, "back_token": others[0] if others else None})
+            break
     for d in P.dates(source):
         if d.value not in {x.value for x in P.dates(back)}:
             flags.append({"kind": "date", "source_token": source[d.start:d.end], "back_token": None})
@@ -382,6 +395,10 @@ def translate(body: TranslationIn, db: Session = Depends(get_db), user: User = D
         back = run(forward, body.target_locale, body.source_locale)
     except ProviderUnavailable as exc:
         raise unavailable(exc, "Ask a translator to translate it by hand.") from exc
+    from app.ai import guard
+
+    if guard.check(forward, role="assistant").blocked:
+        raise bad_request("blocked", "We couldn't produce a safe translation. Ask a translator to do it by hand.", 422)
     t = Translation(household_id=hh.id, source_locale=body.source_locale, target_locale=body.target_locale,
                     source_text=body.text, translated_text=forward, back_translation=back,
                     flags=translation_flags(body.text, back, body.source_locale), mode=ai.mode)

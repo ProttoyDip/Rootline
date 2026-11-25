@@ -118,7 +118,12 @@
     "remindersCreated": "{count, plural, =0 {No reminders yet} one {# reminder set} other {# reminders set}}",
     "remindersWait": "We'll set reminders after you confirm the date.",
     "readBy": "Read by {mode}",
-    "modes": { "regex": "text matching", "ai": "AI, checked against the page", "manual": "you", "seed": "demo data" }
+    "modes": {
+      "regex": "text matching",
+      "ai": "AI, checked against the page",
+      "manual": "you",
+      "seed": "demo data"
+    }
   },
   "field": {
     "hearing_date": "Date",
@@ -155,7 +160,11 @@
     "plan": "How will you get there?",
     "planPlaceholder": "For example: bus 12 at 7:15, Farida drives the kids",
     "rule": "Rule {id}, version {version}",
-    "offsets": { "7d": "7 days before", "2d": "2 days before", "morning_of": "The morning of" },
+    "offsets": {
+      "7d": "7 days before",
+      "2d": "2 days before",
+      "morning_of": "The morning of"
+    },
     "moved": "I moved",
     "moveTitle": "Tell the court and USCIS you moved",
     "moveDate": "Date you moved",
@@ -176,7 +185,11 @@
     "openLocator": "Open the official locator",
     "log": "Log a check",
     "result": "What did you find?",
-    "results": { "not_found": "Not found", "found": "Found", "moved": "Moved" },
+    "results": {
+      "not_found": "Not found",
+      "found": "Found",
+      "moved": "Moved"
+    },
     "facility": "Facility name (if shown)",
     "note": "Note",
     "submit": "Save this check",
@@ -216,8 +229,18 @@
     "submit": "Run the check",
     "risks": "{count, plural, =0 {No rejection risks found} one {# rejection risk found} other {# rejection risks found}}",
     "checks": "Checks",
-    "kinds": { "edition": "Form edition", "fee": "Fee", "signature": "Signature", "evidence": "Evidence" },
-    "status": { "pass": "OK", "fix": "Fix this", "check": "Check", "check_official": "Check the official page" },
+    "kinds": {
+      "edition": "Form edition",
+      "fee": "Fee",
+      "signature": "Signature",
+      "evidence": "Evidence"
+    },
+    "status": {
+      "pass": "OK",
+      "fix": "Fix this",
+      "check": "Check",
+      "check_official": "Check the official page"
+    },
     "mismatches": "Names and dates that don't match",
     "noMismatch": "Names and dates match across your documents.",
     "fix": "Fix the document that is wrong, or ask your representative which one to use."
@@ -233,7 +256,12 @@
     "back": "Translated back",
     "flags": "Changes to look at",
     "noFlags": "No changed names, dates, numbers or pronouns found. A translator still needs to sign it.",
-    "flagKinds": { "name": "Name", "date": "Date", "number": "Number", "pronoun": "Pronoun" },
+    "flagKinds": {
+      "name": "Name",
+      "date": "Date",
+      "number": "Number",
+      "pronoun": "Pronoun"
+    },
     "sign": "Sign as translator",
     "translator": "Translator's full name",
     "attest": "I confirm this translation is complete and accurate.",
@@ -278,7 +306,11 @@
   "benefits": {
     "title": "Benefits",
     "intro": "Each person in your family is checked on their own, because rules depend on each person.",
-    "results": { "likely_eligible": "Likely can apply", "likely_not_eligible": "Likely can't apply", "ask_representative": "Ask first" },
+    "results": {
+      "likely_eligible": "Likely can apply",
+      "likely_not_eligible": "Likely can't apply",
+      "ask_representative": "Ask first"
+    },
     "publicCharge": "Will using benefits hurt my case?",
     "whoSees": "Who will see this"
   },
@@ -308,11 +340,17 @@
     "title": "Career",
     "intro": "Tell us your goal. We read your diploma and show what kind of evaluation you need and the next steps.",
     "goal": "Your goal",
-    "goals": { "licensed_engineer": "Licensed engineer", "office_job": "Office or operations job" },
+    "goals": {
+      "licensed_engineer": "Licensed engineer",
+      "office_job": "Office or operations job"
+    },
     "diploma": "Your diploma",
     "submit": "Show my steps",
     "evaluation": "Evaluation you need",
-    "evaluations": { "course_by_course": "Course-by-course evaluation", "document_by_document": "Document-by-document evaluation" },
+    "evaluations": {
+      "course_by_course": "Course-by-course evaluation",
+      "document_by_document": "Document-by-document evaluation"
+    },
     "steps": "Licence steps",
     "matches": "Matching jobs",
     "consent": "Let employers see my profile",
@@ -323,10 +361,18 @@
     "title": "Send money home",
     "intro": "See the true cost: the fee, the exchange-rate margin and the 1% tax on cash.",
     "corridor": "Sending to",
-    "corridors": { "US-BD": "Bangladesh", "US-MX": "Mexico", "US-HT": "Haiti" },
+    "corridors": {
+      "US-BD": "Bangladesh",
+      "US-MX": "Mexico",
+      "US-HT": "Haiti"
+    },
     "amount": "Amount in US dollars",
     "funding": "How you pay",
-    "fundings": { "cash": "Cash", "card": "Debit card", "bank": "Bank account" },
+    "fundings": {
+      "cash": "Cash",
+      "card": "Debit card",
+      "bank": "Bank account"
+    },
     "times": "Times a year",
     "tax": "Cash tax (1%)",
     "noTax": "No cash tax when you pay by card or bank.",
@@ -455,5 +501,14 @@
   },
   "demo": {
     "banner": "Demo mode: invented data. AI results come from recorded responses."
+  },
+  "ask": {
+    "title": "Ask your representative",
+    "intro": "Write your question. Rootline doesn't answer legal questions. We send it to your legal team, and a person replies.",
+    "label": "Your question",
+    "submit": "Send to my legal team",
+    "sent": "Sent to your legal team. A person will reply.",
+    "emergency": "This sounds like an emergency. Hold the emergency button now.",
+    "openEmergency": "Go to the emergency button"
   }
 }

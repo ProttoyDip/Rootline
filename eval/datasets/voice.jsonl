@@ -1,0 +1,20 @@
+{"id": "voice-00", "question_id": "q1", "answer": "the constitution", "correct": true}
+{"id": "voice-01", "question_id": "q2", "answer": "one hundred", "correct": true}
+{"id": "voice-02", "question_id": "q3", "answer": "six years", "correct": true}
+{"id": "voice-03", "question_id": "q5", "answer": "nine", "correct": true}
+{"id": "voice-04", "question_id": "q6", "answer": "Washington D.C.", "correct": true}
+{"id": "voice-05", "question_id": "q7", "answer": "July 4th", "correct": true}
+{"id": "voice-06", "question_id": "q8", "answer": "Thomas Jefferson", "correct": true}
+{"id": "voice-07", "question_id": "q11", "answer": "George Washington", "correct": true}
+{"id": "voice-08", "question_id": "q12", "answer": "the Bill of Rights", "correct": true}
+{"id": "voice-09", "question_id": "q16", "answer": "four", "correct": true}
+{"id": "voice-10", "question_id": "q14", "answer": "Lincoln", "correct": true}
+{"id": "voice-11", "question_id": "q18", "answer": "Star Spangled Banner", "correct": true}
+{"id": "voice-12", "question_id": "q2", "answer": "fifty", "correct": false}
+{"id": "voice-13", "question_id": "q5", "answer": "seven", "correct": false}
+{"id": "voice-14", "question_id": "q8", "answer": "Lincoln", "correct": false}
+{"id": "voice-15", "question_id": "q11", "answer": "Jefferson", "correct": false}
+{"id": "voice-16", "question_id": "q15", "answer": "July", "correct": false}
+{"id": "voice-17", "question_id": "q16", "answer": "six", "correct": false}
+{"id": "voice-18", "question_id": "q9", "answer": "pacific", "correct": false}
+{"id": "voice-19", "question_id": "q24", "answer": "new york city", "correct": false}

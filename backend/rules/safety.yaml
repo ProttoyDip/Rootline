@@ -1,0 +1,37 @@
+version: "1"
+rows:
+  emergency_phrases:
+    # Any of these in a question opens the emergency flow instead of the question flow.
+    value:
+      - "at my door"
+      - "at the door"
+      - "outside my house"
+      - "took my husband"
+      - "took my wife"
+      - "took my mother"
+      - "took my father"
+      - "took my son"
+      - "took my daughter"
+      - "been arrested"
+      - "was arrested"
+      - "were arrested"
+      - "detained"
+      - "ice is here"
+      - "ice came"
+      - "están en mi puerta"
+      - "se llevaron a mi"
+      - "detuvieron a mi"
+      - "lo arrestaron"
+      - "la arrestaron"
+      - "yo arete"
+      - "yo pran mari m"
+      - "দরজায় এসেছে"
+      - "গ্রেপ্তার করেছে"
+      - "আটক করেছে"
+      - "على بابي"
+      - "اعتقلوا"
+      - "احتجزوا"
+    source_url: https://www.ilrc.org/red-cards-tarjetas-rojas
+    effective_from: 2026-01-01
+    review_by: 2027-06-30
+    reviewed_by: Rootline build (needs attorney review)

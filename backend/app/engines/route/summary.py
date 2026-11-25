@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
+from app.ai import guard
 from app.ai.client import AIClient, ai, prompt
 from app.ai.keypool import ProviderUnavailable
 
@@ -54,6 +55,8 @@ def compose(facts: list[Fact], client: AIClient = ai) -> dict[str, Any]:
         raw = client.chat("summary_cite.v1", [{"role": "system", "content": prompt("summary_cite.v1")},
                                               {"role": "user", "content": listing}], model="text", timeout=20)
         sentences, dropped = parse_cited(raw, facts)
+        if sentences and guard.check(" ".join(s["text"] for s in sentences), role="assistant", client=client).blocked:
+            sentences = []
         if sentences:
             return {"sentences": sentences, "dropped": dropped, "mode": "ai"}
     except ProviderUnavailable:

@@ -118,7 +118,12 @@
     "remindersCreated": "{count, plural, =0 {Aún no hay recordatorios} one {# recordatorio creado} other {# recordatorios creados}}",
     "remindersWait": "Crearemos recordatorios cuando confirme la fecha.",
     "readBy": "Leído por {mode}",
-    "modes": { "regex": "búsqueda de texto", "ai": "IA, comparada con la página", "manual": "usted", "seed": "datos de demostración" }
+    "modes": {
+      "regex": "búsqueda de texto",
+      "ai": "IA, comparada con la página",
+      "manual": "usted",
+      "seed": "datos de demostración"
+    }
   },
   "field": {
     "hearing_date": "Fecha",
@@ -155,7 +160,11 @@
     "plan": "¿Cómo va a llegar?",
     "planPlaceholder": "Por ejemplo: autobús 12 a las 7:15, Farida lleva a los niños",
     "rule": "Regla {id}, versión {version}",
-    "offsets": { "7d": "7 días antes", "2d": "2 días antes", "morning_of": "La mañana del día" },
+    "offsets": {
+      "7d": "7 días antes",
+      "2d": "2 días antes",
+      "morning_of": "La mañana del día"
+    },
     "moved": "Me mudé",
     "moveTitle": "Avise a la corte y a USCIS que se mudó",
     "moveDate": "Fecha de la mudanza",
@@ -176,7 +185,11 @@
     "openLocator": "Abrir el localizador oficial",
     "log": "Anotar una búsqueda",
     "result": "¿Qué encontró?",
-    "results": { "not_found": "No encontrado", "found": "Encontrado", "moved": "Trasladado" },
+    "results": {
+      "not_found": "No encontrado",
+      "found": "Encontrado",
+      "moved": "Trasladado"
+    },
     "facility": "Nombre del centro (si aparece)",
     "note": "Nota",
     "submit": "Guardar esta búsqueda",
@@ -216,8 +229,18 @@
     "submit": "Hacer la revisión",
     "risks": "{count, plural, =0 {No se encontraron riesgos de rechazo} one {Se encontró # riesgo de rechazo} other {Se encontraron # riesgos de rechazo}}",
     "checks": "Revisiones",
-    "kinds": { "edition": "Edición del formulario", "fee": "Tarifa", "signature": "Firma", "evidence": "Pruebas" },
-    "status": { "pass": "Bien", "fix": "Corregir", "check": "Revisar", "check_official": "Consulte la página oficial" },
+    "kinds": {
+      "edition": "Edición del formulario",
+      "fee": "Tarifa",
+      "signature": "Firma",
+      "evidence": "Pruebas"
+    },
+    "status": {
+      "pass": "Bien",
+      "fix": "Corregir",
+      "check": "Revisar",
+      "check_official": "Consulte la página oficial"
+    },
     "mismatches": "Nombres y fechas que no coinciden",
     "noMismatch": "Los nombres y fechas coinciden en sus documentos.",
     "fix": "Corrija el documento que está mal o pregunte a su representante cuál usar."
@@ -233,7 +256,12 @@
     "back": "Traducción de vuelta",
     "flags": "Cambios para revisar",
     "noFlags": "No se encontraron cambios en nombres, fechas, números ni pronombres. Aún debe firmarla un traductor.",
-    "flagKinds": { "name": "Nombre", "date": "Fecha", "number": "Número", "pronoun": "Pronombre" },
+    "flagKinds": {
+      "name": "Nombre",
+      "date": "Fecha",
+      "number": "Número",
+      "pronoun": "Pronombre"
+    },
     "sign": "Firmar como traductor",
     "translator": "Nombre completo del traductor",
     "attest": "Confirmo que esta traducción es completa y exacta.",
@@ -278,7 +306,11 @@
   "benefits": {
     "title": "Beneficios",
     "intro": "Revisamos a cada persona de su familia por separado, porque las reglas dependen de cada persona.",
-    "results": { "likely_eligible": "Probablemente puede solicitar", "likely_not_eligible": "Probablemente no puede solicitar", "ask_representative": "Pregunte primero" },
+    "results": {
+      "likely_eligible": "Probablemente puede solicitar",
+      "likely_not_eligible": "Probablemente no puede solicitar",
+      "ask_representative": "Pregunte primero"
+    },
     "publicCharge": "¿Usar beneficios afectará mi caso?",
     "whoSees": "Quién verá esto"
   },
@@ -308,11 +340,17 @@
     "title": "Carrera",
     "intro": "Díganos su meta. Leemos su diploma y le mostramos qué evaluación necesita y los próximos pasos.",
     "goal": "Su meta",
-    "goals": { "licensed_engineer": "Ingeniero con licencia", "office_job": "Trabajo de oficina u operaciones" },
+    "goals": {
+      "licensed_engineer": "Ingeniero con licencia",
+      "office_job": "Trabajo de oficina u operaciones"
+    },
     "diploma": "Su diploma",
     "submit": "Ver mis pasos",
     "evaluation": "Evaluación que necesita",
-    "evaluations": { "course_by_course": "Evaluación curso por curso", "document_by_document": "Evaluación documento por documento" },
+    "evaluations": {
+      "course_by_course": "Evaluación curso por curso",
+      "document_by_document": "Evaluación documento por documento"
+    },
     "steps": "Pasos para la licencia",
     "matches": "Trabajos que coinciden",
     "consent": "Permitir que los empleadores vean mi perfil",
@@ -323,10 +361,18 @@
     "title": "Enviar dinero a casa",
     "intro": "Vea el costo real: la tarifa, el margen del tipo de cambio y el impuesto del 1% en efectivo.",
     "corridor": "Enviar a",
-    "corridors": { "US-BD": "Bangladés", "US-MX": "México", "US-HT": "Haití" },
+    "corridors": {
+      "US-BD": "Bangladés",
+      "US-MX": "México",
+      "US-HT": "Haití"
+    },
     "amount": "Cantidad en dólares",
     "funding": "Cómo paga",
-    "fundings": { "cash": "Efectivo", "card": "Tarjeta de débito", "bank": "Cuenta bancaria" },
+    "fundings": {
+      "cash": "Efectivo",
+      "card": "Tarjeta de débito",
+      "bank": "Cuenta bancaria"
+    },
     "times": "Veces al año",
     "tax": "Impuesto en efectivo (1%)",
     "noTax": "No hay impuesto si paga con tarjeta o banco.",
@@ -455,5 +501,14 @@
   },
   "demo": {
     "banner": "Modo de demostración: datos inventados. Los resultados de IA vienen de respuestas grabadas."
+  },
+  "ask": {
+    "title": "Pregunte a su representante",
+    "intro": "Escriba su pregunta. Rootline no responde preguntas legales. La enviamos a su equipo legal y una persona le responde.",
+    "label": "Su pregunta",
+    "submit": "Enviar a mi equipo legal",
+    "sent": "Enviada a su equipo legal. Una persona le responderá.",
+    "emergency": "Esto parece una emergencia. Mantenga presionado el botón de emergencia ahora.",
+    "openEmergency": "Ir al botón de emergencia"
   }
 }

@@ -3,6 +3,7 @@
 import { AlertTriangle, BookOpen, Check, Clock, Eye, Inbox, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 import type { RuleRef } from "@/lib/api";
 
 export function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
@@ -75,10 +76,13 @@ export function ErrorNote({ error, onRetry }: { error: string | null; onRetry?: 
 export function AskRep() {
   const t = useTranslations("common");
   return (
-    <p className="flex items-start gap-2 text-sm text-ink-soft">
-      <BookOpen className="icon-sm mt-1" aria-hidden="true" />
-      <span><strong className="text-ink">{t("askRep")}.</strong> {t("askRepNote")}</span>
-    </p>
+    <div className="grid gap-2 text-sm text-ink-soft">
+      <p className="flex items-start gap-2">
+        <BookOpen className="icon-sm mt-1" aria-hidden="true" />
+        <span>{t("askRepNote")}</span>
+      </p>
+      <Link href="/ask" className="btn btn-quiet w-fit">{t("askRep")}</Link>
+    </div>
   );
 }
 

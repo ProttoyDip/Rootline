@@ -224,6 +224,9 @@ def test_planted_i_to_we_is_highlighted_and_draft_until_signed(login, monkeypatc
 
     replies = iter(["Nosotros salimos de Bangladesh el 3 de marzo de 2024.", "We left Bangladesh on March 3, 2024."])
     monkeypatch.setattr(protect.ai, "chat", lambda *a, **k: next(replies))
+    from app.ai import guard
+
+    monkeypatch.setattr(guard, "check", lambda *a, **k: guard.GuardResult("safe"))
     c = login("immigrant")
     out = c.post("/translations", json={"text": "I left Bangladesh on March 3, 2024.", "source_locale": "en",
                                         "target_locale": "es"}).json()
@@ -466,3 +469,20 @@ def test_concurrent_emergency_retries_never_500(login, app_db, monkeypatch) -> N
     assert again.status_code == 200 and again.json()["id"] == first["id"]
     with app_db() as db:
         assert len(db.scalars(select(EmergencyEvent)).all()) == 1
+
+
+@pytest.mark.parametrize("src,back", [
+    ("I paid 400 dollars.", "I paid 4000 dollars."),      # found by the eval: substring match missed this
+    ("They hit me twice.", "They hit me three times."),   # number words
+    ("I waited three days.", "I waited four days."),
+])
+def test_translation_number_changes_are_flagged(src: str, back: str) -> None:
+    from app.features.protect import translation_flags
+
+    assert any(f["kind"] == "number" for f in translation_flags(src, back, "en"))
+
+
+def test_unchanged_numbers_are_not_flagged() -> None:
+    from app.features.protect import translation_flags
+
+    assert not [f for f in translation_flags("I paid 400 dollars twice.", "I paid 400 dollars twice.", "en") if f["kind"] == "number"]
