@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rootline design preview</title>
+<meta name="description" content="Stage 1 design direction for Rootline: palette, type in Latin, Bengali and Arabic, the root line, and static mockups of the immigrant home, emergency screen and attorney queue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+/* ---------- Tokens (DESIGN.md, with the AA adjustments in contrast.md) ---------- */
+:root {
+  --harbour: #1D4E6B;
+  --harbour-ink: #123448;
+  --paper: #F3F6F5;
+  --surface: #FFFFFF;
+  --ink: #101820;
+  --ink-soft: #4A5A66;
+  --line: #D5DEDD;
+  --line-strong: #7A8A94;
+  --marigold: #E0A526;
+  --marigold-edge: #B98310;
+  --on-marigold: #101820;
+  --safe: #2E7D5B;
+  --caution: #9A5D00;
+  --danger: #C62828;
+  --danger-fill: #C62828;
+  --on-danger: #FFFFFF;
+  --on-harbour: #FFFFFF;
+  --safe-tint: #E6F2EC;
+  --caution-tint: #FBF0DD;
+  --danger-tint: #FCEAEA;
+  --harbour-tint: #E3EDF3;
+  --shadow-float: 0 8px 24px rgb(16 40 56 / 0.14);
+
+  --font-latin: "Source Sans 3", system-ui, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Source Sans 3", sans-serif;
+  --font-ar: "Noto Sans Arabic", "Source Sans 3", sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-control: 10px; --r-panel: 16px;
+  --t-14: 0.875rem; --t-16: 1rem; --t-18: 1.125rem; --t-22: 1.375rem; --t-28: 1.75rem; --t-36: 2.25rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --harbour: #6FA8C8; --harbour-ink: #9CC4DA; --paper: #0F1A20; --surface: #16242C;
+    --ink: #E6EEF0; --ink-soft: #A7B6BE; --line: #2A3B45; --line-strong: #6E808B;
+    --marigold-edge: #E0A526; --on-marigold: #0F1A20;
+    --safe: #5FBF92; --caution: #E2A24A; --danger: #FF6B66; --on-harbour: #0F1A20;
+    --safe-tint: #173A2D; --caution-tint: #3A2C14; --danger-tint: #3D1C1D; --harbour-tint: #1D3442;
+    --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --harbour: #6FA8C8; --harbour-ink: #9CC4DA; --paper: #0F1A20; --surface: #16242C;
+  --ink: #E6EEF0; --ink-soft: #A7B6BE; --line: #2A3B45; --line-strong: #6E808B;
+  --marigold-edge: #E0A526; --on-marigold: #0F1A20;
+  --safe: #5FBF92; --caution: #E2A24A; --danger: #FF6B66; --on-harbour: #0F1A20;
+  --safe-tint: #173A2D; --caution-tint: #3A2C14; --danger-tint: #3D1C1D; --harbour-tint: #1D3442;
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-latin); font-size: var(--t-16); line-height: 1.5;
+}
+:lang(bn) { font-family: var(--font-bn); line-height: 1.6; }
+:lang(ar) { font-family: var(--font-ar); line-height: 1.6; }
+h1, h2, h3, h4, p { margin: 0; }
+a { color: var(--harbour); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--harbour); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.skip { position: absolute; inset-inline-start: var(--s4); inset-block-start: -60px; background: var(--surface); padding: var(--s2) var(--s4); border-radius: var(--r-control); border: 1px solid var(--line-strong); }
+.skip:focus { inset-block-start: var(--s4); }
+.icon { width: 20px; height: 20px; stroke-width: 1.5; flex: none; }
+.icon-sm { width: 16px; height: 16px; stroke-width: 1.5; flex: none; }
+[dir="rtl"] .mirror { transform: scaleX(-1); }
+
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--s4); }
+header.top { border-block-end: 1px solid var(--line); background: var(--surface); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 64px; flex-wrap: wrap; }
+.wordmark { font-weight: 700; font-size: var(--t-22); letter-spacing: -0.01em; color: var(--ink); }
+.theme-switch { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; background: var(--surface); }
+.theme-switch button { font: inherit; font-size: var(--t-14); border: 0; background: transparent; color: var(--ink); padding: 6px 14px; border-radius: 999px; min-height: 36px; cursor: pointer; }
+.theme-switch button[aria-checked="true"] { background: var(--harbour); color: var(--on-harbour); }
+
+section.block { padding-block: var(--s7); border-block-end: 1px solid var(--line); }
+section.block > .wrap > h2 { font-size: var(--t-28); line-height: 1.25; margin-block-end: var(--s2); }
+section.block > .wrap > p.lede { color: var(--ink-soft); max-width: 68ch; margin-block-end: var(--s6); }
+
+/* ---------- Palette ---------- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--s4); }
+.swatch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); overflow: hidden; }
+.swatch .chip { height: 72px; border-block-end: 1px solid var(--line); }
+.swatch .meta { padding: var(--s3) var(--s4); font-size: var(--t-14); }
+.swatch .meta strong { display: block; font-size: var(--t-16); }
+.swatch .meta span { color: var(--ink-soft); }
+.rules { margin-block-start: var(--s6); display: grid; gap: var(--s2); max-width: 75ch; color: var(--ink-soft); padding-inline-start: var(--s5); }
+
+/* ---------- Type ---------- */
+.type-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s5); }
+.specimen { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: var(--s5); display: grid; gap: var(--s3); align-content: start; }
+.specimen .label { font-family: var(--font-latin); font-size: var(--t-14); color: var(--ink-soft); }
+.specimen .t36 { font-size: var(--t-36); font-weight: 700; line-height: 1.2; }
+.specimen .t28 { font-size: var(--t-28); font-weight: 600; line-height: 1.25; }
+.specimen .t22 { font-size: var(--t-22); font-weight: 600; line-height: 1.3; }
+.specimen .t18 { font-size: var(--t-18); }
+.specimen .t16 { font-size: var(--t-16); }
+.specimen .t14 { font-size: var(--t-14); color: var(--ink-soft); }
+.scale { margin-block-start: var(--s5); display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: baseline; color: var(--ink-soft); font-size: var(--t-14); }
+.scale b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Shared components ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 48px; padding: 0 var(--s5); border-radius: var(--r-control);
+  font: inherit; font-weight: 600; font-size: var(--t-16); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: background-color 160ms ease-out, transform 160ms ease-out;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--harbour); color: var(--on-harbour); }
+.btn-primary:hover { background: var(--harbour-ink); }
+.btn-quiet { background: transparent; color: var(--harbour); border-color: var(--line-strong); }
+.btn-block { width: 100%; }
+.pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px; font-size: var(--t-14); font-weight: 600; white-space: nowrap; min-height: 28px; }
+.pill-safe { color: var(--safe); background: var(--safe-tint); }
+.pill-caution { color: var(--caution); background: var(--caution-tint); }
+.pill-danger { color: var(--danger); background: var(--danger-tint); }
+.pill-today { color: var(--on-marigold); background: var(--marigold); }
+.pill-neutral { color: var(--ink-soft); background: var(--paper); border: 1px solid var(--line); }
+
+/* ---------- Root line demo ---------- */
+.rootline-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.rl-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: var(--s5); }
+.rl-notes { display: grid; gap: var(--s3); color: var(--ink-soft); max-width: 60ch; }
+.rl-notes strong { color: var(--ink); }
+.rl-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-block-start: var(--s5); }
+
+/* The timeline: root line on the inline-start edge, events on it or hanging off it */
+.timeline { position: relative; list-style: none; margin: 0; padding: 0; padding-inline-start: 44px; display: grid; gap: var(--s4); }
+.timeline .rl-svg { position: absolute; inset-block: 0; inset-inline-start: 0; width: 24px; height: 100%; overflow: visible; }
+.timeline .rl-svg path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.timeline .rl-future { stroke: var(--line-strong); stroke-dasharray: 2 6; }
+.timeline .rl-grown { stroke: var(--harbour); }
+@media (prefers-reduced-motion: no-preference) {
+  .timeline .rl-grown.animate { transition: stroke-dashoffset 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+.ev { position: relative; min-height: 44px; display: grid; gap: 2px; }
+.ev .node { position: absolute; inset-inline-start: -38px; inset-block-start: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--harbour); background: var(--surface); }
+.ev.done .node { background: var(--harbour); }
+.ev.up .node { inset-inline-start: -26px; }
+.ev.up .tick { position: absolute; inset-inline-start: -32px; inset-block-start: 10px; width: 8px; height: 2px; background: var(--line-strong); border-radius: 2px; }
+.ev .what { font-weight: 600; }
+.ev .when { color: var(--ink-soft); font-size: var(--t-14); }
+.ev .tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block-start: 4px; }
+.ev.today .what::after { content: none; }
+
+/* ---------- Mockups ---------- */
+.mock-row { display: flex; flex-wrap: wrap; gap: var(--s6); align-items: flex-start; }
+.mock-row > figure { margin: 0; flex: 1 1 360px; max-width: 390px; min-width: 0; }
+.desk-main > * { min-width: 0; }
+.mock-cap { font-size: var(--t-14); color: var(--ink-soft); margin-block-start: var(--s3); max-width: 390px; }
+.phone {
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 32px; background: var(--paper);
+  padding: 10px; position: relative;
+}
+.phone .screen { border-radius: 24px; overflow: hidden; background: var(--paper); position: relative; min-height: 760px; display: flex; flex-direction: column; }
+.statusbar { display: flex; justify-content: space-between; padding: 10px 20px 4px; font-size: 13px; color: var(--ink-soft); font-family: var(--font-latin); direction: ltr; }
+.app-head { display: flex; align-items: center; justify-content: space-between; padding: var(--s3) var(--s4); gap: var(--s3); }
+.app-head .hello { font-size: var(--t-22); font-weight: 700; line-height: 1.3; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--r-control); border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.app-body { padding: 0 var(--s4) 132px; display: grid; gap: var(--s5); }
+.sec-title { font-size: var(--t-18); font-weight: 700; margin-block-end: var(--s3); }
+
+.nextup { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: var(--s4); display: grid; gap: var(--s3); position: relative; overflow: hidden; }
+.nextup.soon { border-inline-start: 6px solid var(--marigold-edge); }
+.nextup .kicker { display: flex; align-items: center; gap: var(--s2); color: var(--ink-soft); font-size: var(--t-14); font-weight: 600; }
+.nextup .title { font-size: var(--t-22); font-weight: 700; line-height: 1.3; }
+.nextup .rel { font-size: var(--t-28); font-weight: 700; line-height: 1.2; color: var(--harbour); }
+.nextup .facts { display: grid; gap: 6px; color: var(--ink); }
+.nextup .facts div { display: flex; gap: var(--s2); align-items: flex-start; }
+.nextup .facts .icon-sm { margin-block-start: 3px; color: var(--ink-soft); }
+.linkish { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-14); font-weight: 600; color: var(--harbour); background: none; border: 0; padding: 0; cursor: pointer; min-height: 44px; font-family: inherit; }
+
+.who { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: var(--s4); }
+.who-row { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+.who-row svg { position: absolute; inset-inline: 22px; inset-block-start: 21px; width: calc(100% - 44px); height: 4px; overflow: visible; }
+.who-row svg path { fill: none; stroke: var(--harbour); stroke-width: 2; stroke-linecap: round; }
+.who-p { position: relative; display: grid; justify-items: center; gap: 6px; width: 92px; text-align: center; font-size: var(--t-14); }
+.mono { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--harbour-tint); color: var(--harbour); border: 2px solid var(--harbour); }
+.who-p span { color: var(--ink-soft); font-size: 13px; }
+.who-p b { font-weight: 600; }
+
+.docs { display: grid; gap: var(--s2); }
+.doc { display: flex; align-items: center; gap: var(--s3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-control); padding: var(--s3); min-height: 64px; }
+.doc .thumb { width: 40px; height: 48px; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-soft); flex: none; }
+.doc .grow { flex: 1; min-width: 0; }
+.doc .name { font-weight: 600; }
+.doc .sub { font-size: var(--t-14); color: var(--ink-soft); }
+
+.dock { position: absolute; inset-inline: 0; inset-block-end: 0; background: var(--surface); border-block-start: 1px solid var(--line); padding: var(--s3) var(--s4) var(--s4); display: flex; align-items: center; gap: var(--s3); }
+.dock .btn { flex: 1; }
+.sos { position: relative; width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--danger-fill); color: var(--on-danger); display: grid; place-items: center; cursor: pointer; flex: none; font: inherit; font-weight: 700; font-size: 13px; line-height: 1.1; padding: 0; touch-action: none; }
+.sos .ring { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); transform: rotate(-90deg); pointer-events: none; }
+.sos .ring circle { fill: none; stroke: var(--danger); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 276.5; stroke-dashoffset: 276.5; }
+.sos-inner { display: grid; justify-items: center; gap: 2px; }
+.sos-hint { font-size: 12px; color: var(--ink-soft); text-align: center; max-width: 76px; line-height: 1.25; }
+.sos-wrap { display: grid; justify-items: center; gap: 4px; }
+
+/* Emergency sent screen */
+.alert-head { background: var(--danger-fill); color: var(--on-danger); padding: var(--s5) var(--s4); display: grid; gap: var(--s2); }
+.alert-head h3 { font-size: var(--t-28); line-height: 1.2; display: flex; align-items: center; gap: var(--s2); }
+.alert-head p { font-size: var(--t-18); }
+.offline { display: flex; gap: var(--s3); align-items: flex-start; background: var(--caution-tint); color: var(--ink); border: 1px solid var(--caution); border-radius: var(--r-control); padding: var(--s3); font-size: var(--t-16); }
+.offline .icon { color: var(--caution); }
+.log { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+.log-row { display: flex; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); min-height: 64px; }
+.log-row + .log-row { border-block-start: 1px solid var(--line); }
+.log-row .grow { flex: 1; min-width: 0; }
+.log-row .name { font-weight: 600; }
+.log-row .sub { font-size: var(--t-14); color: var(--ink-soft); }
+
+/* Attorney queue */
+.desk { width: 100%; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper); overflow: hidden; }
+.desk-bar { display: flex; align-items: center; gap: var(--s4); justify-content: space-between; padding: var(--s3) var(--s5); background: var(--surface); border-block-end: 1px solid var(--line); flex-wrap: wrap; }
+.desk-bar .who-am-i { color: var(--ink-soft); font-size: var(--t-14); }
+.desk-main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr); min-height: 560px; }
+.queue { padding: var(--s5); display: grid; gap: var(--s4); align-content: start; min-width: 0; }
+.queue-tools { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px; background: var(--surface); }
+.seg button { font: inherit; font-size: var(--t-14); border: 0; background: transparent; color: var(--ink); padding: 6px 14px; border-radius: 999px; min-height: 36px; cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--harbour); color: var(--on-harbour); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); }
+table.q { border-collapse: collapse; width: 100%; min-width: 640px; font-size: var(--t-16); }
+table.q th { text-align: start; font-size: var(--t-14); font-weight: 600; color: var(--ink-soft); padding: var(--s3) var(--s4); border-block-end: 1px solid var(--line); white-space: nowrap; }
+table.q td { padding: var(--s3) var(--s4); vertical-align: top; }
+table.q tbody tr { cursor: pointer; }
+table.q tbody tr + tr td { border-block-start: 1px solid var(--line); }
+table.q tbody tr[aria-selected="true"] td { background: var(--harbour-tint); }
+table.q tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 4px 0 0 var(--harbour); }
+.score { font-size: var(--t-22); font-weight: 700; font-variant-numeric: tabular-nums; }
+.factors { display: flex; flex-wrap: wrap; gap: 6px; }
+.client { font-weight: 600; }
+.client small { display: block; font-weight: 400; color: var(--ink-soft); font-size: var(--t-14); }
+.keys { display: flex; flex-wrap: wrap; gap: var(--s4); color: var(--ink-soft); font-size: var(--t-14); }
+kbd { font-family: var(--font-latin); font-weight: 600; font-size: 13px; border: 1px solid var(--line-strong); border-block-end-width: 2px; border-radius: 6px; padding: 1px 7px; background: var(--surface); color: var(--ink); }
+
+.drawer { background: var(--surface); border-inline-start: 1px solid var(--line); padding: var(--s5); display: grid; gap: var(--s4); align-content: start; }
+.drawer h3 { font-size: var(--t-22); line-height: 1.3; }
+.drawer .sub { color: var(--ink-soft); font-size: var(--t-14); }
+.summary { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+.summary li { line-height: 1.55; }
+.cite { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--harbour); background: var(--harbour-tint); border-radius: 999px; padding: 0 8px; margin-inline-start: 4px; text-decoration: none; white-space: nowrap; vertical-align: 1px; }
+.dropped { font-size: var(--t-14); color: var(--ink-soft); display: flex; gap: var(--s2); align-items: flex-start; }
+.decide { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.decide .btn { min-height: 44px; padding: 0 var(--s4); }
+.audit { font-size: var(--t-14); color: var(--ink-soft); border-block-start: 1px solid var(--line); padding-block-start: var(--s3); }
+.toast { position: absolute; inset-inline-end: var(--s5); inset-block-end: var(--s5); background: var(--ink); color: var(--paper); padding: var(--s3) var(--s4); border-radius: var(--r-control); box-shadow: var(--shadow-float); font-size: var(--t-14); display: none; }
+.toast.show { display: block; }
+
+.foot { padding-block: var(--s6); color: var(--ink-soft); font-size: var(--t-14); }
+.foot p + p { margin-block-start: var(--s2); }
+
+@media (max-width: 960px) {
+  .desk-main { grid-template-columns: 1fr; }
+  .drawer { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  .rootline-demo { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .phone { padding: 6px; border-radius: 26px; }
+  .phone .screen { border-radius: 20px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <span class="wordmark">Rootline</span>
+    <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+      <button type="button" role="radio" aria-checked="true" data-theme-set="auto">Auto</button>
+      <button type="button" role="radio" aria-checked="false" data-theme-set="light">Light</button>
+      <button type="button" role="radio" aria-checked="false" data-theme-set="dark">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= Palette ================= -->
+<section class="block" aria-labelledby="h-palette">
+  <div class="wrap">
+    <h2 id="h-palette">Palette</h2>
+    <p class="lede">Harbour blue leads, cool paper underneath, one marigold accent for "today" and the next action. Emergency red appears only in Encounter Mode, Find My Family and real emergencies. Swatches follow the theme switch above.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--harbour)"></div><div class="meta"><strong>Harbour</strong><span>Actions, links, the root line</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--harbour-ink)"></div><div class="meta"><strong>Harbour ink</strong><span>Pressed and hover</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><strong>Paper</strong><span>App canvas, cool, never cream</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface)"></div><div class="meta"><strong>Surface</strong><span>Sheets and panels</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><strong>Ink</strong><span>Body text</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><strong>Ink soft</strong><span>Secondary text</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--marigold)"></div><div class="meta"><strong>Marigold</strong><span>Today, the next action. Sparingly.</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--safe)"></div><div class="meta"><strong>Safe</strong><span>Confirmed, verified, on track</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--caution)"></div><div class="meta"><strong>Caution</strong><span>Needs check, coming soon</span></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger-fill)"></div><div class="meta"><strong>Danger</strong><span>Emergencies only</span></div></div>
+    </div>
+    <ul class="rules">
+      <li>Every status has an icon and a word as well as a colour: <span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>Confirmed</span> <span class="pill pill-caution"><i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>Needs check</span> <span class="pill pill-today"><i data-lucide="sun" class="icon-sm" aria-hidden="true"></i>Today</span></li>
+      <li>All 36 text and UI pairs pass WCAG AA in light and dark. See <a href="contrast.md">contrast.md</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Type ================= -->
+<section class="block" aria-labelledby="h-type">
+  <div class="wrap">
+    <h2 id="h-type">Type</h2>
+    <p class="lede">Source Sans 3 for English, Spanish and Haitian Creole. Noto Sans Bengali and Noto Sans Arabic for the other two. Bengali and Arabic get a taller 1.6 line height.</p>
+    <div class="type-grid">
+      <div class="specimen">
+        <span class="label">Latin: Source Sans 3</span>
+        <p class="t36">Your hearing is in 9 days</p>
+        <p class="t22" lang="es">Su audiencia es en 9 días</p>
+        <p class="t22" lang="ht">Odyans ou se nan 9 jou</p>
+        <p class="t16">We read the date from your notice. Tap it to see the rule and the official source.</p>
+        <p class="t14 num">Tabular: 12/07/2026 · $1,240.00</p>
+      </div>
+      <div class="specimen" lang="bn">
+        <span class="label" lang="en">Bengali: Noto Sans Bengali, conjuncts at 14 px</span>
+        <p class="t36">আপনার শুনানি ৯ দিন পরে</p>
+        <p class="t22">কীভাবে যাবেন, এখনই ঠিক করুন</p>
+        <p class="t16">আপনার নোটিশ থেকে তারিখটি পড়া হয়েছে। নিয়ম ও সরকারি উৎস দেখতে চাপুন।</p>
+        <p class="t14">যুক্তাক্ষর: ক্ষ ন্ত্র স্ক্র ঙ্গ জ্ঞ ত্ত ক্ত ষ্ট</p>
+      </div>
+      <div class="specimen" lang="ar" dir="rtl">
+        <span class="label" lang="en" dir="ltr">Arabic: Noto Sans Arabic, right to left</span>
+        <p class="t36">جلستك بعد ٩ أيام</p>
+        <p class="t22">خطّط الآن لطريقك إلى المحكمة</p>
+        <p class="t16">قرأنا التاريخ من الإشعار. اضغط لرؤية القاعدة والمصدر الرسمي.</p>
+        <p class="t14">اسأل ممثلك القانوني</p>
+      </div>
+    </div>
+    <div class="scale" aria-label="Type scale">
+      <span><b>36</b> page title</span><span><b>28</b> section</span><span><b>22</b> card title</span><span><b>18</b> lead</span><span><b>16</b> body</span><span><b>14</b> meta</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Root line ================= -->
+<section class="block" aria-labelledby="h-root">
+  <div class="wrap">
+    <h2 id="h-root">The root line</h2>
+    <p class="lede">One continuous, slightly hand-drawn line. Finished steps sit on it; upcoming ones hang just off it. When a step is done, the line grows by one segment. That is the only celebration in the product.</p>
+    <div class="rootline-demo">
+      <div class="rl-panel">
+        <ol class="timeline" id="demo-timeline" aria-label="Amina's case timeline">
+          <li class="ev done"><span class="node" aria-hidden="true"></span><span class="what">Asylum application received</span><span class="when num">Mar 12, 2026</span></li>
+          <li class="ev done"><span class="node" aria-hidden="true"></span><span class="what">Fingerprint appointment attended</span><span class="when num">Apr 20, 2026</span></li>
+          <li class="ev up today"><span class="tick" aria-hidden="true"></span><span class="node" aria-hidden="true"></span><span class="what">Plan how you'll get to court</span><span class="tags"><span class="pill pill-today"><i data-lucide="sun" class="icon-sm" aria-hidden="true"></i>Today</span></span></li>
+          <li class="ev up"><span class="tick" aria-hidden="true"></span><span class="node" aria-hidden="true"></span><span class="what">Court hearing</span><span class="when num">Mon, Dec 7, 8:30 AM</span><span class="tags"><span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>Confirmed</span></span></li>
+          <li class="ev up"><span class="tick" aria-hidden="true"></span><span class="node" aria-hidden="true"></span><span class="what">Work permit renewal</span><span class="when">Permit ends in 70 days</span><span class="tags"><span class="pill pill-caution"><i data-lucide="alert-triangle" class="icon-sm" aria-hidden="true"></i>File now</span></span></li>
+        </ol>
+        <div class="rl-actions">
+          <button class="btn btn-primary" type="button" id="grow"><i data-lucide="check" class="icon" aria-hidden="true"></i>Mark next step done</button>
+          <button class="btn btn-quiet" type="button" id="reset-line">Reset</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="grow-status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      </div>
+      <div class="rl-notes">
+        <p><strong>Where it lives.</strong> Down the inline-start edge of the case timeline, so it moves to the right in Arabic. Across the "Who's with me" row, joining the person, their trusted contact and their attorney.</p>
+        <p><strong>How it's drawn.</strong> A 2 px harbour path with round caps and a small fixed-seed wobble. It looks drawn by hand but is the same on every visit. The part still to come is a quiet dotted line.</p>
+        <p><strong>How it moves.</strong> 600 ms, ease-out, only when a deadline is met or a step is approved. With reduced motion turned on, it jumps to the new length.</p>
+        <p><strong>Where it never goes.</strong> Backgrounds, dividers, loaders, the logo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Immigrant mockups ================= -->
+<section class="block" aria-labelledby="h-immigrant">
+  <div class="wrap">
+    <h2 id="h-immigrant">Immigrant home and emergency</h2>
+    <p class="lede">Within three seconds: what's next, when it is, and what to do. The emergency button is always one press-and-hold away. Try holding it for one second (mouse, touch, or Space).</p>
+    <div class="mock-row">
+
+      <!-- Home, English -->
+      <figure>
+        <div class="phone" lang="en" dir="ltr">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>LTE</span></div>
+            <div class="app-head">
+              <p class="hello">Good morning, Amina</p>
+              <button class="icon-btn" type="button" aria-label="Language: English"><i data-lucide="languages" class="icon" aria-hidden="true"></i></button>
+            </div>
+            <div class="app-body">
+              <article class="nextup" aria-label="Next up">
+                <div class="kicker"><i data-lucide="calendar" class="icon-sm" aria-hidden="true"></i>Next up</div>
+                <h3 class="title">Court hearing</h3>
+                <p class="rel">In 9 days</p>
+                <div class="facts">
+                  <div><i data-lucide="clock" class="icon-sm" aria-hidden="true"></i><span class="num">Monday, December 7, 8:30 AM</span></div>
+                  <div><i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i><span>Demo Immigration Court, New York</span></div>
+                </div>
+                <p style="font-size:var(--t-14);color:var(--ink-soft)">If you miss it, the judge can order you removed without hearing your side.</p>
+                <a class="btn btn-primary btn-block" href="#"><i data-lucide="route" class="icon" aria-hidden="true"></i>Plan my trip</a>
+                <button class="linkish" type="button"><i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>See the rule and source</button>
+              </article>
+
+              <div>
+                <h3 class="sec-title">Who's with me</h3>
+                <div class="who">
+                  <div class="who-row">
+                    <svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 C 18 0.8, 32 3.2, 50 2 S 82 0.9, 100 2" vector-effect="non-scaling-stroke"/></svg>
+                    <div class="who-p"><span class="mono">AR</span><b>Amina</b><span>You</span></div>
+                    <div class="who-p"><span class="mono">FH</span><b>Farida</b><span>Trusted contact</span></div>
+                    <div class="who-p"><span class="mono">GO</span><b>Grace Okafor</b><span>Attorney</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="sec-title">My documents</h3>
+                <div class="docs">
+                  <div class="doc"><span class="thumb"><i data-lucide="file-text" class="icon" aria-hidden="true"></i></span><div class="grow"><p class="name">Hearing notice</p><p class="sub">Scanned Nov 26</p></div><span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>Confirmed</span></div>
+                  <div class="doc"><span class="thumb"><i data-lucide="book-user" class="icon" aria-hidden="true"></i></span><div class="grow"><p class="name">Passport, Karim</p><p class="sub">1 field to check</p></div><span class="pill pill-caution"><i data-lucide="eye" class="icon-sm" aria-hidden="true"></i>Needs check</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="dock">
+              <a class="btn btn-primary" href="#"><i data-lucide="scan-line" class="icon" aria-hidden="true"></i>Scan notice</a>
+              <div class="sos-wrap">
+                <button class="sos" type="button" aria-describedby="sos-hint-en" data-sos>
+                  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg>
+                  <span class="sos-inner"><i data-lucide="siren" class="icon" aria-hidden="true"></i>Emergency</span>
+                </button>
+                <span class="sos-hint" id="sos-hint-en">Hold 1 second</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="mock-cap">Immigrant home, English. The next-up card gets a marigold edge only inside 7 days; this hearing is 9 days out, so it has none.</figcaption>
+      </figure>
+
+      <!-- Home, Arabic RTL -->
+      <figure>
+        <div class="phone" lang="ar" dir="rtl">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>LTE</span></div>
+            <div class="app-head">
+              <p class="hello">صباح الخير يا أمينة</p>
+              <button class="icon-btn" type="button" aria-label="اللغة: العربية"><i data-lucide="languages" class="icon" aria-hidden="true"></i></button>
+            </div>
+            <div class="app-body">
+              <article class="nextup soon" aria-label="التالي">
+                <div class="kicker"><i data-lucide="calendar" class="icon-sm" aria-hidden="true"></i>التالي</div>
+                <h3 class="title">موعد البصمات</h3>
+                <p class="rel">بعد ٥ أيام</p>
+                <div class="facts">
+                  <div><i data-lucide="clock" class="icon-sm" aria-hidden="true"></i><span class="num">الثلاثاء ١ ديسمبر، ١٠:٠٠ ص</span></div>
+                  <div><i data-lucide="map-pin" class="icon-sm" aria-hidden="true"></i><span>مركز الدعم التجريبي، نيويورك</span></div>
+                </div>
+                <p style="font-size:var(--t-14);color:var(--ink-soft)">إذا فاتك الموعد، قد يتأخر طلبك أو يُرفض.</p>
+                <a class="btn btn-primary btn-block" href="#"><i data-lucide="route" class="icon" aria-hidden="true"></i>خطّط لطريقي</a>
+                <button class="linkish" type="button"><i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>عرض القاعدة والمصدر</button>
+              </article>
+
+              <div>
+                <h3 class="sec-title">الخط الزمني</h3>
+                <div class="who">
+                  <ol class="timeline" aria-label="الخط الزمني للقضية" data-progress="2">
+                    <li class="ev done"><span class="node" aria-hidden="true"></span><span class="what">استلام طلب اللجوء</span><span class="when num">١٢ مارس ٢٠٢٦</span></li>
+                    <li class="ev done"><span class="node" aria-hidden="true"></span><span class="what">الموافقة على تصريح العمل</span><span class="when num">٣ يونيو ٢٠٢٦</span></li>
+                    <li class="ev up"><span class="tick" aria-hidden="true"></span><span class="node" aria-hidden="true"></span><span class="what">موعد البصمات</span><span class="tags"><span class="pill pill-caution"><i data-lucide="clock" class="icon-sm" aria-hidden="true"></i>قريبًا</span></span></li>
+                  </ol>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="sec-title">مستنداتي</h3>
+                <div class="docs">
+                  <div class="doc"><span class="thumb"><i data-lucide="file-text" class="icon" aria-hidden="true"></i></span><div class="grow"><p class="name">إشعار الموعد</p><p class="sub">تم المسح ٢٦ نوفمبر</p></div><span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>مؤكَّد</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="dock">
+              <a class="btn btn-primary" href="#"><i data-lucide="scan-line" class="icon" aria-hidden="true"></i>مسح إشعار</a>
+              <div class="sos-wrap">
+                <button class="sos" type="button" aria-describedby="sos-hint-ar" data-sos>
+                  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg>
+                  <span class="sos-inner"><i data-lucide="siren" class="icon" aria-hidden="true"></i>طوارئ</span>
+                </button>
+                <span class="sos-hint" id="sos-hint-ar">اضغط ثانية</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="mock-cap">The same home in Arabic. Everything mirrors through logical CSS: the root line moves to the right edge, the marigold edge (this item is inside 7 days) moves with it. Numbers and the clock do not mirror.</figcaption>
+      </figure>
+
+      <!-- Emergency sent -->
+      <figure>
+        <div class="phone" lang="en" dir="ltr">
+          <div class="screen" style="background:var(--paper)">
+            <div class="statusbar" style="background:var(--danger-fill);color:var(--on-danger)"><span>9:42</span><span>No signal</span></div>
+            <div class="alert-head" role="status">
+              <h3><i data-lucide="siren" class="icon" aria-hidden="true"></i>Alert started</h3>
+              <p>Your family and your lawyer will get your location, A-number and family plan.</p>
+            </div>
+            <div class="app-body" style="padding-block-start:var(--s4)">
+              <div class="offline"><i data-lucide="wifi-off" class="icon" aria-hidden="true"></i><span>You're offline. 1 message is waiting and will send as soon as you're back online.</span></div>
+              <div>
+                <h3 class="sec-title">Who we told</h3>
+                <div class="log">
+                  <div class="log-row"><span class="mono" style="width:40px;height:40px">FH</span><div class="grow"><p class="name">Farida Hossain</p><p class="sub num">Text message, 9:41 AM</p></div><span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>Delivered</span></div>
+                  <div class="log-row"><span class="mono" style="width:40px;height:40px">GO</span><div class="grow"><p class="name">Grace Okafor</p><p class="sub num">Attorney, email, 9:41 AM</p></div><span class="pill pill-safe"><i data-lucide="check" class="icon-sm" aria-hidden="true"></i>Delivered</span></div>
+                  <div class="log-row"><span class="mono" style="width:40px;height:40px">CM</span><div class="grow"><p class="name">Carlos Mendoza</p><p class="sub">WhatsApp (simulated)</p></div><span class="pill pill-caution"><i data-lucide="clock" class="icon-sm" aria-hidden="true"></i>Waiting</span></div>
+                </div>
+              </div>
+              <a class="btn btn-primary btn-block" href="#"><i data-lucide="shield" class="icon" aria-hidden="true"></i>Open my rights card</a>
+              <a class="btn btn-quiet btn-block" href="#"><i data-lucide="phone" class="icon" aria-hidden="true"></i>Call Grace Okafor</a>
+              <p style="font-size:var(--t-14);color:var(--ink-soft)">Started 9:41:52 AM. This record is saved on your phone and to your case.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="mock-cap">Emergency sent. Works offline: the alert queues on the phone, and the delivery log shows exactly who has it. Emergency red is used here and nowhere else in these screens.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Attorney queue ================= -->
+<section class="block" aria-labelledby="h-queue">
+  <div class="wrap">
+    <h2 id="h-queue">Attorney queue</h2>
+    <p class="lede">Dense but calm, keyboard first. The score is a number with its factors visible, never a bare colour. Click the table, then try <kbd>J</kbd> <kbd>K</kbd> to move and <kbd>A</kbd> to approve.</p>
+    <div class="desk" style="position:relative">
+      <div class="desk-bar">
+        <span class="wordmark" style="font-size:var(--t-18)">Rootline <span style="font-weight:400;color:var(--ink-soft)">Demo Legal Clinic</span></span>
+        <span class="who-am-i">Grace Okafor, attorney</span>
+      </div>
+      <div class="desk-main">
+        <div class="queue">
+          <div class="queue-tools">
+            <h3 style="font-size:var(--t-22)">Review queue</h3>
+            <div class="seg" role="radiogroup" aria-label="Range">
+              <button type="button" role="radio" aria-checked="true">Today</button>
+              <button type="button" role="radio" aria-checked="false">This week</button>
+            </div>
+          </div>
+          <div class="filters" aria-label="Filters">
+            <span class="pill pill-neutral">Detained</span>
+            <span class="pill pill-neutral">Under 7 days</span>
+            <span class="pill pill-neutral">Missing evidence</span>
+          </div>
+          <div class="table-scroll">
+            <table class="q" id="queue" tabindex="0" aria-label="Cases ranked by risk. J and K move, A approves, E edits, R rejects.">
+              <thead><tr><th scope="col">Score</th><th scope="col">Client</th><th scope="col">Next deadline</th><th scope="col">Why it's here</th></tr></thead>
+              <tbody>
+                <tr aria-selected="true" data-name="Amina Rahman">
+                  <td class="score">87</td>
+                  <td class="client">Amina Rahman<small>Asylum, Bangla</small></td>
+                  <td class="num">Hearing in 9 days</td>
+                  <td><div class="factors"><span class="pill pill-caution"><i data-lucide="calendar-clock" class="icon-sm" aria-hidden="true"></i>9 days +40</span><span class="pill pill-caution"><i data-lucide="file-x" class="icon-sm" aria-hidden="true"></i>Missing evidence +30</span><span class="pill pill-neutral"><i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>Bangla +10</span></div></td>
+                </tr>
+                <tr aria-selected="false" data-name="Jean-Baptiste Pierre">
+                  <td class="score">72</td>
+                  <td class="client">Jean-Baptiste Pierre<small>Removal defence, Haitian Creole</small></td>
+                  <td class="num">Hearing in 31 days</td>
+                  <td><div class="factors"><span class="pill pill-danger"><i data-lucide="lock" class="icon-sm" aria-hidden="true"></i>Detained +45</span><span class="pill pill-neutral"><i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>Kreyòl +10</span></div></td>
+                </tr>
+                <tr aria-selected="false" data-name="Lucía Hernández">
+                  <td class="score">64</td>
+                  <td class="client">Lucía Hernández<small>Work permit, Spanish</small></td>
+                  <td class="num">File by in 16 days</td>
+                  <td><div class="factors"><span class="pill pill-neutral"><i data-lucide="calendar-clock" class="icon-sm" aria-hidden="true"></i>16 days +25</span><span class="pill pill-caution"><i data-lucide="file-x" class="icon-sm" aria-hidden="true"></i>Missing evidence +30</span></div></td>
+                </tr>
+                <tr aria-selected="false" data-name="Omar Haddad">
+                  <td class="score">41</td>
+                  <td class="client">Omar Haddad<small>Family petition, Arabic</small></td>
+                  <td class="num">Reply in 38 days</td>
+                  <td><div class="factors"><span class="pill pill-neutral"><i data-lucide="calendar-clock" class="icon-sm" aria-hidden="true"></i>38 days +15</span><span class="pill pill-neutral"><i data-lucide="languages" class="icon-sm" aria-hidden="true"></i>Arabic +10</span></div></td>
+                </tr>
+                <tr aria-selected="false" data-name="Mei Lin">
+                  <td class="score">22</td>
+                  <td class="client">Mei Lin<small>Naturalization, English</small></td>
+                  <td class="num">Interview in 74 days</td>
+                  <td><div class="factors"><span class="pill pill-neutral"><i data-lucide="calendar-clock" class="icon-sm" aria-hidden="true"></i>74 days +5</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="keys" aria-hidden="true"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>A</kbd> approve</span><span><kbd>E</kbd> edit</span><span><kbd>R</kbd> reject</span></div>
+        </div>
+
+        <aside class="drawer" aria-labelledby="drawer-title">
+          <div>
+            <h3 id="drawer-title">Amina Rahman</h3>
+            <p class="sub">Asylum. A-number A000-111-222 (demo). Prepared by Carlos Mendoza.</p>
+          </div>
+          <div>
+            <h4 style="font-size:var(--t-16);margin-block-end:var(--s2)">Summary, every sentence cited</h4>
+            <ul class="summary">
+              <li>Master calendar hearing on December 7 at 8:30 AM at the Demo Immigration Court.<a class="cite" href="#"><i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>Notice, p. 1</a></li>
+              <li>The asylum application was received on March 12, 2026.<a class="cite" href="#"><i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>Receipt</a></li>
+              <li>The spouse's name reads "MD RAHMAN" on the passport and "Md. Rahman" on the birth certificate.<a class="cite" href="#"><i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>Passport</a><a class="cite" href="#"><i data-lucide="file-text" class="icon-sm" aria-hidden="true"></i>Birth cert.</a></li>
+              <li>The country-conditions exhibit listed in the evidence checklist is not in the file.<a class="cite" href="#"><i data-lucide="book-open" class="icon-sm" aria-hidden="true"></i>Evidence rule</a></li>
+            </ul>
+          </div>
+          <p class="dropped"><i data-lucide="eye-off" class="icon-sm" aria-hidden="true"></i><span>1 sentence was removed because it had no source.</span></p>
+          <div class="decide">
+            <button class="btn btn-primary" type="button" id="approve"><i data-lucide="check" class="icon" aria-hidden="true"></i>Approve</button>
+            <button class="btn btn-quiet" type="button"><i data-lucide="pencil" class="icon" aria-hidden="true"></i>Edit</button>
+            <button class="btn btn-quiet" type="button"><i data-lucide="x" class="icon" aria-hidden="true"></i>Reject</button>
+          </div>
+          <p class="audit" id="audit">Every decision is recorded with your name and the time.</p>
+        </aside>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Static mockups for design review. All people, cases and numbers are invented Demo Family data. Dates are illustrative.</p>
+    <p>Rootline is not a law firm and does not give legal advice.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (window.lucide) { window.lucide.createIcons(); }
+
+  /* Theme switch */
+  var root = document.documentElement;
+  var themeBtns = document.querySelectorAll('[data-theme-set]');
+  function setTheme(t) {
+    if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    themeBtns.forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.themeSet === t)); });
+    try { localStorage.setItem('rl-theme', t); } catch (e) {}
+  }
+  themeBtns.forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.themeSet); }); });
+  try { var saved = localStorage.getItem('rl-theme'); if (saved) setTheme(saved); } catch (e) {}
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Root line: a fixed-seed wobbly path through each event node */
+  function seeded(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  function buildLine(ol) {
+    var old = ol.querySelector('.rl-svg'); if (old) old.remove();
+    var items = Array.prototype.slice.call(ol.querySelectorAll('.ev'));
+    var h = ol.clientHeight; if (!h) return;
+    var rand = seeded(7);
+    var top = ol.getBoundingClientRect().top;
+    var ys = items.map(function (li) { var n = li.querySelector('.node').getBoundingClientRect(); return n.top - top + n.height / 2; });
+    var pts = [[12, 2]].concat(ys.map(function (y) { return [12 + (rand() - 0.5) * 2.4, y]; }));
+    pts.push([12, h - 2]);
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var i = 1; i < pts.length; i++) {
+      var p0 = pts[i - 1], p1 = pts[i], my = (p0[1] + p1[1]) / 2, wob = (rand() - 0.5) * 3;
+      d += ' C ' + (p0[0] + wob).toFixed(1) + ' ' + my.toFixed(1) + ', ' + (p1[0] - wob).toFixed(1) + ' ' + my.toFixed(1) + ', ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1);
+    }
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'rl-svg'); svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('viewBox', '0 0 24 ' + h); svg.setAttribute('preserveAspectRatio', 'none');
+    var future = document.createElementNS(ns, 'path'); future.setAttribute('d', d); future.setAttribute('class', 'rl-future');
+    var grown = document.createElementNS(ns, 'path'); grown.setAttribute('d', d); grown.setAttribute('class', 'rl-grown');
+    svg.appendChild(future); svg.appendChild(grown); ol.prepend(svg);
+    var L = grown.getTotalLength();
+    function lenAtY(y) { var lo = 0, hi = L; for (var k = 0; k < 24; k++) { var mid = (lo + hi) / 2; if (grown.getPointAtLength(mid).y < y) lo = mid; else hi = mid; } return lo; }
+    ol._rl = { grown: grown, L: L, ys: ys, lenAtY: lenAtY };
+    grown.style.strokeDasharray = L + ' ' + L;
+    setProgress(ol, doneCount(ol), false);
+  }
+  function doneCount(ol) { return ol.querySelectorAll('.ev.done').length; }
+  function setProgress(ol, n, animate) {
+    var rl = ol._rl; if (!rl) return;
+    var y = n === 0 ? 0 : rl.ys[n - 1];
+    var len = rl.lenAtY(y);
+    rl.grown.classList.toggle('animate', !!animate && !reduce.matches);
+    rl.grown.style.strokeDashoffset = String(rl.L - len);
+  }
+  var timelines = document.querySelectorAll('.timeline');
+  function buildAll() { timelines.forEach(buildLine); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildAll); else window.addEventListener('load', buildAll);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(buildAll, 120); });
+
+  var demo = document.getElementById('demo-timeline');
+  var status = document.getElementById('grow-status');
+  var initial = demo.innerHTML;
+  document.getElementById('grow').addEventListener('click', function () {
+    var next = demo.querySelector('.ev.up');
+    if (!next) { status.textContent = 'Every step is done.'; return; }
+    next.classList.remove('up', 'today'); next.classList.add('done');
+    var tick = next.querySelector('.tick'); if (tick) tick.remove();
+    var tags = next.querySelector('.tags');
+    if (tags) tags.innerHTML = '<span class="pill pill-safe"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Done</span>';
+    var rl = demo._rl; var keep = rl.grown.style.strokeDashoffset;
+    buildLine(demo);
+    demo._rl.grown.style.strokeDashoffset = keep;
+    void demo._rl.grown.getBoundingClientRect();
+    setProgress(demo, doneCount(demo), true);
+    status.textContent = next.querySelector('.what').textContent + ' marked done.';
+  });
+  document.getElementById('reset-line').addEventListener('click', function () {
+    demo.innerHTML = initial; if (window.lucide) window.lucide.createIcons(); buildLine(demo); status.textContent = 'Timeline reset.';
+  });
+
+  /* Emergency: press and hold for 1 second, with a progress ring */
+  document.querySelectorAll('[data-sos]').forEach(function (btn) {
+    var ring = btn.querySelector('.ring circle');
+    var hint = document.getElementById(btn.getAttribute('aria-describedby'));
+    var original = hint.textContent, timer = null, start = 0, raf = null;
+    function frame(t) {
+      var p = Math.min(1, (t - start) / 1000);
+      ring.style.strokeDashoffset = String(276.5 * (1 - p));
+      if (p < 1) raf = requestAnimationFrame(frame);
+    }
+    function begin(e) {
+      if (timer) return;
+      if (e && e.preventDefault && e.type === 'pointerdown') e.preventDefault();
+      start = performance.now(); raf = requestAnimationFrame(frame);
+      timer = setTimeout(function () {
+        timer = null;
+        hint.textContent = btn.closest('[lang="ar"]') ? 'تم الإرسال' : 'Alert started';
+        setTimeout(function () { hint.textContent = original; ring.style.strokeDashoffset = '276.5'; }, 2500);
+      }, 1000);
+    }
+    function cancel() {
+      if (!timer) return;
+      clearTimeout(timer); timer = null; cancelAnimationFrame(raf);
+      ring.style.strokeDashoffset = '276.5';
+    }
+    btn.addEventListener('pointerdown', begin);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { btn.addEventListener(ev, cancel); });
+    btn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); begin(); } });
+    btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') cancel(); });
+  });
+
+  /* Attorney queue: J/K move, A approve */
+  var table = document.getElementById('queue');
+  var rows = Array.prototype.slice.call(table.querySelectorAll('tbody tr'));
+  var title = document.getElementById('drawer-title');
+  var toast = document.getElementById('toast');
+  var audit = document.getElementById('audit');
+  function select(i) {
+    rows.forEach(function (r, j) { r.setAttribute('aria-selected', String(i === j)); });
+    title.textContent = rows[i].dataset.name;
+  }
+  function current() { return rows.findIndex(function (r) { return r.getAttribute('aria-selected') === 'true'; }); }
+  function approve() {
+    var name = rows[current()].dataset.name;
+    var now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    audit.textContent = 'Approved by Grace Okafor at ' + now + '. Audit row written.';
+    toast.textContent = name + ': approved'; toast.classList.add('show');
+    setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+  rows.forEach(function (r, i) { r.addEventListener('click', function () { select(i); table.focus(); }); });
+  table.addEventListener('keydown', function (e) {
+    var i = current();
+    if (e.key === 'j' || e.key === 'J') { select(Math.min(rows.length - 1, i + 1)); e.preventDefault(); }
+    else if (e.key === 'k' || e.key === 'K') { select(Math.max(0, i - 1)); e.preventDefault(); }
+    else if (e.key === 'a' || e.key === 'A') { approve(); e.preventDefault(); }
+  });
+  document.getElementById('approve').addEventListener('click', approve);
+})();
+</script>
+</body>
+</html>

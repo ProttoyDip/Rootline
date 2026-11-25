@@ -1,0 +1,53 @@
+%% Rootline architecture. Must match ARCHITECTURE.md (Shape + Review decisions).
+%% gstack /diagram isn't installed; this Mermaid source was written by hand from ARCHITECTURE.md.
+flowchart TB
+  subgraph Web["Next.js on Vercel"]
+    IMM["Immigrant portal<br/>mobile, en / es / bn / ht / ar"]
+    ATT["Attorney / nonprofit portal<br/>keyboard-first queue"]
+    REC["Recruiter / employer portal"]
+    SW["Service worker + IndexedDB<br/>rights card, emergency queue, reminders"]
+    BFF["/api/* proxy<br/>first-party session cookie"]
+  end
+
+  subgraph API["FastAPI on Render"]
+    GATE["Auth, roles, permission matrix<br/>audit log, rate limits"]
+    FEAT["18 feature modules<br/>compose the engines"]
+    READ["READ<br/>document AI + OCR cross-check"]
+    RULE["RULE<br/>pure functions over versioned rules"]
+    REMIND["REMIND<br/>scheduler tick, notifier, offline queue"]
+    ROUTE["ROUTE<br/>review queue, risk score, decisions"]
+    VAULT["VAULT<br/>encryption, export, delete, quick-hide"]
+    POOL["AI client + key pool"]
+    TPOOL["Tavily client + key pool<br/>official domains only"]
+  end
+
+  NV["NVIDIA API Catalog"]
+  TV["Tavily"]
+  YAML["rules/*.yaml<br/>source, effective_from, review_by"]
+  CONTENT["content/<br/>vetted rights cards and explainers"]
+  NOTIFY["Notifier<br/>console, email, SMS/WhatsApp/voice simulator"]
+  DB[("Supabase Postgres<br/>pgvector, RLS, storage")]
+  CRON["Cron: POST /internal/tick every minute"]
+
+  IMM --> BFF
+  ATT --> BFF
+  REC --> BFF
+  IMM -.offline.-> SW
+  BFF -->|HTTPS| GATE
+  GATE --> FEAT
+  FEAT --> READ
+  FEAT --> RULE
+  FEAT --> REMIND
+  FEAT --> ROUTE
+  FEAT --> VAULT
+  READ --> POOL --> NV
+  FEAT --> TPOOL --> TV
+  RULE --> YAML
+  FEAT --> CONTENT
+  REMIND --> NOTIFY
+  CRON --> REMIND
+  READ --> DB
+  REMIND --> DB
+  ROUTE --> DB
+  VAULT --> DB
+  GATE --> DB
