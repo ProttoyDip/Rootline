@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Home, LayoutGrid, LogOut, ScanLine, WifiOff } from "lucide-react";
+import { ArrowLeft, FileText, Home, LayoutGrid, LogOut, ScanLine, WifiOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { domAnimation, LazyMotion, m, MotionConfig } from "motion/react";
@@ -76,6 +76,10 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
 
   const isStaff = me && STAFF.includes(me.role);
   const isImmigrant = me?.role === "immigrant";
+  const homeHref = isStaff ? "/pro" : me?.role === "recruiter" ? "/employer" : me ? "/home" : "/";
+  const showBack = !["/", "/home", "/pro", "/employer"].includes(pathname);
+  // A link opened directly has no in-app history, so fall back to the right home.
+  const goBack = () => (window.history.length > 1 ? router.back() : router.push(homeHref));
 
   async function signOut() {
     await api("/auth/logout", { method: "POST" }).catch(() => undefined);
@@ -87,9 +91,17 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
       <a className="skip" href="#main">{t("skip")}</a>
       <header className="no-print border-b border-line bg-surface">
         <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>
-          <Link href={isStaff ? "/pro" : me?.role === "recruiter" ? "/employer" : me ? "/home" : "/"} className="text-[1.375rem] font-bold text-ink no-underline">
-            Rootline
-          </Link>
+          <div className="flex items-center gap-1">
+            {showBack && (
+              <button className="btn btn-quiet min-h-11 px-3" onClick={goBack}>
+                <ArrowLeft className="icon-sm mirror" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">{t("back")}</span>
+              </button>
+            )}
+            <Link href={homeHref} className="text-[1.375rem] font-bold text-ink no-underline">
+              Rootline
+            </Link>
+          </div>
           {isStaff && (
             <nav aria-label="Pro" className="flex gap-1">
               <Link className={`btn min-h-11 ${pathname === "/pro" ? "btn-primary" : "btn-quiet"}`} href="/pro">{tn("queue")}</Link>
