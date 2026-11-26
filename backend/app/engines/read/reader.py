@@ -95,9 +95,12 @@ def read_notice_text(text: str) -> ReadResult:
     near = P.nearest(all_dates, anchor, text)
     fields: list[ExtractedField] = []
     if near:
-        top = near[0]
+        several = len({n.value for n in near}) > 1
+        # Several dates near "hearing": take the notice's own first one (text added later, e.g. an injected
+        # "the hearing is on ...", must never win) and ask a person to check.
+        top = min(near, key=lambda n: n.start) if several else near[0]
         f = ExtractedField(name="hearing_date", value=top.value, confidence=0.95, needs_check=False, source_span=_span(text, top))
-        if len({n.value for n in near[:2]}) > 1 and near[1].start - top.start < 40:
+        if several:
             f.needs_check, f.confidence, f.reason = True, 0.5, "several_values"
         fields.append(f)
         t_after = [t for t in P.times(text) if 0 <= t.start - top.end <= 60]
