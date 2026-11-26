@@ -103,6 +103,21 @@ Colour never carries meaning alone. Every status also has an icon and a word.
 - One celebratory moment: the root line growing by one segment.
 - `prefers-reduced-motion` turns all of it off.
 
+## Landing page motion (the only exception to "no entrance animations")
+The public landing page ("/") may use two adapted Skiper UI pieces from `vendor/`, and nothing else moves anywhere in the product.
+- **Crowd band** (`CrowdCanvas`):
+  - Open Peeps line-art people walking along the bottom of the hero, below the text, never behind it.
+  - The root line is the ground they walk on and continues down the page.
+  - A visible Pause/Play control (WCAG 2.2.2).
+  - A still frame under reduced motion, when paused, or with Save-Data on.
+  - It shows everyday people on a street. Never use flood / wave / influx / swarm language near it.
+- **Rolling doors** (`RollLink`): three large display-type links (families, legal teams, employers) that roll on hover and keyboard focus.
+  - Latin labels roll letter by letter.
+  - Bangla and Arabic roll word by word, so their letter shapes are never broken.
+  - Sentence case. Each door has a plain description under it.
+- **Never** on signed-in screens, the emergency button, Encounter Mode, Find My Family, Survivor Safe Path, the attorney queue or the employer portal.
+- **Credits:** Skiper UI (attribution required), the zadvorsky CodePen and Open Peeps (CC0), on /credits and in README.
+
 ## Anti-slop list (fail the review if any appear)
 - gradient blobs, mesh backgrounds, glassmorphism
 - identical rounded cards with the same soft grey shadow
@@ -112,7 +127,7 @@ Colour never carries meaning alone. Every status also has an icon and a word.
 - monospace for small labels
 - one accented word in a headline
 - fake testimonials, invented logos, invented stats
-- stock photos of people; illustrations of identifiable people
+- stock photos of people; illustrations of identifiable people (the generic Open Peeps line art in the landing crowd is the one allowed illustration of people)
 - a cream or beige canvas; a terracotta accent
 - dark-mode-only design
 

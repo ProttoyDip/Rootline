@@ -3,7 +3,7 @@
    the rights card, which is fixed, versioned content. */
 const CACHE = "rootline-v1";
 const LOCALES = ["en", "es", "bn", "ht", "ar"];
-const PRECACHE = LOCALES.flatMap((l) => [`/${l}/encounter`, `/${l}/emergency`, `/${l}`]);
+const PRECACHE = LOCALES.flatMap((l) => [`/${l}/encounter`, `/${l}/emergency`, `/${l}/home`]);
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u)))));

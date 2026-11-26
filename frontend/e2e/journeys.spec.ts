@@ -12,7 +12,7 @@ async function login(page: Page, who: string, locale = "en") {
   await page.locator("#password").fill(PASSWORD);
   await page.locator("form button").click();
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
-  if (who === "amina") await page.goto(`/${locale}`);
+  if (who === "amina") await page.goto(`/${locale}/home`);
 }
 
 function notice(daysOut: number): string {
@@ -102,7 +102,7 @@ test("Arabic renders right to left, and the rights card comes from the vetted fi
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { name: "اعرف حقوقك" })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/encounter-mode-arabic.png`, fullPage: true });
-  await page.goto("/ar");
+  await page.goto("/ar/home");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
 

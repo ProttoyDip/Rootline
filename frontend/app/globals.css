@@ -127,6 +127,17 @@ body {
 }
 @keyframes sheet-in { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
 
+/* RollLink (landing doors only): two stacked copies of the label slide up one unit at a time. */
+.roll-unit { transition: transform 300ms ease-in-out; }
+.roll-in { transform: translateY(130%); } /* extra room: Bangla and Arabic marks rise above the line box */
+.roll:hover .roll-out, .roll:focus-visible .roll-out { transform: translateY(-130%); }
+.roll:hover .roll-in, .roll:focus-visible .roll-in { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .roll-unit { transition: none; }
+  .roll-in { display: none; }
+  .roll:hover .roll-out, .roll:focus-visible .roll-out { transform: none; }
+}
+
 .watermark { position: relative; }
 .watermark::after {
   content: attr(data-watermark); position: absolute; inset: 0; display: grid; place-items: center;

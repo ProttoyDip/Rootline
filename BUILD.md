@@ -101,7 +101,8 @@ Most of these are a rules table, a READ schema and a screen. Reuse the engines a
 Then the design pass on every screen:
 - `/impeccable adapt` (390 px), `harden` (empty, loading, error, offline, long Bangla), `extract`, and `animate` (root line only).
 - Then gstack `/design-review`, with before/after screenshots in `docs/design/review/`.
-- **Done when** every feature in PLAN.md has a working screen on the Demo Family, and README lists anything thin.
+Then the public landing page, following `PROMPT_landing_motion.md`: the hero with `CrowdCanvas` (from `vendor/`), the root-line ground and a pause control, the three `RollLink` doors, and /credits. In the 60-minute final, cap it at 4 minutes. If it runs over, ship the hero with the static crowd image and plain links.
+- **Done when** every feature in PLAN.md has a working screen on the Demo Family, the landing page passes its checks, and README lists anything thin.
 
 ### Stage 5: Prove and ship (12 min)
 1. **Eval** (`eval/`, invented data):

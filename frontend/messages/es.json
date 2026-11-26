@@ -510,5 +510,32 @@
     "sent": "Enviada a su equipo legal. Una persona le responderá.",
     "emergency": "Esto parece una emergencia. Mantenga presionado el botón de emergencia ahora.",
     "openEmergency": "Ir al botón de emergencia"
+  },
+  "landing": {
+    "h1": "Sus fechas, sus papeles y su gente, en un solo lugar seguro.",
+    "sub": "Rootline ayuda a las familias inmigrantes a no perder fechas de la corte, detectar estafas y tener sus papeles en orden, junto con su abogado y su empleador.",
+    "getStarted": "Empezar",
+    "helpers": "Ayudo a inmigrantes",
+    "signIn": "Entrar",
+    "pause": "Pausar movimiento",
+    "play": "Reanudar movimiento",
+    "whoFor": "¿Para quién es Rootline?",
+    "families": "Para familias",
+    "familiesDesc": "No pierda ninguna fecha, detecte estafas y guarde sus papeles seguros.",
+    "legal": "Para equipos legales y organizaciones",
+    "legalDesc": "Vea qué caso le necesita hoy, con cada dato citado.",
+    "employers": "Para empleadores",
+    "employersDesc": "Sepa a tiempo cuándo vencen los permisos y contrate por habilidades reales.",
+    "howTitle": "Cómo ayuda Rootline",
+    "how1": "Tome una foto de un aviso de la corte o de USCIS.",
+    "how2": "Rootline lee la fecha y le avisa antes, en su idioma.",
+    "how3": "Su abogado ve el mismo expediente, con cada dato citado.",
+    "how4": "Si algo pasa, con un solo toque avisa a su familia y a su abogado.",
+    "credits": "Créditos",
+    "creditsTitle": "Créditos",
+    "creditsIntro": "Rootline se apoya en el trabajo generoso de otras personas.",
+    "creditSkiper": "La multitud de la portada y los enlaces animados están adaptados de Skiper UI (Skiper 39 y Skiper 58). Sus componentes gratuitos requieren atribución.",
+    "creditCodepen": "La multitud se basa en un CodePen de zadvorsky.",
+    "creditPeeps": "Ilustraciones: Open Peeps de Pablo Stanley, publicadas con licencia CC0."
   }
 }

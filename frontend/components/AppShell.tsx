@@ -86,7 +86,7 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
       <a className="skip" href="#main">{t("skip")}</a>
       <header className="no-print border-b border-line bg-surface">
         <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>
-          <Link href={isStaff ? "/pro" : me?.role === "recruiter" ? "/employer" : "/"} className="text-[1.375rem] font-bold text-ink no-underline">
+          <Link href={isStaff ? "/pro" : me?.role === "recruiter" ? "/employer" : me ? "/home" : "/"} className="text-[1.375rem] font-bold text-ink no-underline">
             Rootline
           </Link>
           {isStaff && (
@@ -123,7 +123,7 @@ function BottomNav() {
   const tn = useTranslations("nav");
   const pathname = usePathname();
   const items = [
-    { href: "/", label: t("home"), icon: Home },
+    { href: "/home", label: t("home"), icon: Home },
     { href: "/documents", label: t("documents"), icon: FileText },
     { href: "/scan", label: tn("scan"), icon: ScanLine },
     { href: "/more", label: t("more"), icon: LayoutGrid },
@@ -132,7 +132,7 @@ function BottomNav() {
     <nav aria-label={t("more")} className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface">
       <ul className="mx-auto grid max-w-3xl grid-cols-4">
         {items.map(({ href, label, icon: Icon }) => {
-          const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+          const active = pathname.startsWith(href);
           return (
             <li key={href}>
               <Link

@@ -510,5 +510,32 @@
     "sent": "Voye bay ekip legal ou. Yon moun ap reponn ou.",
     "emergency": "Sa sanble yon ijans. Peze bouton ijans lan kounye a.",
     "openEmergency": "Ale nan bouton ijans lan"
+  },
+  "landing": {
+    "h1": "Dat ou, papye ou ak moun ou, nan yon sèl kote ki an sekirite.",
+    "sub": "Rootline ede fanmi imigran yo pa rate dat tribinal, rekonèt eskwokri epi mete papye yo an lòd, ansanm ak avoka yo ak patwon yo.",
+    "getStarted": "Kòmanse",
+    "helpers": "Mwen ede imigran",
+    "signIn": "Konekte",
+    "pause": "Kanpe mouvman an",
+    "play": "Relanse mouvman an",
+    "whoFor": "Pou kiyès Rootline ye?",
+    "families": "Pou fanmi",
+    "familiesDesc": "Pa rate okenn dat, rekonèt eskwokri, kenbe papye w an sekirite.",
+    "legal": "Pou ekip legal ak òganizasyon",
+    "legalDesc": "Wè ki dosye ki bezwen w jodi a, ak sous chak enfòmasyon.",
+    "employers": "Pou patwon",
+    "employersDesc": "Konnen davans lè pèmi yo pral fini epi anboche pou vrè konpetans.",
+    "howTitle": "Kijan Rootline ede",
+    "how1": "Pran foto yon avi tribinal oswa USCIS.",
+    "how2": "Rootline li dat la epi li fè w sonje anvan, nan lang ou.",
+    "how3": "Avoka w wè menm dosye a, ak sous chak enfòmasyon.",
+    "how4": "Si yon bagay rive, yon sèl peze avèti fanmi w ak avoka w.",
+    "credits": "Kredi",
+    "creditsTitle": "Kredi",
+    "creditsIntro": "Rootline kanpe sou travay jenere lòt moun.",
+    "creditSkiper": "Foul moun sou paj akèy la ak lyen k ap woule yo adapte de Skiper UI (Skiper 39 ak Skiper 58). Konpozan gratis yo mande pou yo bay kredi.",
+    "creditCodepen": "Foul moun nan baze sou yon CodePen zadvorsky fè.",
+    "creditPeeps": "Ilistrasyon: Open Peeps Pablo Stanley, pibliye anba lisans CC0."
   }
 }

@@ -78,6 +78,8 @@ This is mapped to the owner's installed skills (681 across UI UX Pro Max, Impecc
 | Polish details | — | `/ecc:make-interfaces-feel-better`, `/emil-design-eng` |
 | Shared tokens and components | `/impeccable extract` | `/ecc:design-system`, `/design-system` (UI UX Pro Max) |
 | Platform rules (WCAG 2.2, touch targets) | `/platform-design` | `/apple-hig` (iOS feel on phones) |
+| Landing crowd (`vendor/crowd-canvas.tsx`, GSAP) | `/gsap-react` + `/gsap-performance` | `/gsap-core`, `/gsap-timeline` |
+| Landing doors (`vendor/text-roll.tsx`, Motion) | `/ecc:motion-patterns` + `/review-animations` | `/ui-animation`, `/emil-design-eng` |
 | RTL and long-string check | Claude in Chrome | `/browser-testing-with-devtools` (Chrome DevTools MCP) |
 
 ## Stage 5: Prove and ship

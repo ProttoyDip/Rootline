@@ -10,6 +10,7 @@ Before doing anything, read these files in this order. They are the source of tr
 4. **SKILLS.md**: which skill or MCP to use for which job, and when.
 5. **BUILD.md**: the build order, the definition of done for each stage, the git rules and the final gate.
 6. **README_GUIDE.md**: how the README must look and read. Use it in Stage 5.
+7. **PROMPT_landing_motion.md** and **vendor/**: the public landing page's crowd and rolling doors (Stage 4).
 
 If two files disagree, the order of trust is BUILD.md for process, ARCHITECTURE.md for structure, DESIGN.md for anything visual, and PLAN.md for scope. If a skill's advice conflicts with these files, the files win. Tell me which you chose and why.
 

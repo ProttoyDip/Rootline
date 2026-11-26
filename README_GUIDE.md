@@ -128,6 +128,7 @@ A trimmed tree (top two levels), with a one-line comment per folder.
 ### 16. Team and acknowledgements
 - Team Last_Call. Leader: Prottoy Saha Dip ([@ProttoyDip](https://github.com/ProttoyDip)). Add the other members' names and links only if the owner provides them; never guess.
 - The data sources and organisations whose public information made this possible (from EVIDENCE).
+- Design credits (required): the landing crowd and rolling links are adapted from Skiper UI (skiper-ui.com; attribution is required for its free components). The crowd builds on a CodePen by zadvorsky. Illustrations: Open Peeps by Pablo Stanley (CC0).
 - Built for the International AI Builders Congress 2026, CloudCamp Bangladesh.
 
 ### 17. Licence and disclaimer

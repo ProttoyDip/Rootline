@@ -214,6 +214,7 @@ Each feature lists its engines, what it does, its tests and the demo number to s
 - Demo number: "change spotted, 3 cases flagged".
 
 ## Portals
+- **Public landing page ("/"):** the promise, the crowd band, and three rolling doors into the portals below. The only place with decorative motion (DESIGN.md).
 - **Immigrant:** mobile first, five languages, works on a slow phone, emergency always one tap away.
 - **Attorney / nonprofit:** desktop queue, keyboard first, case view with cited documents.
 - **Recruiter / employer:** permit radar, consenting candidates, re-verification calendar.

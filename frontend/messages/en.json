@@ -510,5 +510,32 @@
     "sent": "Sent to your legal team. A person will reply.",
     "emergency": "This sounds like an emergency. Hold the emergency button now.",
     "openEmergency": "Go to the emergency button"
+  },
+  "landing": {
+    "h1": "Your dates, your papers and your people, in one safe place.",
+    "sub": "Rootline helps immigrant families keep track of court dates, spot scams and get paperwork right, with their lawyer and employer on the same page.",
+    "getStarted": "Get started",
+    "helpers": "I help immigrants",
+    "signIn": "Sign in",
+    "pause": "Pause motion",
+    "play": "Play motion",
+    "whoFor": "Who is Rootline for?",
+    "families": "For families",
+    "familiesDesc": "Never miss a date, spot scams, keep your papers safe.",
+    "legal": "For legal teams and nonprofits",
+    "legalDesc": "See which case needs you today, with every fact cited.",
+    "employers": "For employers",
+    "employersDesc": "Hear about permit gaps early and hire for real skills.",
+    "howTitle": "How Rootline helps",
+    "how1": "Take a photo of a court or USCIS notice.",
+    "how2": "Rootline reads the date and reminds you before it, in your language.",
+    "how3": "Your lawyer sees the same record, with every fact cited.",
+    "how4": "If something happens, one press tells your family and your lawyer.",
+    "credits": "Credits",
+    "creditsTitle": "Credits",
+    "creditsIntro": "Rootline stands on other people's generous work.",
+    "creditSkiper": "The landing crowd and rolling links are adapted from Skiper UI (Skiper 39 and Skiper 58). Attribution is required for its free components.",
+    "creditCodepen": "The crowd builds on a CodePen by zadvorsky.",
+    "creditPeeps": "Illustrations: Open Peeps by Pablo Stanley, released under CC0."
   }
 }

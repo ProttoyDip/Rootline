@@ -20,7 +20,7 @@ export default function LoginPage() {
     setError(null);
     try {
       const me = await api<Me>("/auth/login", { method: "POST", json: { email: f.get("email"), password: f.get("password") } });
-      const home = ["caseworker", "accredited_rep", "attorney"].includes(me.role) ? "/pro" : me.role === "recruiter" ? "/employer" : "/";
+      const home = ["caseworker", "accredited_rep", "attorney"].includes(me.role) ? "/pro" : me.role === "recruiter" ? "/employer" : "/home";
       router.replace(home, { locale: me.locale as never });
     } catch (err) {
       setError(err instanceof ApiError && err.status !== 401 && err.status !== 0 ? err.message : t("bad"));
