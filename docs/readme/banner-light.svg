@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t">
+  <title id="t">Rootline: one shared, safe record for immigrant families, their legal help and their employers</title>
+  <rect width="1280" height="320" fill="#F3F6F5"/>
+  <text x="80" y="128" font-family="Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="700" fill="#101820">Rootline</text>
+  <text x="80" y="178" font-family="Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#4A5A66">Your dates, your papers and your people, in one safe place.</text>
+  <path d="M80 250 C 260 238, 420 262, 600 250 S 940 236, 1200 250" fill="none" stroke="#1D4E6B" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#4A5A66" text-anchor="middle">
+    <circle cx="260" cy="246" r="9" fill="#1D4E6B" stroke="#1D4E6B" stroke-width="3"/><text x="260" y="292">family</text>
+    <circle cx="640" cy="249" r="9" fill="#1D4E6B" stroke="#1D4E6B" stroke-width="3"/><text x="640" y="292">legal help</text>
+    <circle cx="1020" cy="243" r="9" fill="#1D4E6B" stroke="#1D4E6B" stroke-width="3"/><text x="1020" y="292">employer</text>
+  </g>
+</svg>

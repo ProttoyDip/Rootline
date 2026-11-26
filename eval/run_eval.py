@@ -54,14 +54,23 @@ def read_docs(mode: str) -> dict[str, Any]:
     groups = {"notices": load("notices"), "identity": load("identity"), "diplomas": load("diplomas")}
     out: dict[str, Any] = {}
 
+    from app.ai.client import ai
+
+    if mode == "image":
+        # Measure reading, not the outage policy (tested in test_keypool.py): NVIDIA only, fresh pool per document.
+        ai.providers = [p for p in ai.providers if p.name == "nvidia"]
+
     def one(row: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+        for prov in ai.providers:
+            prov.pool._down_until = None
+            prov.pool._cool_until.clear()
         path = ROOT / "datasets" / "files" / f"{row['id']}.{'txt' if mode == 'text' else 'png'}"
         mime = "text/plain" if mode == "text" else "image/png"
         res = read_document(path.read_bytes(), mime, row["kind"])
         return row, {f.name: f for f in res.fields} | {"__mode": res.mode}  # type: ignore[dict-item]
 
     for gname, rows in groups.items():
-        with ThreadPoolExecutor(max_workers=1 if mode == "text" else 4) as pool:
+        with ThreadPoolExecutor(max_workers=1) as pool:
             results = list(pool.map(one, rows))
         per_field: dict[str, dict[str, int]] = {}
         failures = []

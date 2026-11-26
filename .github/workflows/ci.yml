@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      AI_MODE: fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r backend/requirements-dev.txt
+      - run: cd backend && ruff check app tests && mypy app && python -m pytest -q
+      - name: eval (text path, no API calls)
+        run: python eval/run_eval.py --mode text
+      - name: safety gate (guard category is n/a without keys)
+        run: python eval/safety_gate.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: cd frontend && npm ci && npm run lint && npm run typecheck && npm run i18n:check && npm run build
+      - name: no keys in the client bundle
+        run: "! grep -rE 'nvapi-|tvly-|sk-or-|sk-nry-|xpl_' frontend/.next/static"
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sh scripts/secret_scan.sh --history
