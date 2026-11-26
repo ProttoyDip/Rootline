@@ -30,6 +30,9 @@ RATE_LIMITS = {  # path prefix -> (requests, seconds)
     "/coach/session": (20, 60),
     "/questions": (10, 60),
     "/auth/login": (20, 60),
+    "/auth/register": (5, 300),
+    "/auth/forgot": (5, 300),
+    "/auth/reset": (10, 300),
 }
 _hits: dict[tuple[str, str], deque[float]] = defaultdict(deque)
 

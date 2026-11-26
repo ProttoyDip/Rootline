@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle, BookOpen, Check, Clock, Eye, Inbox, Sun } from "lucide-react";
+import { m } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
@@ -88,9 +89,10 @@ export function AskRep() {
 
 export function Section({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <section className="grid gap-3" aria-labelledby={id}>
+    <m.section className="grid gap-3" aria-labelledby={id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22, ease: "easeOut", delay: 0.05 }}>
       <h2 id={id} className="text-lg font-bold">{title}</h2>
       {children}
-    </section>
+    </m.section>
   );
 }

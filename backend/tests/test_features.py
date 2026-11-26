@@ -486,3 +486,34 @@ def test_unchanged_numbers_are_not_flagged() -> None:
     from app.features.protect import translation_flags
 
     assert not [f for f in translation_flags("I paid 400 dollars twice.", "I paid 400 dollars twice.", "en") if f["kind"] == "number"]
+
+
+def test_register_forgot_and_reset(client, app_db) -> None:  # type: ignore[no-untyped-def]
+    from app.models import OutboxMessage
+
+    r = client.post("/auth/register", json={"name": "Demo Newcomer", "email": "new@demo.rootline.test", "password": "long-enough-pass", "locale": "es"})
+    assert r.status_code == 201 and r.json()["role"] == "immigrant" and client.get("/me").status_code == 200
+    assert client.post("/auth/register", json={"name": "Again", "email": "new@demo.rootline.test", "password": "long-enough-pass"}).status_code == 409
+    unknown = client.post("/auth/forgot", json={"email": "nobody@demo.rootline.test"})
+    known = client.post("/auth/forgot", json={"email": "new@demo.rootline.test"})
+    assert unknown.status_code == known.status_code == 202 and unknown.json() == known.json()  # no account discovery
+    with app_db() as db:
+        msg = db.scalars(select(OutboxMessage).where(OutboxMessage.kind == "password_reset")).one()
+    token = msg.body.split("token=")[1].split(" ")[0]
+    assert client.post("/auth/reset", json={"token": token, "password": "a-new-long-pass"}).json()["reset"] is True
+    assert client.post("/auth/reset", json={"token": token, "password": "another-pass-1"}).status_code == 400  # single use
+    assert client.get("/me").status_code == 401  # old sessions ended
+    assert client.post("/auth/login", json={"email": "new@demo.rootline.test", "password": "a-new-long-pass"}).status_code == 200
+
+
+def test_reset_link_expires(client, app_db) -> None:  # type: ignore[no-untyped-def]
+    from datetime import timedelta
+
+    from app.models import OutboxMessage
+
+    client.post("/auth/forgot", json={"email": "amina@demo.rootline.test"})
+    with app_db() as db:
+        body = db.scalars(select(OutboxMessage).where(OutboxMessage.kind == "password_reset")).one().body
+    token = body.split("token=")[1].split(" ")[0]
+    clock.freeze(clock.now() + timedelta(minutes=31))
+    assert client.post("/auth/reset", json={"token": token, "password": "too-late-pass-1"}).status_code == 400

@@ -22,11 +22,11 @@ CREATE TABLE audit_log (
 	PRIMARY KEY (id)
 );
 
+CREATE INDEX ix_audit_log_household_id ON audit_log (household_id);
+
 CREATE INDEX ix_audit_log_subject ON audit_log (subject);
 
 CREATE INDEX ix_audit_log_actor_id ON audit_log (actor_id);
-
-CREATE INDEX ix_audit_log_household_id ON audit_log (household_id);
 
 CREATE TABLE org (
 	id VARCHAR(32) NOT NULL, 
@@ -350,6 +350,20 @@ CREATE INDEX ix_document_household_id ON document (household_id);
 
 CREATE INDEX ix_document_content_hash ON document (content_hash);
 
+CREATE TABLE password_reset (
+	id VARCHAR(32) NOT NULL, 
+	token_hash VARCHAR(64) NOT NULL, 
+	user_id VARCHAR(32) NOT NULL, 
+	expires_at TIMESTAMP WITH TIME ZONE NOT NULL, 
+	used BOOLEAN NOT NULL, 
+	PRIMARY KEY (id), 
+	FOREIGN KEY(user_id) REFERENCES user_account (id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX ix_password_reset_token_hash ON password_reset (token_hash);
+
+CREATE INDEX ix_password_reset_user_id ON password_reset (user_id);
+
 CREATE TABLE review_item (
 	id VARCHAR(32) NOT NULL, 
 	case_id VARCHAR(32) NOT NULL, 
@@ -503,6 +517,10 @@ REVOKE ALL ON credential FROM anon, authenticated;
 ALTER TABLE document ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON document FROM anon, authenticated;
+
+ALTER TABLE password_reset ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON password_reset FROM anon, authenticated;
 
 ALTER TABLE review_item ENABLE ROW LEVEL SECURITY;
 

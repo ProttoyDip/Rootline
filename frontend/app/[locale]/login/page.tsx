@@ -4,11 +4,12 @@ import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { AppShell } from "@/components/AppShell";
 import { ErrorNote } from "@/components/ui";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError, type Me } from "@/lib/api";
 
 export default function LoginPage() {
   const t = useTranslations("login");
+  const ta = useTranslations("account");
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,6 +46,10 @@ export default function LoginPage() {
           <ErrorNote error={error} />
           <button className="btn btn-primary" disabled={busy}>{t("submit")}</button>
         </form>
+        <div className="flex flex-wrap justify-between gap-3">
+          <Link href="/forgot" className="text-harbour">{ta("forgot")}</Link>
+          <Link href="/register" className="text-harbour">{ta("register")}</Link>
+        </div>
         <p className="text-sm text-ink-soft">{t("demoNote")}</p>
       </div>
     </AppShell>

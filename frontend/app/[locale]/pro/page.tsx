@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle, BookOpen, CalendarClock, Check, EyeOff, FileCheck, FileText, FileX, Languages, Lock, Pencil, X } from "lucide-react";
+import { m } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppShell, useMe } from "@/components/AppShell";
@@ -114,7 +115,7 @@ function Queue() {
 
       <aside aria-labelledby="drawer-title" className="panel grid content-start gap-4 p-5">
         {!detail || detail.id !== current?.id ? <Loading /> : (
-          <>
+          <m.div key={detail.id} className="grid gap-4" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
             <div>
               <h2 id="drawer-title" className="text-[1.375rem] font-bold">{detail.client_label}</h2>
               <p className="text-sm text-ink-soft">{detail.case_kind.replace("_", " ")} · {detail.language}{detail.detained ? " · detained" : ""}</p>
@@ -151,7 +152,7 @@ function Queue() {
               <p className="flex items-center gap-2 text-sm text-ink-soft"><AlertTriangle className="icon-sm" aria-hidden="true" />{tc("askRep")}</p>
             )}
             <p className="border-t border-line pt-3 text-sm text-ink-soft">{t("audited")}</p>
-          </>
+          </m.div>
         )}
       </aside>
       {toast && <div role="status" className="fixed bottom-6 end-6 z-50 rounded-[10px] bg-ink px-4 py-3 text-sm text-paper shadow-[var(--shadow-float)]">{toast}</div>}

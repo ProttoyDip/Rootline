@@ -537,5 +537,24 @@
     "creditSkiper": "The landing crowd and rolling links are adapted from Skiper UI (Skiper 39 and Skiper 58). Attribution is required for its free components.",
     "creditCodepen": "The crowd builds on a CodePen by zadvorsky.",
     "creditPeeps": "Illustrations: Open Peeps by Pablo Stanley, released under CC0."
+  },
+  "account": {
+    "register": "Create an account",
+    "name": "Your full name",
+    "password": "Password (10 characters or more)",
+    "create": "Create my account",
+    "haveAccount": "Already have an account? Sign in",
+    "forgot": "Forgot your password?",
+    "forgotTitle": "Reset your password",
+    "forgotIntro": "Type your email. If it has an account, we will send a link to reset your password.",
+    "send": "Send the link",
+    "sent": "If that email has an account, we sent a link. It works for 30 minutes.",
+    "resetTitle": "Choose a new password",
+    "newPassword": "New password (10 characters or more)",
+    "save": "Save new password",
+    "done": "Your password is changed. Sign in with the new one.",
+    "badLink": "This link is not valid any more. Ask for a new one.",
+    "taken": "An account with this email already exists. Sign in, or reset your password.",
+    "staffNote": "Legal teams and employers: your organisation creates your account."
   }
 }

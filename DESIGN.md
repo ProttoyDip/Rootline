@@ -102,6 +102,7 @@ Colour never carries meaning alone. Every status also has an icon and a word.
 - 150–220 ms ease-out for opening and confirming. No entrance animations on page load.
 - One celebratory moment: the root line growing by one segment.
 - `prefers-reduced-motion` turns all of it off.
+- **Owner decision (2026-11-26):** signed-in screens use Motion (`motion/react`, formerly Framer Motion) for calm transitions: a 220 ms fade-and-rise when the screen changes and when sections appear, a 200 ms slide for the attorney case drawer, and a 180 ms scale-in for the emergency confirmation. The emergency hold, quick exit and the landing h1 stay instant.
 
 ## Landing page motion (the only exception to "no entrance animations")
 The public landing page ("/") may use two adapted Skiper UI pieces from `vendor/`, and nothing else moves anywhere in the product.

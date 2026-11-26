@@ -3,6 +3,7 @@
 import { FileText, Home, LayoutGrid, LogOut, ScanLine, WifiOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { domAnimation, LazyMotion, m, MotionConfig } from "motion/react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { api, ApiError, type Me } from "@/lib/api";
@@ -112,7 +113,16 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
           {t("offline")}
         </div>
       )}
-      <main id="main" className={`mx-auto px-4 pb-32 pt-6 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>{children}</main>
+      <main id="main" className={`mx-auto px-4 pb-32 pt-6 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>
+        <MotionConfig reducedMotion="user">
+          <LazyMotion features={domAnimation}>
+            {/* Screen change: a short fade and rise (owner decision, DESIGN.md Motion). */}
+            <m.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: "easeOut" }}>
+              {children}
+            </m.div>
+          </LazyMotion>
+        </MotionConfig>
+      </main>
       {isImmigrant && <BottomNav />}
     </MeContext.Provider>
   );

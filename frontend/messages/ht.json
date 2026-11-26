@@ -537,5 +537,24 @@
     "creditSkiper": "Foul moun sou paj akèy la ak lyen k ap woule yo adapte de Skiper UI (Skiper 39 ak Skiper 58). Konpozan gratis yo mande pou yo bay kredi.",
     "creditCodepen": "Foul moun nan baze sou yon CodePen zadvorsky fè.",
     "creditPeeps": "Ilistrasyon: Open Peeps Pablo Stanley, pibliye anba lisans CC0."
+  },
+  "account": {
+    "register": "Kreye yon kont",
+    "name": "Non konplè w",
+    "password": "Modpas (10 karaktè oswa plis)",
+    "create": "Kreye kont mwen",
+    "haveAccount": "Ou gen yon kont deja? Konekte",
+    "forgot": "Ou bliye modpas ou?",
+    "forgotTitle": "Chanje modpas ou",
+    "forgotIntro": "Ekri imèl ou. Si li gen yon kont, n ap voye yon lyen pou chanje modpas la.",
+    "send": "Voye lyen an",
+    "sent": "Si imèl sa a gen yon kont, nou voye yon lyen. Li mache pandan 30 minit.",
+    "resetTitle": "Chwazi yon nouvo modpas",
+    "newPassword": "Nouvo modpas (10 karaktè oswa plis)",
+    "save": "Anrejistre nouvo modpas la",
+    "done": "Modpas ou chanje. Konekte ak nouvo a.",
+    "badLink": "Lyen sa a pa valab ankò. Mande yon lòt.",
+    "taken": "Gen yon kont ak imèl sa a deja. Konekte, oswa chanje modpas ou.",
+    "staffNote": "Ekip legal ak patwon: se òganizasyon w ki kreye kont ou."
   }
 }

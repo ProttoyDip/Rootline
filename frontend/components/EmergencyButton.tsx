@@ -1,6 +1,7 @@
 "use client";
 
 import { Siren } from "lucide-react";
+import { m } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { EmergencyStatus } from "@/components/EmergencyStatus";
@@ -91,9 +92,9 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
       </div>
       {fired && (
         <div role="dialog" aria-modal="true" aria-label={t("heading")} className="fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-6">
-          <div className="mx-auto max-w-3xl">
+          <m.div className="mx-auto max-w-3xl" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.18, ease: "easeOut" }}>
             <EmergencyStatus clientId={fired.id} startedAt={fired.at} onClose={() => setFired(null)} />
-          </div>
+          </m.div>
         </div>
       )}
     </>

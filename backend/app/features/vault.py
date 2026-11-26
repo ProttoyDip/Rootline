@@ -71,6 +71,88 @@ def login(body: LoginIn, response: Response, db: Session = Depends(get_db)) -> d
     return me_dict(user)
 
 
+class RegisterIn(BaseModel):
+    name: str = Field(min_length=2, max_length=200)
+    email: str = Field(min_length=5, max_length=200, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    password: str = Field(min_length=10, max_length=200)
+    locale: str = Field(default="en", pattern="^(en|es|bn|ht|ar)$")
+
+
+@router.post("/auth/register", status_code=201)
+def register(body: RegisterIn, response: Response, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Self sign-up is for families only. Legal teams and employers are added by their organisation."""
+    from app.auth.security import hash_password
+    from app.models import Person
+
+    email = body.email.lower().strip()
+    if db.scalar(select(User).where(User.email == email)):
+        raise bad_request("email_taken", "An account with this email already exists. Sign in, or reset your password.", 409)
+    hh = Household(name=f"{body.name.split()[-1]} household")
+    db.add(hh)
+    db.flush()
+    db.add(Person(household_id=hh.id, full_name=body.name.strip(), relation="self", status_category="other"))
+    user = User(email=email, name=body.name.strip(), role="immigrant", locale=body.locale, household_id=hh.id,
+                password_hash=hash_password(body.password))
+    db.add(user)
+    db.commit()
+    response.set_cookie(COOKIE, start_session(db, user), httponly=True, samesite="lax", secure=settings.env == "production",
+                        max_age=settings.session_days * 86400, path="/")
+    return me_dict(user)
+
+
+class ForgotIn(BaseModel):
+    email: str = Field(max_length=200)
+
+
+RESET_MINUTES = 30
+
+
+@router.post("/auth/forgot", status_code=202)
+def forgot(body: ForgotIn, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Same answer whether or not the email exists, so accounts can't be discovered."""
+    import hashlib
+    from datetime import timedelta
+
+    from app.models import PasswordReset
+
+    user = db.scalar(select(User).where(User.email == body.email.lower().strip()))
+    if user:
+        token = secrets.token_urlsafe(32)
+        db.add(PasswordReset(token_hash=hashlib.sha256(token.encode()).hexdigest(), user_id=user.id,
+                             expires_at=clock.now() + timedelta(minutes=RESET_MINUTES)))
+        notifier.send(db, channel="email", recipient=user.email, kind="password_reset", ref=user.id, household_id=user.household_id,
+                      body=f"Rootline: reset your password at {settings.web_origin}/{user.locale}/reset?token={token} "
+                           f"(valid {RESET_MINUTES} minutes). If you did not ask for this, ignore this message.")
+        db.commit()
+    return {"sent": True, "message": "If that email has an account, we sent a link to reset the password."}
+
+
+class ResetIn(BaseModel):
+    token: str = Field(min_length=10, max_length=200)
+    password: str = Field(min_length=10, max_length=200)
+
+
+@router.post("/auth/reset")
+def reset(body: ResetIn, db: Session = Depends(get_db)) -> dict[str, Any]:
+    import hashlib
+
+    from app.auth.security import hash_password
+    from app.models import PasswordReset
+
+    bad = bad_request("bad_token", "This reset link is not valid any more. Ask for a new one.", 400)
+    row = db.scalar(select(PasswordReset).where(PasswordReset.token_hash == hashlib.sha256(body.token.encode()).hexdigest()))
+    if not row or row.used or as_utc(row.expires_at) <= clock.now():
+        raise bad
+    user = db.get(User, row.user_id)
+    if not user:
+        raise bad
+    user.password_hash = hash_password(body.password)
+    row.used = True
+    db.commit()
+    end_session(db, None, user.id, everywhere=True)  # sign out every old session
+    return {"reset": True}
+
+
 @router.post("/auth/logout", status_code=204)
 def logout(response: Response, all: bool = False, db: Session = Depends(get_db),
            rl_session: str | None = Cookie(default=None), user: User = Depends(current_user)) -> Response:

@@ -537,5 +537,24 @@
     "creditSkiper": "La multitud de la portada y los enlaces animados están adaptados de Skiper UI (Skiper 39 y Skiper 58). Sus componentes gratuitos requieren atribución.",
     "creditCodepen": "La multitud se basa en un CodePen de zadvorsky.",
     "creditPeeps": "Ilustraciones: Open Peeps de Pablo Stanley, publicadas con licencia CC0."
+  },
+  "account": {
+    "register": "Crear una cuenta",
+    "name": "Su nombre completo",
+    "password": "Contraseña (10 caracteres o más)",
+    "create": "Crear mi cuenta",
+    "haveAccount": "¿Ya tiene una cuenta? Entre",
+    "forgot": "¿Olvidó su contraseña?",
+    "forgotTitle": "Restablecer su contraseña",
+    "forgotIntro": "Escriba su correo. Si tiene una cuenta, le enviaremos un enlace para restablecer la contraseña.",
+    "send": "Enviar el enlace",
+    "sent": "Si ese correo tiene una cuenta, le enviamos un enlace. Sirve por 30 minutos.",
+    "resetTitle": "Elija una contraseña nueva",
+    "newPassword": "Contraseña nueva (10 caracteres o más)",
+    "save": "Guardar la contraseña nueva",
+    "done": "Su contraseña cambió. Entre con la nueva.",
+    "badLink": "Este enlace ya no es válido. Pida uno nuevo.",
+    "taken": "Ya existe una cuenta con este correo. Entre o restablezca su contraseña.",
+    "staffNote": "Equipos legales y empleadores: su organización crea su cuenta."
   }
 }

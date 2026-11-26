@@ -98,6 +98,30 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "429": { $ref: "#/components/responses/RateLimited" }
 
+  /auth/register:
+    post:
+      tags: [auth]
+      security: []
+      summary: Create an immigrant family account (legal teams and employers are added by their organisation)
+      responses:
+        "201": { description: OK }
+
+  /auth/forgot:
+    post:
+      tags: [auth]
+      security: []
+      summary: Send a single-use reset link if the email has an account; same answer either way
+      responses:
+        "202": { description: OK }
+
+  /auth/reset:
+    post:
+      tags: [auth]
+      security: []
+      summary: Set a new password with a valid reset link; signs out every old session
+      responses:
+        "200": { description: OK }
+
   /auth/logout:
     post:
       tags: [auth]
