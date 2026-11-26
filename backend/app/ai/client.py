@@ -27,6 +27,7 @@ MODELS = {
     "vision": "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "guard": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
     "embed": "nvidia/nemotron-3.5-embed-1b",
+    "audio": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",  # speech to text; NVIDIA only, no OpenRouter fallback
 }
 
 

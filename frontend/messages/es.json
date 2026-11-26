@@ -266,7 +266,14 @@
     "translator": "Nombre completo del traductor",
     "attest": "Confirmo que esta traducción es completa y exacta.",
     "signed": "Firmado por {name}",
-    "print": "Imprimir"
+    "print": "Imprimir",
+    "voiceStart": "Hablar",
+    "voiceStop": "Parar",
+    "voiceListening": "Escuchando. Toque Parar cuando termine (hasta 1 minuto).",
+    "voiceWorking": "Escribiendo sus palabras…",
+    "voiceCheck": "Revise las palabras de arriba y corrija lo que esté mal antes de traducir.",
+    "micBlocked": "No podemos usar el micrófono. Permítalo en su navegador o escriba sus palabras.",
+    "voiceFailed": "No pudimos oír eso. Intente de nuevo o escriba sus palabras."
   },
   "safe": {
     "title": "Espacio privado",

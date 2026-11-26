@@ -643,6 +643,26 @@ paths:
               schema: { $ref: "#/components/schemas/Translation" }
         "503": { $ref: "#/components/responses/ProviderUnavailable" }
 
+  /transcribe:
+    post:
+      tags: [protect]
+      x-roles: [immigrant, caseworker, accredited_rep, attorney]
+      summary: Speech to text for the translation box (base64 WAV, up to about 60 seconds)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [audio]
+              properties:
+                audio: { type: string, maxLength: 2800000 }
+                locale: { type: string }
+      responses:
+        "200": { description: The transcript, for the person to check }
+        "422": { description: Not a WAV recording, or no speech heard }
+        "503": { $ref: "#/components/responses/ProviderUnavailable" }
+
   /translations/{translation_id}/sign:
     post:
       tags: [protect]

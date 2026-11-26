@@ -266,7 +266,14 @@
     "translator": "Translator's full name",
     "attest": "I confirm this translation is complete and accurate.",
     "signed": "Signed by {name}",
-    "print": "Print"
+    "print": "Print",
+    "voiceStart": "Speak",
+    "voiceStop": "Stop",
+    "voiceListening": "Listening. Tap Stop when you finish (up to 1 minute).",
+    "voiceWorking": "Writing down your words…",
+    "voiceCheck": "Check the words above and fix anything wrong before you translate.",
+    "micBlocked": "We can't use the microphone. Allow it in your browser, or type your words.",
+    "voiceFailed": "We couldn't hear that. Try again, or type your words."
   },
   "safe": {
     "title": "Private space",

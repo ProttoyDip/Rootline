@@ -1,11 +1,12 @@
 "use client";
 
-import { AlertTriangle, PenLine, Printer } from "lucide-react";
+import { AlertTriangle, Mic, PenLine, Printer, Square } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { AppShell, useMe } from "@/components/AppShell";
 import { ErrorNote, PageHeader, Pill, Section } from "@/components/ui";
 import { api, ApiError } from "@/lib/api";
+import { canRecord, MAX_SECONDS, startRecording } from "@/lib/voice";
 
 type Flag = { kind: "name" | "date" | "number" | "pronoun"; source_token: string; back_token: string | null };
 type Translation = { id: string; source_text: string; translated_text: string; back_translation: string; flags: Flag[]; status: string; signed_by: string | null; watermark: string | null };
@@ -21,6 +22,41 @@ export default function TranslatePage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const staff = me && ["caseworker", "accredited_rep", "attorney"].includes(me.role);
+  const micOk = useSyncExternalStore(() => () => {}, canRecord, () => false);
+  const [voice, setVoice] = useState<"idle" | "listening" | "working">("idle");
+  const [heard, setHeard] = useState(false);
+  const stopRef = useRef<(() => Promise<string>) | null>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+  const fromRef = useRef<HTMLSelectElement>(null);
+
+  async function stopVoice() {
+    const stop = stopRef.current;
+    if (!stop) return;
+    stopRef.current = null;
+    setVoice("working");
+    try {
+      const audio = await stop();
+      const out = await api<{ text: string }>("/transcribe", { method: "POST", json: { audio, locale: fromRef.current?.value ?? locale } });
+      if (textRef.current) textRef.current.value = [textRef.current.value.trim(), out.text].filter(Boolean).join(" ");
+      setHeard(true);
+      textRef.current?.focus();
+    } catch (err) {
+      setError(err instanceof ApiError ? (err.status === 503 ? tc("unavailable") : err.message) : t("voiceFailed"));
+    } finally {
+      setVoice("idle");
+    }
+  }
+
+  async function startVoice() {
+    setError(null);
+    try {
+      stopRef.current = await startRecording();
+      setVoice("listening");
+      setTimeout(() => void stopVoice(), MAX_SECONDS * 1000);
+    } catch {
+      setError(t("micBlocked"));
+    }
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -47,10 +83,22 @@ export default function TranslatePage() {
     <AppShell>
       <PageHeader title={t("title")} intro={t("intro")} />
       <form onSubmit={submit} className="panel no-print grid gap-4 p-4">
-        <div><label htmlFor="text" className="field-label">{t("text")}</label><textarea id="text" name="text" className="input min-h-28" required maxLength={10000} /></div>
+        <div><label htmlFor="text" className="field-label">{t("text")}</label><textarea ref={textRef} id="text" name="text" className="input min-h-28" required maxLength={10000} /></div>
+        {micOk && (
+          <div className="flex flex-wrap items-center gap-3">
+            {voice === "listening" ? (
+              <button type="button" className="btn btn-primary" onClick={() => void stopVoice()}><Square className="icon" aria-hidden="true" />{t("voiceStop")}</button>
+            ) : (
+              <button type="button" className="btn btn-quiet" onClick={() => void startVoice()} disabled={voice === "working"}><Mic className="icon" aria-hidden="true" />{t("voiceStart")}</button>
+            )}
+            <span className="text-sm text-ink-soft" role="status" aria-live="polite">
+              {voice === "listening" ? t("voiceListening") : voice === "working" ? t("voiceWorking") : heard ? t("voiceCheck") : ""}
+            </span>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-4">
           <div><label htmlFor="from" className="field-label">{t("from")}</label>
-            <select id="from" name="from" className="input" defaultValue={locale}>{LANGS.map((l) => <option key={l} value={l}>{NAMES[l]}</option>)}</select></div>
+            <select ref={fromRef} id="from" name="from" className="input" defaultValue={locale}>{LANGS.map((l) => <option key={l} value={l}>{NAMES[l]}</option>)}</select></div>
           <div><label htmlFor="to" className="field-label">{t("to")}</label>
             <select id="to" name="to" className="input" defaultValue={locale === "en" ? "es" : "en"}>{LANGS.map((l) => <option key={l} value={l}>{NAMES[l]}</option>)}</select></div>
         </div>

@@ -26,6 +26,7 @@ RATE_LIMITS = {  # path prefix -> (requests, seconds)
     "/documents": (30, 60),
     "/scam-check": (20, 60),
     "/translations": (10, 60),
+    "/transcribe": (10, 60),
     "/policy-radar/scan": (5, 300),
     "/coach/session": (20, 60),
     "/questions": (10, 60),

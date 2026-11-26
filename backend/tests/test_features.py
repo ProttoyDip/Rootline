@@ -517,3 +517,27 @@ def test_reset_link_expires(client, app_db) -> None:  # type: ignore[no-untyped-
     token = body.split("token=")[1].split(" ")[0]
     clock.freeze(clock.now() + timedelta(minutes=31))
     assert client.post("/auth/reset", json={"token": token, "password": "too-late-pass-1"}).status_code == 400
+
+
+def test_transcribe_voice(login, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    import base64
+
+    from app.features import protect
+
+    seen: dict[str, Any] = {}
+
+    def fake(self: Any, prompt_id: str, messages: Any, **k: Any) -> str:
+        seen.update(prompt_id=prompt_id, model=k.get("model"), part=messages[0]["content"][1]["type"])
+        return " My hearing is on March 4, 2027. "
+
+    monkeypatch.setattr(protect.ai, "chat", lambda *a, **k: fake(None, *a, **k))
+    c = login("immigrant")
+    wav = base64.b64encode(b"RIFF\x00\x00\x00\x00WAVEfmt " + b"\x00" * 200).decode()
+    r = c.post("/transcribe", json={"audio": wav, "locale": "en"})
+    assert r.status_code == 200 and r.json()["text"] == "My hearing is on March 4, 2027."
+    assert seen == {"prompt_id": "transcribe.v1", "model": "audio", "part": "input_audio"}
+    not_wav = base64.b64encode(b"OggS" + b"\x00" * 200).decode()
+    assert c.post("/transcribe", json={"audio": not_wav}).status_code == 422
+    assert c.post("/transcribe", json={"audio": "!" * 200}).status_code == 422
+    monkeypatch.setattr(protect.ai, "chat", lambda *a, **k: "  ")
+    assert c.post("/transcribe", json={"audio": wav}).json()["code"] == "no_speech"

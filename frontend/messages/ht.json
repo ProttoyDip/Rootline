@@ -266,7 +266,14 @@
     "translator": "Non konplè tradiktè a",
     "attest": "Mwen konfime tradiksyon sa a konplè epi egzat.",
     "signed": "Siyen pa {name}",
-    "print": "Enprime"
+    "print": "Enprime",
+    "voiceStart": "Pale",
+    "voiceStop": "Kanpe",
+    "voiceListening": "N ap koute. Peze Kanpe lè ou fini (jiska 1 minit).",
+    "voiceWorking": "N ap ekri pawòl ou yo…",
+    "voiceCheck": "Tcheke mo ki anwo yo epi korije sa ki pa bon anvan ou tradui.",
+    "micBlocked": "Nou pa ka itilize mikwofòn nan. Pèmèt li nan navigatè ou, oswa tape pawòl ou yo.",
+    "voiceFailed": "Nou pa t ka tande sa. Eseye ankò, oswa tape pawòl ou yo."
   },
   "safe": {
     "title": "Espas prive",

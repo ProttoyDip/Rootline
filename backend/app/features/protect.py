@@ -407,6 +407,36 @@ def translate(body: TranslationIn, db: Session = Depends(get_db), user: User = D
     return _tr_dict(t)
 
 
+class TranscribeIn(BaseModel):
+    audio: str = Field(min_length=100, max_length=2_800_000)  # base64 WAV, about 60 s of 16 kHz mono
+    locale: str = "en"
+
+
+@router.post("/transcribe")
+def transcribe(body: TranscribeIn, user: User = Depends(require("immigrant", *STAFF))) -> dict[str, Any]:
+    """Speech to text for the translation box. The person reads and fixes the text before it is translated."""
+    import base64
+    import binascii
+
+    try:
+        wav = base64.b64decode(body.audio, validate=True)
+    except binascii.Error as exc:
+        raise bad_request("bad_audio", "We couldn't read that recording. Try again.", 422) from exc
+    if wav[:4] != b"RIFF" or wav[8:12] != b"WAVE":
+        raise bad_request("bad_audio", "We couldn't read that recording. Try again.", 422)
+    sys = prompt("transcribe.v1").replace("{language}", LANG_NAMES.get(body.locale, "English"))
+    try:
+        text = ai.chat("transcribe.v1", [{"role": "user", "content": [
+            {"type": "text", "text": sys},
+            {"type": "input_audio", "input_audio": {"data": body.audio, "format": "wav"}}]}],
+            model="audio", timeout=60).strip()
+    except ProviderUnavailable as exc:
+        raise unavailable(exc, "Type your words instead.") from exc
+    if not text:
+        raise bad_request("no_speech", "We didn't hear any words. Try again, closer to the microphone.", 422)
+    return {"text": text, "mode": ai.mode}
+
+
 class SignIn(BaseModel):
     translator_name: str = Field(min_length=2, max_length=200)
     attestation: bool
