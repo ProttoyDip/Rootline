@@ -1,0 +1,245 @@
+{
+  "run_at": "2026-11-26T08:09:18+00:00",
+  "mode": "image",
+  "documents": {
+    "notices": {
+      "documents": 30,
+      "fields": {
+        "hearing_date": {
+          "accuracy": {
+            "k": 27,
+            "n": 30,
+            "rate": 0.9,
+            "ci95": [
+              0.7438,
+              0.9654
+            ]
+          },
+          "safe": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci95": [
+              0.8865,
+              1.0
+            ]
+          },
+          "flagged_for_check": 6,
+          "silent_errors": 0
+        },
+        "hearing_time": {
+          "accuracy": {
+            "k": 27,
+            "n": 30,
+            "rate": 0.9,
+            "ci95": [
+              0.7438,
+              0.9654
+            ]
+          },
+          "safe": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci95": [
+              0.8865,
+              1.0
+            ]
+          },
+          "flagged_for_check": 6,
+          "silent_errors": 0
+        },
+        "a_number": {
+          "accuracy": {
+            "k": 27,
+            "n": 30,
+            "rate": 0.9,
+            "ci95": [
+              0.7438,
+              0.9654
+            ]
+          },
+          "safe": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci95": [
+              0.8865,
+              1.0
+            ]
+          },
+          "flagged_for_check": 3,
+          "silent_errors": 0
+        },
+        "receipt_number": {
+          "accuracy": {
+            "k": 27,
+            "n": 30,
+            "rate": 0.9,
+            "ci95": [
+              0.7438,
+              0.9654
+            ]
+          },
+          "safe": {
+            "k": 30,
+            "n": 30,
+            "rate": 1.0,
+            "ci95": [
+              0.8865,
+              1.0
+            ]
+          },
+          "flagged_for_check": 3,
+          "silent_errors": 0
+        }
+      },
+      "silent_error_examples": []
+    },
+    "identity": {
+      "documents": 20,
+      "fields": {
+        "date_of_birth": {
+          "accuracy": {
+            "k": 19,
+            "n": 20,
+            "rate": 0.95,
+            "ci95": [
+              0.7639,
+              0.9911
+            ]
+          },
+          "safe": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "flagged_for_check": 1,
+          "silent_errors": 0
+        },
+        "expiry_date": {
+          "accuracy": {
+            "k": 19,
+            "n": 20,
+            "rate": 0.95,
+            "ci95": [
+              0.7639,
+              0.9911
+            ]
+          },
+          "safe": {
+            "k": 20,
+            "n": 20,
+            "rate": 1.0,
+            "ci95": [
+              0.8389,
+              1.0
+            ]
+          },
+          "flagged_for_check": 1,
+          "silent_errors": 0
+        }
+      },
+      "silent_error_examples": []
+    },
+    "diplomas": {
+      "documents": 15,
+      "fields": {
+        "degree": {
+          "accuracy": {
+            "k": 15,
+            "n": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ]
+          },
+          "safe": {
+            "k": 15,
+            "n": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ]
+          },
+          "flagged_for_check": 0,
+          "silent_errors": 0
+        },
+        "field_of_study": {
+          "accuracy": {
+            "k": 15,
+            "n": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ]
+          },
+          "safe": {
+            "k": 15,
+            "n": 15,
+            "rate": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ]
+          },
+          "flagged_for_check": 0,
+          "silent_errors": 0
+        }
+      },
+      "silent_error_examples": []
+    }
+  },
+  "scam": {
+    "classified_correctly": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci95": [
+        0.7961,
+        1.0
+      ]
+    },
+    "misses": [],
+    "note": "Rules only (no search). 'Real' messages must not be called a likely scam; a scam must be."
+  },
+  "translations": {
+    "planted_errors_caught": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.7225,
+        1.0
+      ]
+    }
+  },
+  "voice": {
+    "answers_scored_correctly": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "ci95": [
+        0.8389,
+        1.0
+      ]
+    },
+    "note": "Typed answers. Speech-to-text is not available on this NVIDIA key (docs/MODELS.md)."
+  },
+  "models": {
+    "text": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "vision": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "guard": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+    "embed": "nvidia/nemotron-3.5-embed-1b"
+  },
+  "comparison": {
+    "previous": null
+  }
+}

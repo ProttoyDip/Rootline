@@ -106,7 +106,7 @@ The safety gate runs the real app on the Demo Family; each category must be 100%
 | Notice fields, text and PDF path (date, time, A-number, receipt) | 30/30 each (95% CI 88.7–100%) | [eval/results/2026-11-26-text.json](eval/results/2026-11-26-text.json), 30 invented notices |
 | Passport and permit dates, text path | 20/20 (95% CI 83.9–100%) | same file, 20 documents |
 | Diploma degree and field, text path | 15/15 (95% CI 79.6–100%) | same file, 15 diplomas |
-| Photo path, live vision model | see the results file | [eval/results/2026-11-26-image.json](eval/results/2026-11-26-image.json) |
+| Photo path, live vision model | Notices 27/30 per field (95% CI 74–97%); passport and permit dates 19/20 (76–99%); diplomas 15/15 (80–100%). Every miss was flagged for a person to check. | [eval/results/2026-11-26-image.json](eval/results/2026-11-26-image.json) |
 | Silent errors (wrong and not flagged), every path | 0 | both result files |
 | Scam rules, 15 scam and real messages | 15/15 | text result file |
 | Planted translation errors caught | 10/10 | text result file |
