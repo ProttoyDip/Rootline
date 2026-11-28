@@ -21,48 +21,46 @@ One continuous, slightly hand-drawn line (SVG path, 2px, round caps) that:
 
 Use it with intent. It must not appear as a decorative background, a divider or a logo pattern.
 
-## Colour
+## Colour (Rootline edition of the master design)
 
-| Token | Hex | Use |
-|---|---|---|
-| `--harbour` | #1D4E6B | primary actions, the root line, links |
-| `--harbour-ink` | #123448 | pressed/hover states |
-| `--paper` | #F3F6F5 | app canvas (cool, never cream) |
-| `--surface` | #FFFFFF | sheets and panels |
-| `--ink` | #101820 | body text |
-| `--ink-soft` | #4A5A66 | secondary text (check AA on paper) |
-| `--line` | #D5DEDD | borders, dividers |
-| `--marigold` | #E0A526 | the single warm accent: "today", the next action, met-deadline highlight. Sparingly. |
-| `--safe` | #2E7D5B | confirmed, verified, on track |
-| `--caution` | #B26B00 | needs check, coming soon |
-| `--danger` | #C62828 | Encounter Mode, Find My Family, true emergencies only |
+Since 2026-11-29 Rootline follows `docs/design/master_design.md` for look and motion, in Rootline's own colours.
+Token **names** are the master's, so its components work unchanged. **Values** live in `frontend/app/globals.css`.
 
-**Dark mode:**
-- canvas #0F1A20, surface #16242C, text #E6EEF0
-- harbour lifts to #6FA8C8 for contrast
-- marigold stays
+| Token | Means in Rootline | Light | Dark |
+|---|---|---|---|
+| paper / paper-raised / paper-sunk | page / cards and inputs / wells | #F3F6F5 / #FFFFFF / #E6ECEA | #0A141B / #101E27 / #071017 |
+| ink / ink-soft / ink-faint | text / secondary / captions and input borders | #101820 / #3A4A55 / #5A6A74 | #E6EEF0 / #B2C1C8 / #8A9BA4 |
+| rule / rule-strong | dividers / card edges | #DCE3E1 / #C2CDCA | #1B2B35 / #2A3E4A |
+| neel (+hover, tint, on-neel) | **harbour blue**, the primary | #1D4E6B | #6FA8C8 |
+| stitch | the root line's stitch | #5F8BA6 | #3D6A82 |
+| dye / dye-deep | the dark harbour band | #0B2233 / #081A27 | #0E2635 / #0A1D29 |
+| turmeric | **marigold**, the one warm accent: borders and icons only | #A86E0A | #E0A526 |
+| red / amber / green (+tint, line) | severity only: emergency / caution / safe | #C62828 / #8A5300 / #246A4B | #F2877C / #F3A560 / #67C897 |
+| red-fill / on-red | the emergency button, the same in both themes | #C62828 / #FFFFFF | same |
 
-Every text/background pair is checked for WCAG AA (4.5:1 body, 3:1 large text and UI). Record the results in `docs/design/contrast.md`. If a pair fails, adjust the shade, never the rule.
-
-Colour never carries meaning alone. Every status also has an icon and a word.
+- Theme: device setting by default; `data-theme` overrides it (ThemeToggle: device, light, dark); print is always light. The landing page stays light unless the reader picks dark.
+- Every pair is checked by `python scripts/contrast.py` (results in `docs/design/contrast.md`). Adjust the shade, never the rule.
+- Colour never carries meaning alone: every status has an icon and a word.
 
 ## Type
-- **Latin (en, es, ht):** a humanist sans with full Latin Extended support, e.g. Source Sans 3 or Atkinson Hyperlegible. Choose one and say why.
-- **Bengali:** Noto Sans Bengali or Hind Siliguri. Test the conjuncts at 14px.
-- **Arabic (RTL proof):** Noto Sans Arabic or IBM Plex Sans Arabic.
-- Self-host and subset per locale. Use `font-display: swap` and no layout shift.
-- **Scale:** 14 / 16 (body) / 18 / 22 / 28 / 36, on a 1.25 ratio. Line height 1.5 for body, 1.6 for Bengali and Arabic.
-- Line length 45–75 characters. Sentence case everywhere. Numbers are tabular in tables and deadlines.
+| Role | Latin (en, es, ht) | Bangla | Arabic (RTL) |
+|---|---|---|---|
+| Body | Instrument Sans | Hind Siliguri | Noto Sans Arabic |
+| Display (`.font-display`) | Schibsted Grotesk 600, tracking −0.035em | Anek Bangla 500, tracking 0 | Noto Sans Arabic 600, tracking 0 |
 
-## Space, shape, depth
-- Spacing scale: 4, 8, 12, 16, 24, 32, 48.
-- **Radius by hierarchy, not one radius everywhere:**
-  - chips and pills: full
-  - inputs and buttons: 10
-  - sheets and panels: 16
-  - the emergency button: a circle
-- **Elevation:** surfaces sit on the paper with a 1px `--line` border. Shadows only on things that float: bottom sheets, menus, toasts.
-- Touch targets are at least 44×44.
+- Loaded with `next/font` (served from our own site), `latin-ext` included. No italics.
+- Body text 18px. Line height 1.5; 1.6 for Bangla and Arabic. Big headings get `overflow-wrap: anywhere`.
+- Landing sizes: hero h1 `clamp(40px, 4.8vw, 68px)`, section h2 `clamp(34px, 4.2vw, 54px)`. Numbers are tabular in tables and deadlines.
+
+## Space, shape, depth, materials
+- Tailwind's 4px scale. Container 1200px, reading column 760px. Landing rhythm `--section-y: clamp(64px, 9vw, 112px)`.
+- Radius: cards and buttons 10px, big cards 20px, chips full, the hero cloth 28px.
+- `shadow-soft` on resting cards, `shadow-lift` on floating things. Solid sticky top bar, no blur.
+- Touch targets at least 44px; primary buttons 56px.
+- Materials:
+  - **Root line and stitch** (`.stitch-x`, `.stitch-y`): the signature.
+  - **`.doc-paper`**: the scanned notice (ruled paper, folded corner), wherever a document is shown.
+  - **`.dyed-cloth`**: one hero object per page. **`.dyed-band`**: one dark section per page.
 
 ## Components (the ones that define the product)
 - **Next-up card** (immigrant home)
@@ -99,33 +97,42 @@ Colour never carries meaning alone. Every status also has an icon and a word.
 - Translations are reviewed by a fluent speaker before launch. Mark each locale's review status in `messages/README.md`.
 
 ## Motion
-- 150–220 ms ease-out for opening and confirming. No entrance animations on page load.
-- One celebratory moment: the root line growing by one segment.
-- `prefers-reduced-motion` turns all of it off.
-- **Owner decision (2026-11-26):** signed-in screens use Motion (`motion/react`, formerly Framer Motion) for calm transitions: a 220 ms fade-and-rise when the screen changes and when sections appear, a 200 ms slide for the attorney case drawer, and a 180 ms scale-in for the emergency confirmation. The emergency hold, quick exit and the landing h1 stay instant.
 
-## Landing page motion (the only exception to "no entrance animations")
-The public landing page ("/") may use two adapted Skiper UI pieces from `vendor/`, and nothing else moves anywhere in the product.
-- **Crowd band** (`CrowdCanvas`):
-  - Open Peeps line-art people walking along the bottom of the hero, below the text, never behind it.
-  - The root line is the ground they walk on and continues down the page.
-  - A visible Pause/Play control (WCAG 2.2.2).
-  - A still frame under reduced motion, when paused, or with Save-Data on.
-  - It shows everyday people on a street. Never use flood / wave / influx / swarm language near it.
-- **Rolling doors** (`RollLink`): three large display-type links (families, legal teams, employers) that roll on hover and keyboard focus.
-  - Latin labels roll letter by letter.
-  - Bangla and Arabic roll word by word, so their letter shapes are never broken.
-  - Sentence case. Each door has a plain description under it.
-- **Never** on signed-in screens, the emergency button, Encounter Mode, Find My Family, Survivor Safe Path, the attorney queue or the employer portal.
-- **Credits:** Skiper UI (attribution required), the zadvorsky CodePen and Open Peeps (CC0), on /credits and in README.
+**Rules**
+1. The server renders the finished state. Content never waits for motion.
+2. `html.motion-ok` is set before first paint unless the reader asked for reduced motion or pressed "Pause motion" (key `rootline-pause-motion`). Every animation is gated on it.
+3. Anything that moves for more than 5 seconds has a pause.
+4. Transform and opacity only. Stop work off screen.
+5. **Crisis screens are still:** emergency, rights card (`/encounter`), Find My Family (`/family`), private space (`/safe`) and the emergency confirmation. No animation, reveal, smooth scroll or light. Quick exit stays instant. Tested in `e2e/motion.spec.ts`.
+
+**Values:** spring 420 / 38 / 0.9 (`SPRING`); easing `cubic-bezier(0.22, 1, 0.36, 1)`; press 0.97 in 140–180ms; reveal 480–620ms with a 24px rise; page change 260ms fade.
+
+| Effect | File (under `frontend/`) |
+|---|---|
+| Scroll reveal | `lib/reveal.ts`, `components/Reveal.tsx` |
+| Smooth wheel scroll (fine pointer only) | `components/SmoothScroll.tsx` |
+| Pause switch | `lib/motion-pref.ts`, `components/MotionToggle.tsx` |
+| Slow light (WebGL; phones keep a still gradient) | `components/world/`, `components/landing/Breeze.tsx` |
+| Notice moment and document lens | `components/landing/NoticeDemo.tsx` |
+| Headline depth | `components/landing/DriftLine.tsx`, `lib/usePointerDepth.ts` |
+| Count-up figures (locale-aware) | `components/landing/CountUp.tsx` |
+| Red-flag marquee | `components/landing/RedFlagMarquee.tsx` |
+| From photo to lawyer | `components/landing/HowStory.tsx` |
+| Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |
+| Crowd band and rolling doors | `components/landing/CrowdBand.tsx`, `RollDoors.tsx` |
+| Ask companion | `components/HelperMark.tsx`, `components/world/World.tsx` |
+| Root line growth (the one celebration) | `components/RootLine.tsx` |
+
+Breezes appear on landing-like pages only, never on working screens; Ask is the one exception, behind an opaque card.
 
 ## Anti-slop list (fail the review if any appear)
-- gradient blobs, mesh backgrounds, glassmorphism
+- gradient blobs, mesh backgrounds (the slow breeze light above is the one exception), glassmorphism
 - identical rounded cards with the same soft grey shadow
 - ALL-CAPS eyebrow labels above headings
 - "→" appended to every button or link
 - emoji used as icons
 - monospace for small labels
+- foil, neon glow, sparkle "AI" icons, robot mascots
 - one accented word in a headline
 - fake testimonials, invented logos, invented stats
 - stock photos of people; illustrations of identifiable people (the generic Open Peeps line art in the landing crowd is the one allowed illustration of people)
@@ -147,8 +154,16 @@ Icons come from one consistent set (e.g. Lucide), at 1.5px stroke, always paired
 - Screen-reader labels in every locale. Live regions for scan results and emergency status.
 - No time limits on forms, except the deliberate 1-second hold on the emergency button.
 
+## Quality checklist (master design, section 12)
+- No glass, neon, 3D blobs or emoji icons. Gradients only as material (cloth, video overlay) and the breeze.
+- One accent and one primary action per screen.
+- No fake numbers or testimonials. Anything not built is labelled "Planned".
+- Every user-facing string is in a locale file (en, es, bn, ht, ar).
+- Check at 390×844 and 1440×900, light and dark, motion on and paused (`docs/design/review/master-design/`).
+- Contrast AA everywhere, body 7:1 where possible.
+
 ## References
-Collect 4–6 component references from the 21st.dev Magic MCP: a timeline, a queue table, a bottom sheet, a segmented control, an empty state and a stepper. Note in `docs/design/references.md` what we borrow from each (structure and behaviour only). Rebuild everything with these tokens. Never paste a third-party style wholesale.
+Collect 4–6 component references from the 21st.dev Magic MCP. See `docs/design/references.md`. What was taken from the master design and what was left is in `docs/design/ADOPTION.md`.
 
 ---
 

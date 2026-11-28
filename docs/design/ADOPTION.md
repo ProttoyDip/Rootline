@@ -1,7 +1,7 @@
 # Adoption: master design into Rootline
 
 Source: `docs/design/master_design.md`. Paths are under `frontend/`. **Take** = port as is, **Adapt** = port with changes, **Skip** = leave out.
-Status: plan, awaiting "Continue". No code changed yet.
+Status: done on `local/master-design` (2026-11-29). Changes from the plan: `.num` kept as an alias of `.tabular`; phones keep the still light (speed); the headline drift was kept.
 
 ## Tokens, type, space
 

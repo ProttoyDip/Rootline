@@ -103,7 +103,7 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
                 <span className="sr-only sm:not-sr-only">{t("back")}</span>
               </button>
             )}
-            <Link href={homeHref} className="text-[1.375rem] font-bold text-ink no-underline">
+            <Link href={homeHref} className={`text-[1.375rem] font-bold text-ink no-underline ${showBack ? "hidden sm:block" : ""}`}>
               Rootline
             </Link>
           </div>

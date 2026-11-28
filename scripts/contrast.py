@@ -1,155 +1,95 @@
-"""Compute WCAG 2.x contrast for every Rootline token pair and write docs/design/contrast.md.
+"""Compute WCAG 2.x contrast for Rootline's token pairs and write docs/design/contrast.md.
 
-Run: python scripts/contrast.py
-Exits non-zero if any required pair fails, so it can run in CI.
+The values are read from frontend/app/globals.css, so the table cannot drift from the code.
+Run: python scripts/contrast.py   (exits non-zero if a required pair fails)
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
-LIGHT = {
-    "harbour": "#1D4E6B",
-    "harbour-ink": "#123448",
-    "paper": "#F3F6F5",
-    "surface": "#FFFFFF",
-    "ink": "#101820",
-    "ink-soft": "#4A5A66",
-    "line": "#D5DEDD",
-    "line-strong": "#7A8A94",
-    "marigold": "#E0A526",
-    "marigold-edge": "#B98310",
-    "safe": "#2E7D5B",
-    "caution": "#9A5D00",
-    "danger": "#C62828",
-    "on-color": "#FFFFFF",
-}
+ROOT = Path(__file__).resolve().parent.parent
+CSS = (ROOT / "frontend" / "app" / "globals.css").read_text(encoding="utf-8")
 
-DARK = {
-    "harbour": "#6FA8C8",
-    "harbour-ink": "#9CC4DA",
-    "paper": "#0F1A20",
-    "surface": "#16242C",
-    "ink": "#E6EEF0",
-    "ink-soft": "#A7B6BE",
-    "line": "#2A3B45",
-    "line-strong": "#6E808B",
-    "marigold": "#E0A526",
-    "safe": "#5FBF92",
-    "caution": "#E2A24A",
-    "danger": "#FF6B66",
-    "on-color": "#0F1A20",
-    "danger-fill": "#C62828",
-    "on-danger": "#FFFFFF",
-}
-
-# (foreground, background, kind) where kind is "text" (4.5), "large" (3.0) or "ui" (3.0)
-PAIRS_LIGHT = [
-    ("ink", "paper", "text", "body text on canvas"),
-    ("ink", "surface", "text", "body text on panels"),
-    ("ink-soft", "paper", "text", "secondary text on canvas"),
-    ("ink-soft", "surface", "text", "secondary text on panels"),
-    ("harbour", "paper", "text", "links on canvas"),
-    ("harbour", "surface", "text", "links on panels"),
-    ("on-color", "harbour", "text", "primary button label"),
-    ("on-color", "harbour-ink", "text", "primary button pressed"),
-    ("safe", "surface", "text", "'Confirmed' status word"),
-    ("caution", "surface", "text", "'Needs check' status word"),
-    ("caution", "paper", "text", "'Needs check' on canvas"),
-    ("danger", "surface", "text", "emergency text on panels"),
-    ("on-color", "danger", "text", "emergency button label"),
-    ("ink", "marigold", "text", "label on marigold 'today' chip"),
-    ("harbour", "paper", "ui", "focus ring and root line on canvas"),
-    ("harbour", "surface", "ui", "root line on panels"),
-    ("line-strong", "surface", "ui", "input borders"),
-    ("marigold-edge", "surface", "ui", "marigold edge on panels (always paired with a word)"),
-    ("marigold-edge", "paper", "ui", "marigold edge on canvas"),
+# (foreground, background, minimum, use). Text needs 4.5:1, body text aims at 7:1, UI parts need 3:1.
+PAIRS = [
+    ("ink", "paper", 7.0, "body text on the page"),
+    ("ink", "paper-raised", 7.0, "body text on cards"),
+    ("ink-soft", "paper", 7.0, "secondary text on the page"),
+    ("ink-soft", "paper-raised", 7.0, "secondary text on cards"),
+    ("ink-soft", "paper-sunk", 4.5, "neutral pill"),
+    ("ink-faint", "paper", 4.5, "captions"),
+    ("ink-faint", "paper-raised", 4.5, "captions on cards"),
+    ("neel", "paper", 4.5, "links on the page"),
+    ("neel", "paper-raised", 4.5, "links on cards"),
+    ("neel", "neel-tint", 4.5, "selected row, citation chip"),
+    ("on-neel", "neel", 4.5, "primary button"),
+    ("on-neel", "neel-hover", 4.5, "primary button hover"),
+    ("green", "green-tint", 4.5, "safe pill"),
+    ("green", "paper-raised", 4.5, "confirmed word"),
+    ("amber", "amber-tint", 4.5, "needs-check pill"),
+    ("amber", "paper", 4.5, "needs check on the page"),
+    ("amber", "paper-raised", 4.5, "needs check on cards"),
+    ("red", "red-tint", 4.5, "emergency pill"),
+    ("red", "paper-raised", 4.5, "emergency text on cards"),
+    ("on-red", "red-fill", 4.5, "emergency button"),
+    ("turmeric", "paper-raised", 3.0, "marigold border and icon (never text)"),
+    ("turmeric", "paper", 3.0, "marigold border on the page"),
+    ("neel", "paper", 3.0, "focus ring, met part of the root line"),
+    ("stitch", "paper", 3.0, "the root line's stitch"),
+    ("ink-faint", "paper-raised", 3.0, "input borders"),
 ]
 
-PAIRS_DARK = [
-    ("ink", "paper", "text", "body text on canvas"),
-    ("ink", "surface", "text", "body text on panels"),
-    ("ink-soft", "paper", "text", "secondary text on canvas"),
-    ("ink-soft", "surface", "text", "secondary text on panels"),
-    ("harbour", "paper", "text", "links on canvas"),
-    ("harbour", "surface", "text", "links on panels"),
-    ("on-color", "harbour", "text", "primary button label"),
-    ("on-color", "harbour-ink", "text", "primary button pressed"),
-    ("safe", "surface", "text", "'Confirmed' status word"),
-    ("caution", "surface", "text", "'Needs check' status word"),
-    ("caution", "paper", "text", "'Needs check' on canvas"),
-    ("danger", "surface", "text", "emergency text on panels"),
-    ("on-danger", "danger-fill", "text", "emergency button label"),
-    ("on-color", "marigold", "text", "label on marigold 'today' chip"),
-    ("harbour", "paper", "ui", "focus ring and root line on canvas"),
-    ("harbour", "surface", "ui", "root line on panels"),
-    ("line-strong", "surface", "ui", "input borders"),
-    ("marigold", "surface", "ui", "marigold edge (always paired with a word)"),
-]
 
-THRESHOLD = {"text": 4.5, "large": 3.0, "ui": 3.0}
+def tokens(selector: str) -> dict[str, str]:
+    block = CSS[CSS.index(selector):]
+    block = block[: block.index("}")]
+    return dict(re.findall(r"--([a-z-]+):\s*(#[0-9a-fA-F]{6})", block))
 
 
-def _lum(hex_: str) -> float:
-    h = hex_.lstrip("#")
+def luminance(hex_colour: str) -> float:
     out = []
-    for i in (0, 2, 4):
-        c = int(h[i : i + 2], 16) / 255
-        out.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
-    r, g, b = out
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    for i in (1, 3, 5):
+        c = int(hex_colour[i : i + 2], 16) / 255
+        out.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2]
 
 
-def ratio(fg: str, bg: str) -> float:
-    a, b = sorted((_lum(fg), _lum(bg)), reverse=True)
-    return (a + 0.05) / (b + 0.05)
-
-
-def table(name: str, tokens: dict[str, str], pairs) -> tuple[list[str], int]:
-    rows = [
-        f"### {name}",
-        "",
-        "| Foreground | Background | Use | Ratio | Needs | Result |",
-        "|---|---|---|---|---|---|",
-    ]
-    fails = 0
-    for fg, bg, kind, use in pairs:
-        r = ratio(tokens[fg], tokens[bg])
-        need = THRESHOLD[kind]
-        ok = r >= need
-        fails += not ok
-        rows.append(
-            f"| `{fg}` {tokens[fg]} | `{bg}` {tokens[bg]} | {use} | {r:.2f}:1 | {need}:1 | {'Pass' if ok else 'FAIL'} |"
-        )
-    return rows, fails
+def ratio(a: str, b: str) -> float:
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def main() -> int:
+    light = tokens(":root,")
+    dark = {**light, **tokens(':root[data-theme="dark"] {')}
     lines = [
         "# Contrast table (WCAG 2.2 AA)",
         "",
-        "Generated by `python scripts/contrast.py`. Do not edit by hand.",
-        "Text needs 4.5:1. Large text and UI parts (focus ring, borders, the root line) need 3:1.",
+        "Generated by `python scripts/contrast.py` from `frontend/app/globals.css`. Do not edit by hand.",
+        "Text needs 4.5:1, body text aims at 7:1, UI parts need 3:1.",
         "",
-        "Shade adjustments made to pass (DESIGN.md: adjust the shade, never the rule):",
-        "- `--caution` light moved from #B26B00 (4.29:1 on paper, fails) to #9A5D00.",
-        "- Added `--line-strong` for input borders; `--line` #D5DEDD is for decorative dividers only (1.4:1).",
-        "- Dark mode adds lifted status colours and keeps the emergency fill at #C62828 with white text.",
-        "- Light mode adds `--marigold-edge` #B98310 for the 'within 7 days' edge: marigold #E0A526 is 2.19:1 on white.",
-        "- Marigold is never used for text on light surfaces. It marks 'today' as an edge or a chip with ink text,",
-        "  and always sits next to a word, so colour never carries meaning alone.",
+        "Changes from the proposed values, each needed to pass:",
+        "- light `amber` #B26B00 → #8A5300, light `green` #2E7D5B → #246A4B, light `stitch` #7FA6BD → #5F8BA6",
+        "- added `red-fill` #C62828 for the emergency button: white on the dark theme's `red` is 2.46:1",
+        "- input borders use `ink-faint`: `rule-strong` is 1.6:1 and is for card edges only",
+        "- `turmeric` is borders and icons only; there is no filled marigold chip",
         "",
     ]
-    total = 0
-    for name, tokens, pairs in (("Light", LIGHT, PAIRS_LIGHT), ("Dark", DARK, PAIRS_DARK)):
-        rows, fails = table(name, tokens, pairs)
-        lines += rows + [""]
-        total += fails
-    lines.append(f"**Result: {'all pairs pass' if total == 0 else f'{total} pair(s) fail'}.**")
-    out = Path(__file__).resolve().parent.parent / "docs" / "design" / "contrast.md"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
-    return 1 if total else 0
+    failures = 0
+    for name, theme in (("Light", light), ("Dark", dark)):
+        lines += [f"## {name}", "", "| Foreground | Background | Use | Ratio | Needs | Result |", "|---|---|---|---|---|---|"]
+        for fg, bg, need, use in PAIRS:
+            r = ratio(theme[fg], theme[bg])
+            ok = r >= need
+            failures += not ok
+            lines.append(f"| `{fg}` {theme[fg]} | `{bg}` {theme[bg]} | {use} | {r:.2f}:1 | {need}:1 | {'Pass' if ok else 'FAIL'} |")
+        lines.append("")
+    lines.append(f"**Result: {'all pairs pass' if not failures else f'{failures} pair(s) fail'}.**")
+    (ROOT / "docs" / "design" / "contrast.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(line for line in lines if "FAIL" in line or line.startswith("**")))
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

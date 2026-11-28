@@ -115,7 +115,7 @@ export function HelperWorld({ state }: { state: EntityState }) {
   }, [state]);
 
   return (
-    <div aria-hidden data-state={paused ? "still" : state} className="absolute inset-0 overflow-hidden" style={{ background: CHAT_CONFIG.bgColor }}>
+    <div aria-hidden data-state={paused ? "still" : state} className="absolute inset-0 overflow-hidden rounded-[20px]" style={{ background: CHAT_CONFIG.bgColor }}>
       {client && !paused && <canvas ref={ref} className="h-full w-full" />}
     </div>
   );
