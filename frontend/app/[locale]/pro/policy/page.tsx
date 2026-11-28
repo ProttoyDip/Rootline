@@ -46,7 +46,7 @@ export default function PolicyPage() {
               </div>
               <p lang="en">{c.summary}</p>
               <p className="num text-sm">{JSON.stringify(c.proposed_row.value)} · {t("affects", { count: c.affected_case_ids.length })} · {fmtDate(locale, c.proposed_at)}</p>
-              <a className="break-all text-sm font-semibold text-harbour" href={c.source_url} target="_blank" rel="noreferrer">{c.source_url}</a>
+              <a className="break-all text-sm font-semibold text-neel" href={c.source_url} target="_blank" rel="noreferrer">{c.source_url}</a>
               {isAttorney && c.status === "pending" && (
                 <button className="btn btn-primary w-fit" onClick={async () => { await api(`/policy-radar/${c.id}/approve`, { method: "POST" }); await load(); }}>
                   <Check className="icon" aria-hidden="true" />{t("approveChange")}

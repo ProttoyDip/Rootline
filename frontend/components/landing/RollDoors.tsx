@@ -1,13 +1,13 @@
 "use client";
 
 import { RollLink } from "@/components/motion/text-roll";
-import { usePausedMotion } from "@/lib/motion-pref";
+import { usePauseMotion } from "@/lib/motion-pref";
 
 type Door = { id: string; href: string; label: string; desc: string };
 
 /** The three doors into Rootline. Rolls on hover and keyboard focus only; still when motion is paused. */
 export function RollDoors({ doors }: { doors: Door[] }) {
-  const still = usePausedMotion();
+  const still = usePauseMotion().paused;
   return (
     <ul className="grid gap-8">
       {doors.map((d) => (
@@ -17,7 +17,7 @@ export function RollDoors({ doors }: { doors: Door[] }) {
             still={still}
             describedBy={`${d.id}-desc`}
             className="block w-fit min-h-11 rounded-[10px] text-ink no-underline"
-            textClassName="py-1 text-[1.75rem] font-bold leading-[1.45] sm:text-[2.25rem]"
+            textClassName="py-1 font-display text-[1.75rem] leading-[1.45] sm:text-[2.25rem]"
           >
             {d.label}
           </RollLink>

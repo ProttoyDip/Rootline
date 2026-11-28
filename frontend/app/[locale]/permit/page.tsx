@@ -32,7 +32,7 @@ export default function PermitPage() {
       ) : (
         <ul className="grid gap-3">
           {rows.map((p, i) => (
-            <li key={i} className={`panel grid gap-2 p-4 ${p.state === "file_now" ? "border-s-[6px] border-s-marigold-edge" : ""}`}>
+            <li key={i} className={`panel grid gap-2 p-4 ${p.state === "file_now" ? "border-s-[6px] border-s-turmeric" : ""}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold">{p.person_label}{p.category ? ` · ${p.category}` : ""}</span>
                 <Pill tone={tone[p.state]}>{t(`states.${p.state}`)}</Pill>

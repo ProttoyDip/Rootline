@@ -37,14 +37,14 @@ export default function SchoolPage() {
         <section className="panel grid gap-3 p-4">
           <h2 className="text-[1.375rem] font-bold">{data.rights.title}</h2>
           <ul className="list-disc grid gap-2 ps-5">{data.rights.points.map((p) => <li key={p}>{p}</li>)}</ul>
-          <a className="text-sm font-semibold text-harbour" href={data.rights.source_url} target="_blank" rel="noreferrer">{tc("source")}</a>
+          <a className="text-sm font-semibold text-neel" href={data.rights.source_url} target="_blank" rel="noreferrer">{tc("source")}</a>
           <p className="text-sm text-ink-soft">{tc("reviewPending")}</p>
         </section>
 
         {(data.nudges?.length ?? 0) > 0 && (
           <Section title={t("nudges")} id="n-h">
             {data.nudges!.map((n) => (
-              <p key={n} className="panel flex items-start gap-3 p-4"><MessageCircleHeart className="icon text-harbour" aria-hidden="true" />{n}</p>
+              <p key={n} className="panel flex items-start gap-3 p-4"><MessageCircleHeart className="icon text-neel" aria-hidden="true" />{n}</p>
             ))}
           </Section>
         )}

@@ -37,7 +37,7 @@ export default function RegisterPage() {
           <ErrorNote error={error} />
           <button className="btn btn-primary">{t("create")}</button>
         </form>
-        <Link href="/login" className="text-harbour">{t("haveAccount")}</Link>
+        <Link href="/login" className="text-neel">{t("haveAccount")}</Link>
         <p className="text-sm text-ink-soft">{t("staffNote")}</p>
       </div>
     </AppShell>

@@ -42,14 +42,14 @@ export default function BenefitsPage() {
           <Section title={t("publicCharge")} id="pc-h">
             <div className="panel grid gap-2 p-4">
               <ul className="list-disc grid gap-1 ps-5">{data.public_charge.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              <a className="text-sm font-semibold text-harbour" href={data.public_charge.source_url} target="_blank" rel="noreferrer">{tc("source")}</a>
+              <a className="text-sm font-semibold text-neel" href={data.public_charge.source_url} target="_blank" rel="noreferrer">{tc("source")}</a>
               <p className="text-sm text-ink-soft">{tc("reviewPending")}</p>
             </div>
           </Section>
           <Section title={t("whoSees")} id="ws-h">
             <div className="panel grid gap-2 p-4">
               <p lang="en">{data.who_sees}</p>
-              <a className="text-sm font-semibold text-harbour" href={data.who_sees_source} target="_blank" rel="noreferrer">{tc("source")}</a>
+              <a className="text-sm font-semibold text-neel" href={data.who_sees_source} target="_blank" rel="noreferrer">{tc("source")}</a>
             </div>
           </Section>
           <AskRep />

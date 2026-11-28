@@ -1,7 +1,6 @@
 "use client";
 
 import { Siren } from "lucide-react";
-import { m } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { EmergencyStatus } from "@/components/EmergencyStatus";
@@ -77,11 +76,11 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
           onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); begin(); } }}
           onKeyUp={(e) => { if (e.key === " " || e.key === "Enter") cancel(); }}
           onContextMenu={(e) => e.preventDefault()}
-          className="relative grid cursor-pointer place-items-center rounded-full bg-danger-fill p-0 text-[13px] font-bold leading-tight text-on-danger select-none touch-none"
+          className="relative grid cursor-pointer place-items-center rounded-full bg-red-fill p-0 text-[13px] font-bold leading-tight text-on-red select-none touch-none"
           style={{ width: size, height: size }}
         >
           <svg aria-hidden="true" className="pointer-events-none absolute -inset-1.5 -rotate-90" style={{ width: size + 12, height: size + 12 }} viewBox="0 0 100 100">
-            <circle ref={ring} cx="50" cy="50" r="44" fill="none" stroke="var(--danger)" strokeWidth={4} strokeLinecap="round" strokeDasharray={RING} strokeDashoffset={RING} />
+            <circle ref={ring} cx="50" cy="50" r="44" fill="none" stroke="var(--red)" strokeWidth={4} strokeLinecap="round" strokeDasharray={RING} strokeDashoffset={RING} />
           </svg>
           <span className="grid justify-items-center gap-0.5">
             <Siren className="icon" aria-hidden="true" />
@@ -91,10 +90,10 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
         <span id="sos-hint" className="max-w-[84px] text-center text-xs leading-tight text-ink-soft">{t("hold")}</span>
       </div>
       {fired && (
-        <div role="dialog" aria-modal="true" aria-label={t("heading")} className="fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-6">
-          <m.div className="mx-auto max-w-3xl" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.18, ease: "easeOut" }}>
+        <div role="dialog" aria-modal="true" aria-label={t("heading")} className="still fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-6">
+          <div className="mx-auto max-w-3xl">
             <EmergencyStatus clientId={fired.id} startedAt={fired.at} onClose={() => setFired(null)} />
-          </m.div>
+          </div>
         </div>
       )}
     </>

@@ -58,11 +58,11 @@ export default function EncounterPage() {
         <button className="btn btn-danger min-h-14" onClick={record} disabled={!!recordedAt}>
           <Circle className="icon" aria-hidden="true" />{t("record")}
         </button>
-        {recordedAt && <p role="status" className="rounded-[10px] border border-line bg-surface p-3">{t("recording", { time: fmtTime(locale, recordedAt) })}</p>}
+        {recordedAt && <p role="status" className="rounded-[10px] border border-rule bg-paper-raised p-3">{t("recording", { time: fmtTime(locale, recordedAt) })}</p>}
         <details className="text-sm text-ink-soft">
           <summary className="min-h-11 cursor-pointer py-2">{tc("source")}</summary>
           <p>{card.footer}</p>
-          <p>{t("version", { version: card.version })} · <a className="text-harbour" href={card.source_url} target="_blank" rel="noreferrer">{card.source_url}</a></p>
+          <p>{t("version", { version: card.version })} · <a className="text-neel" href={card.source_url} target="_blank" rel="noreferrer">{card.source_url}</a></p>
           <p>{tc("reviewPending")}</p>
         </details>
       </div>

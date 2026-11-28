@@ -39,20 +39,20 @@ export function EmergencyStatus({ clientId, startedAt, onClose }: { clientId: st
 
   return (
     <div className="grid gap-5">
-      <section role="status" aria-live="assertive" className="grid gap-2 rounded-[16px] bg-danger-fill p-5 text-on-danger">
+      <section role="status" aria-live="assertive" className="grid gap-2 rounded-[16px] bg-red-fill p-5 text-on-red">
         <h1 className="flex items-center gap-2 text-[1.75rem] font-bold leading-tight"><Siren className="icon" aria-hidden="true" />{t("heading")}</h1>
         <p className="text-lg">{t("body")}</p>
       </section>
       {!event && waiting > 0 && (
-        <p className="flex items-start gap-3 rounded-[10px] border border-caution bg-caution-tint p-3">
-          <WifiOff className="icon text-caution" aria-hidden="true" />{t("offlineQueued", { count: waiting })}
+        <p className="flex items-start gap-3 rounded-[10px] border border-amber bg-amber-tint p-3">
+          <WifiOff className="icon text-amber" aria-hidden="true" />{t("offlineQueued", { count: waiting })}
         </p>
       )}
       <section className="grid gap-3">
         <h2 className="text-lg font-bold">{t("whoTold")}</h2>
         <ul className="panel">
           {event ? event.deliveries.map((d, i) => (
-            <li key={i} className={`flex min-h-16 items-center gap-3 px-4 py-3 ${i ? "border-t border-line" : ""}`}>
+            <li key={i} className={`flex min-h-16 items-center gap-3 px-4 py-3 ${i ? "border-t border-rule" : ""}`}>
               <span className="grid min-w-0 flex-1">
                 <span className="truncate font-semibold">{d.recipient}</span>
                 <span className="num text-sm text-ink-soft">{d.channel.replace("_sim", " (simulated)")}, {fmtTime(locale, d.at)}</span>

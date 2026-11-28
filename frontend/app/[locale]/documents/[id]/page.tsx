@@ -63,8 +63,8 @@ export default function DocumentPage() {
   return (
     <AppShell>
       <PageHeader title={t(`kinds.${doc.kind}` as never)} intro={doc.filename} />
-      {dup && <p role="status" className="mb-4 rounded-[10px] border border-line bg-surface p-3">{t("duplicate")}</p>}
-      {manual && <p role="status" className="mb-4 rounded-[10px] border border-caution bg-caution-tint p-3">{t("manual")}</p>}
+      {dup && <p role="status" className="mb-4 rounded-[10px] border border-rule bg-paper-raised p-3">{t("duplicate")}</p>}
+      {manual && <p role="status" className="mb-4 rounded-[10px] border border-amber bg-amber-tint p-3">{t("manual")}</p>}
 
       <Section title={t("result")} id="fields-h">
         <p className="text-sm text-ink-soft" aria-live="polite">{t("readBy", { mode: t(`modes.${doc.read_mode ?? "manual"}` as never) })}</p>
@@ -87,8 +87,8 @@ export default function DocumentPage() {
                   <p>{t("remindersCreated", { count: deadline.reminders.length })}</p>
                   <ul className="grid gap-2">
                     {deadline.reminders.map((r) => (
-                      <li key={r.id} className="flex items-start gap-3 rounded-[10px] border border-line p-3">
-                        <Bell className="icon mt-0.5 text-harbour" aria-hidden="true" />
+                      <li key={r.id} className="flex items-start gap-3 rounded-[10px] border border-rule p-3">
+                        <Bell className="icon mt-0.5 text-neel" aria-hidden="true" />
                         <span className="grid gap-1">
                           <span className="font-semibold">{td(`offsets.${r.offset}` as never)}</span>
                           <span className="num text-sm text-ink-soft">{fmtDate(locale, r.send_at, true)}</span>
@@ -140,7 +140,7 @@ function FieldRow({ field, onSave }: { field: Field; onSave: (name: string, valu
   const needs = field.needs_check;
 
   return (
-    <li className={`panel grid gap-2 rounded-[10px] p-3 ${needs ? "border-caution" : ""}`}>
+    <li className={`panel grid gap-2 rounded-[10px] p-3 ${needs ? "border-amber" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold text-ink-soft">{label}</span>
         {field.confirmed_by ? <Pill tone="safe">{tc("confirmed")}</Pill> : needs ? <Pill tone="caution">{tc("needsCheck")}</Pill> : <Pill tone="safe">{tc("confirmed")}</Pill>}
@@ -148,13 +148,13 @@ function FieldRow({ field, onSave }: { field: Field; onSave: (name: string, valu
       {!editing ? (
         <>
           <p className="num text-lg font-semibold">{display ?? <span className="text-ink-soft">{tf("notFound")}</span>}</p>
-          {needs && field.reason && <p className="text-sm text-caution">{tf(`reasons.${field.reason}` as never)}</p>}
+          {needs && field.reason && <p className="text-sm text-amber">{tf(`reasons.${field.reason}` as never)}</p>}
           {field.source_span && (
-            <button className="flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-harbour" onClick={() => setShowSpan((s) => !s)} aria-expanded={showSpan}>
+            <button className="flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold text-neel" onClick={() => setShowSpan((s) => !s)} aria-expanded={showSpan}>
               <Quote className="icon-sm" aria-hidden="true" />{tf("fromPage")}
             </button>
           )}
-          {showSpan && field.source_span && <blockquote className="rounded-md border-s-4 border-line-strong bg-paper p-2 text-sm">{field.source_span.text}</blockquote>}
+          {showSpan && field.source_span && <blockquote className="rounded-md border-s-4 border-ink-faint bg-paper p-2 text-sm">{field.source_span.text}</blockquote>}
           <div className="flex flex-wrap gap-2">
             {needs && field.value && (
               <button className="btn btn-primary min-h-11" onClick={() => onSave(field.name, field.value as string)}>

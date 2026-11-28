@@ -29,7 +29,7 @@ export default function ForgotPage() {
             <button className="btn btn-primary">{t("send")}</button>
           </form>
         )}
-        <Link href="/login" className="text-harbour">{tl("submit")}</Link>
+        <Link href="/login" className="text-neel">{tl("submit")}</Link>
       </div>
     </AppShell>
   );

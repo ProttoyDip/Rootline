@@ -34,7 +34,14 @@
     "inDays": "{count, plural, =0 {Today} one {In # day} other {In # days}}",
     "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
     "checkOfficial": "Check the official source",
-    "reviewPending": "Draft content: waiting for review by a lawyer and a fluent speaker."
+    "reviewPending": "Draft content: waiting for review by a lawyer and a fluent speaker.",
+    "themeLabel": "Theme: {mode}",
+    "themeSystem": "device setting",
+    "themeLight": "light",
+    "themeDark": "dark",
+    "motionPause": "Pause motion",
+    "motionPlay": "Play motion",
+    "demoTag": "Demo: invented data"
   },
   "login": {
     "title": "Sign in to Rootline",

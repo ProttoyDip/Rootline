@@ -32,7 +32,7 @@ export default function AskPage() {
     <AppShell>
       <PageHeader title={t("title")} intro={t("intro")} />
       {out?.emergency ? (
-        <div role="alert" className="grid gap-3 rounded-[16px] bg-danger-fill p-5 text-on-danger">
+        <div role="alert" className="grid gap-3 rounded-[16px] bg-red-fill p-5 text-on-red">
           <p className="flex items-center gap-2 text-[1.375rem] font-bold"><Siren className="icon" aria-hidden="true" />{t("emergency")}</p>
           <Link href="/emergency" className="btn w-fit bg-paper text-ink">{t("openEmergency")}</Link>
         </div>

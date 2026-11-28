@@ -41,10 +41,10 @@ export default function RemitPage() {
         </div>
         <fieldset>
           <legend className="field-label">{t("funding")}</legend>
-          <div role="radiogroup" className="inline-flex flex-wrap rounded-full border border-line-strong bg-surface p-0.5">
+          <div role="radiogroup" className="inline-flex flex-wrap rounded-full border border-ink-faint bg-paper-raised p-0.5">
             {FUNDINGS.map((f) => (
               <button key={f} role="radio" aria-checked={funding === f} onClick={() => setFunding(f)}
-                className={`min-h-11 rounded-full px-4 text-sm font-semibold ${funding === f ? "bg-harbour text-on-harbour" : "text-ink"}`}>{t(`fundings.${f}`)}</button>
+                className={`min-h-11 rounded-full px-4 text-sm font-semibold ${funding === f ? "bg-neel text-on-neel" : "text-ink"}`}>{t(`fundings.${f}`)}</button>
             ))}
           </div>
         </fieldset>
@@ -55,9 +55,9 @@ export default function RemitPage() {
       {est && (
         <div className="mt-6 grid gap-4" aria-live="polite">
           {est.cash_tax_usd > 0 ? (
-            <div className="panel grid gap-2 border-s-[6px] border-s-marigold-edge p-4">
+            <div className="panel grid gap-2 border-s-[6px] border-s-turmeric p-4">
               <p className="flex items-center justify-between text-lg"><span>{t("tax")}</span><strong className="num">{money(locale, est.cash_tax_usd)}</strong></p>
-              <p className="flex items-center gap-2 text-[1.375rem] font-bold text-harbour"><PiggyBank className="icon" aria-hidden="true" />{t("save", { amount: money(locale, est.saving_by_card_usd) })}</p>
+              <p className="flex items-center gap-2 text-[1.375rem] font-bold text-neel"><PiggyBank className="icon" aria-hidden="true" />{t("save", { amount: money(locale, est.saving_by_card_usd) })}</p>
               <p className="text-lg">{t("yearly", { amount: money(locale, est.yearly_saving_by_card_usd) })}</p>
               <RuleSource rule={est.tax_rule} />
             </div>
@@ -67,7 +67,7 @@ export default function RemitPage() {
           <h2 className="text-lg font-bold">{t("providers")}</h2>
           <div className="overflow-x-auto">
             <table className="panel w-full min-w-[480px] border-separate border-spacing-0 text-start">
-              <thead><tr className="text-sm text-ink-soft">{["", t("fee"), t("fx"), t("total")].map((h, i) => <th key={i} className="border-b border-line px-3 py-2 text-start font-semibold">{h}</th>)}</tr></thead>
+              <thead><tr className="text-sm text-ink-soft">{["", t("fee"), t("fx"), t("total")].map((h, i) => <th key={i} className="border-b border-rule px-3 py-2 text-start font-semibold">{h}</th>)}</tr></thead>
               <tbody>{est.providers.map((p) => (
                 <tr key={p.name}>
                   <td className="px-3 py-2"><span className="font-semibold">{p.name}</span><br /><Pill tone="neutral">{t("example")}</Pill></td>

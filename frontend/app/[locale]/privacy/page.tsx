@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           {data.audit.length === 0 ? <p>{t("noAudit")}</p> : (
             <ul className="panel">
               {data.audit.slice(0, 20).map((a, i) => (
-                <li key={i} className={`grid gap-0.5 px-4 py-3 ${i ? "border-t border-line" : ""}`}>
+                <li key={i} className={`grid gap-0.5 px-4 py-3 ${i ? "border-t border-rule" : ""}`}>
                   <span className="font-semibold">{a.actor} <span className="font-normal text-ink-soft">({a.role.replace("_", " ")})</span></span>
                   <span className="num text-sm text-ink-soft">{fmtDate(locale, a.at)} · {a.action} · {a.reason}</span>
                 </li>
@@ -92,7 +92,7 @@ export default function PrivacyPage() {
         {exported && <p role="status"><Pill tone="safe">{t("exportReady")}</Pill></p>}
         <p className="text-sm text-ink-soft">{t("hideNote")}</p>
 
-        <section className="panel grid gap-3 border-danger p-4">
+        <section className="panel grid gap-3 border-red p-4">
           <h2 className="text-lg font-bold">{t("delete")}</h2>
           <p className="text-sm">{t("deleteFirst")}</p>
           <label htmlFor="del" className="field-label">{t("deleteConfirm")}</label>

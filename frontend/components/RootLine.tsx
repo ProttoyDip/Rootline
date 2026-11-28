@@ -87,11 +87,11 @@ export function RootLine({ items, label }: { items: RootItem[]; label: string })
       )}
       {items.map((it) => (
         <li key={it.key} className="relative grid min-h-11 gap-0.5">
-          {!it.done && <span aria-hidden="true" className="absolute -start-8 top-2.5 h-0.5 w-2 rounded bg-line-strong" />}
+          {!it.done && <span aria-hidden="true" className="absolute -start-8 top-2.5 h-0.5 w-2 rounded bg-stitch" />}
           <span
             data-node
             aria-hidden="true"
-            className={`absolute top-1 size-3.5 rounded-full border-2 border-harbour ${it.done ? "-start-[38px] bg-harbour" : "-start-[26px] bg-surface"}`}
+            className={`absolute top-1 size-3.5 rounded-full border-2 border-neel ${it.done ? "-start-[38px] bg-neel" : "-start-[26px] bg-paper-raised"}`}
           />
           {it.content}
         </li>
@@ -105,11 +105,11 @@ export function WhoLine({ people }: { people: { initials: string; name: string; 
   return (
     <div className="relative flex items-start justify-between">
       <svg aria-hidden="true" className="absolute inset-x-[22px] top-[21px] h-1 w-[calc(100%-44px)] overflow-visible" viewBox="0 0 100 4" preserveAspectRatio="none">
-        <path d="M0 2 C 18 0.8, 32 3.2, 50 2 S 82 0.9, 100 2" vectorEffect="non-scaling-stroke" fill="none" stroke="var(--harbour)" strokeWidth={2} strokeLinecap="round" />
+        <path d="M0 2 C 18 0.8, 32 3.2, 50 2 S 82 0.9, 100 2" vectorEffect="non-scaling-stroke" fill="none" stroke="var(--neel)" strokeWidth={2} strokeLinecap="round" />
       </svg>
       {people.map((p) => (
         <div key={p.name} className="relative grid w-24 justify-items-center gap-1.5 text-center text-sm">
-          <span className="grid size-11 place-items-center rounded-full border-2 border-harbour bg-harbour-tint font-bold text-harbour">{p.initials}</span>
+          <span className="grid size-11 place-items-center rounded-full border-2 border-neel bg-neel-tint font-bold text-neel">{p.initials}</span>
           <b className="font-semibold">{p.name}</b>
           <span className="text-[13px] text-ink-soft">{p.role}</span>
         </div>

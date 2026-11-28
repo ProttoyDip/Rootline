@@ -24,7 +24,7 @@ function Diff({ value, other }: { value: string; other: string }) {
       {mine.map((tok, i) => (
         <span key={i}>
           {i > 0 && " "}
-          {tok !== theirs[i] ? <span className="underline decoration-caution decoration-[3px] underline-offset-4">{tok}</span> : tok}
+          {tok !== theirs[i] ? <span className="underline decoration-amber decoration-[3px] underline-offset-4">{tok}</span> : tok}
         </span>
       ))}
     </span>
@@ -69,7 +69,7 @@ function Preflight() {
 
       {report && (
         <div className="mt-6 grid gap-6" aria-live="polite">
-          <p className={`flex items-center gap-2 text-[1.375rem] font-bold ${report.rejection_risks ? "text-danger" : "text-safe"}`}>
+          <p className={`flex items-center gap-2 text-[1.375rem] font-bold ${report.rejection_risks ? "text-red" : "text-green"}`}>
             {report.rejection_risks ? <AlertTriangle className="icon" aria-hidden="true" /> : <Check className="icon" aria-hidden="true" />}
             {t("risks", { count: report.rejection_risks })}
           </p>
@@ -81,9 +81,9 @@ function Preflight() {
                   <li key={i} className="panel grid gap-3 p-4">
                     <p className="font-semibold">{tf(m.field as never)}</p>
                     <div className="grid items-center gap-3 sm:grid-cols-[1fr_auto_1fr]">
-                      <div className="grid gap-1 rounded-[10px] border border-line p-3"><span className="text-sm text-ink-soft">{m.left.label}</span><Diff value={m.left_value} other={m.right_value} /></div>
-                      <ArrowLeftRight className="icon justify-self-center text-caution" aria-hidden="true" />
-                      <div className="grid gap-1 rounded-[10px] border border-line p-3"><span className="text-sm text-ink-soft">{m.right.label}</span><Diff value={m.right_value} other={m.left_value} /></div>
+                      <div className="grid gap-1 rounded-[10px] border border-rule p-3"><span className="text-sm text-ink-soft">{m.left.label}</span><Diff value={m.left_value} other={m.right_value} /></div>
+                      <ArrowLeftRight className="icon justify-self-center text-amber" aria-hidden="true" />
+                      <div className="grid gap-1 rounded-[10px] border border-rule p-3"><span className="text-sm text-ink-soft">{m.right.label}</span><Diff value={m.right_value} other={m.left_value} /></div>
                     </div>
                     <p className="text-sm text-ink-soft">{t("fix")}</p>
                   </li>

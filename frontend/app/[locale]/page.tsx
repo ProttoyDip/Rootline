@@ -15,7 +15,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   return (
     <>
       <a className="skip" href="#main">{tc("skip")}</a>
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-rule bg-paper-raised">
         <div className="mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-3 px-4">
           <span className="text-[1.375rem] font-bold">Rootline</span>
           <div className="flex items-center gap-2">
@@ -40,10 +40,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         {/* The same root line continues down the page as the spine of the steps. */}
         <section aria-labelledby="how-h" className="mx-auto grid max-w-5xl gap-4 px-4 py-12">
           <h2 id="how-h" className="text-[1.75rem] font-bold">{t("howTitle")}</h2>
-          <ol className="relative grid list-none gap-6 border-s-2 border-harbour ps-8">
+          <ol className="relative grid list-none gap-6 border-s-2 border-neel ps-8">
             {steps.map((s) => (
               <li key={s} className="relative text-lg">
-                <span aria-hidden className="absolute -start-[41px] top-1.5 size-3.5 rounded-full border-2 border-harbour bg-harbour" />
+                <span aria-hidden className="absolute -start-[41px] top-1.5 size-3.5 rounded-full border-2 border-neel bg-neel" />
                 {s}
               </li>
             ))}
@@ -62,10 +62,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         </section>
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="border-t border-rule">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-ink-soft">
           <span>{tc("notLawFirm")}</span>
-          <Link href="/credits" className="text-harbour">{t("credits")}</Link>
+          <Link href="/credits" className="text-neel">{t("credits")}</Link>
         </div>
       </footer>
     </>

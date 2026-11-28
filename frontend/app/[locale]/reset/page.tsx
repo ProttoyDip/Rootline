@@ -39,7 +39,7 @@ function Reset() {
           <button className="btn btn-primary">{t("save")}</button>
         </form>
       )}
-      <Link href="/login" className="text-harbour">{tl("submit")}</Link>
+      <Link href="/login" className="text-neel">{tl("submit")}</Link>
     </div>
   );
 }

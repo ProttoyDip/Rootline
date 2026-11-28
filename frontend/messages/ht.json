@@ -34,7 +34,14 @@
     "inDays": "{count, plural, =0 {Jodi a} one {Nan # jou} other {Nan # jou}}",
     "daysAgo": "{count, plural, one {Sa gen # jou} other {Sa gen # jou}}",
     "checkOfficial": "Gade sous ofisyèl la",
-    "reviewPending": "Bouyon: ap tann yon avoka ak yon moun ki pale lang lan byen revize l."
+    "reviewPending": "Bouyon: ap tann yon avoka ak yon moun ki pale lang lan byen revize l.",
+    "themeLabel": "Tèm: {mode}",
+    "themeSystem": "paramèt aparèy la",
+    "themeLight": "klè",
+    "themeDark": "fonse",
+    "motionPause": "Kanpe mouvman",
+    "motionPlay": "Jwe mouvman",
+    "demoTag": "Demonstrasyon: done envante"
   },
   "login": {
     "title": "Konekte nan Rootline",

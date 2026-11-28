@@ -49,7 +49,7 @@ export default function CareerPage() {
         <div className="mt-6 grid gap-6" aria-live="polite">
           <Section title={t("evaluation")} id="ev-h">
             <div className="panel grid gap-2 p-4">
-              <p className="text-[1.375rem] font-bold text-harbour">{t(`evaluations.${result.evaluation}`)}</p>
+              <p className="text-[1.375rem] font-bold text-neel">{t(`evaluations.${result.evaluation}`)}</p>
               <p lang="en">{result.why}</p>
               <p className="text-sm text-ink-soft">{[result.degree, result.field, result.country].filter(Boolean).join(" · ")}</p>
             </div>
@@ -57,7 +57,7 @@ export default function CareerPage() {
           {result.licence_steps.length > 0 && (
             <Section title={t("steps")} id="st-h">
               <ol className="panel list-decimal grid gap-2 p-4 ps-10" lang="en">{result.licence_steps.map((s) => <li key={s}>{s}</li>)}</ol>
-              {result.licence_url && <a className="flex min-h-11 items-center gap-1.5 font-semibold text-harbour" href={result.licence_url} target="_blank" rel="noreferrer"><ExternalLink className="icon-sm" aria-hidden="true" />{result.licence_url}</a>}
+              {result.licence_url && <a className="flex min-h-11 items-center gap-1.5 font-semibold text-neel" href={result.licence_url} target="_blank" rel="noreferrer"><ExternalLink className="icon-sm" aria-hidden="true" />{result.licence_url}</a>}
               <RuleSource rule={result.rule} />
             </Section>
           )}
@@ -68,7 +68,7 @@ export default function CareerPage() {
         <Section title={t("matches")} id="m-h">
           {!matches || matches.length === 0 ? <EmptyState text={t("noMatches")} /> : (
             <ul className="grid gap-2">{matches.map((m) => (
-              <li key={m.id} className="panel flex min-h-14 items-center gap-3 rounded-[10px] px-4"><BriefcaseBusiness className="icon text-harbour" aria-hidden="true" /><span lang="en">{m.title}</span></li>
+              <li key={m.id} className="panel flex min-h-14 items-center gap-3 rounded-[10px] px-4"><BriefcaseBusiness className="icon text-neel" aria-hidden="true" /><span lang="en">{m.title}</span></li>
             ))}</ul>
           )}
         </Section>

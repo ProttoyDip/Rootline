@@ -47,8 +47,8 @@ export default function LoginPage() {
           <button className="btn btn-primary" disabled={busy}>{t("submit")}</button>
         </form>
         <div className="flex flex-wrap justify-between gap-3">
-          <Link href="/forgot" className="text-harbour">{ta("forgot")}</Link>
-          <Link href="/register" className="text-harbour">{ta("register")}</Link>
+          <Link href="/forgot" className="text-neel">{ta("forgot")}</Link>
+          <Link href="/register" className="text-neel">{ta("register")}</Link>
         </div>
         <p className="text-sm text-ink-soft">{t("demoNote")}</p>
       </div>

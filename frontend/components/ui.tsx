@@ -1,16 +1,19 @@
 "use client";
 
 import { AlertTriangle, BookOpen, Check, Clock, Eye, Inbox, Sun } from "lucide-react";
-import { m } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import type { RuleRef } from "@/lib/api";
+import { reveal } from "@/lib/reveal";
+
+/** The master design's button styles, as the classes every screen uses (globals.css). */
+export const buttonStyles = { primary: "btn btn-primary", secondary: "btn btn-quiet", quiet: "btn btn-quiet" };
 
 export function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return (
     <header className="mb-6 grid gap-2">
-      <h1 className="text-[1.75rem] font-bold leading-tight">{title}</h1>
+      <h1 className="font-display text-[clamp(30px,4vw,40px)] leading-[1.1]">{title}</h1>
       {intro && <p className="max-w-[68ch] text-ink-soft">{intro}</p>}
       {children}
     </header>
@@ -35,7 +38,7 @@ export function RuleSource({ rule }: { rule?: RuleRef | null }) {
   const t = useTranslations("common");
   if (!rule) return null;
   return (
-    <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-harbour" href={rule.source_url} target="_blank" rel="noreferrer">
+    <a className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-neel" href={rule.source_url} target="_blank" rel="noreferrer">
       <BookOpen className="icon-sm" aria-hidden="true" />
       {rule.stale ? t("checkOfficial") : t("ruleSource")}
     </a>
@@ -57,7 +60,7 @@ export function Loading() {
   return (
     <div className="grid gap-3" role="status" aria-live="polite">
       <span className="sr-only">{t("loading")}</span>
-      {[0, 1, 2].map((i) => <div key={i} className="h-16 animate-pulse rounded-[16px] bg-line/60 motion-reduce:animate-none" />)}
+      {[0, 1, 2].map((i) => <div key={i} className="skeleton h-20 rounded-card bg-paper-sunk" style={{ animationDelay: `${i * 120}ms` }} />)}
     </div>
   );
 }
@@ -66,8 +69,8 @@ export function ErrorNote({ error, onRetry }: { error: string | null; onRetry?: 
   const t = useTranslations("common");
   if (!error) return null;
   return (
-    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-caution bg-caution-tint p-3">
-      <AlertTriangle className="icon text-caution" aria-hidden="true" />
+    <div role="alert" className="flex flex-wrap items-center gap-3 rounded-[10px] border border-amber bg-amber-tint p-3">
+      <AlertTriangle className="icon text-amber" aria-hidden="true" />
       <span className="flex-1">{error}</span>
       {onRetry && <button className="btn btn-quiet min-h-11" onClick={onRetry}>{t("retry")}</button>}
     </div>
@@ -89,10 +92,9 @@ export function AskRep() {
 
 export function Section({ title, children, id }: { title: string; children: ReactNode; id?: string }) {
   return (
-    <m.section className="grid gap-3" aria-labelledby={id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, ease: "easeOut", delay: 0.05 }}>
-      <h2 id={id} className="text-lg font-bold">{title}</h2>
+    <section className="grid min-w-0 gap-3" aria-labelledby={id} {...reveal(60)}>
+      <h2 id={id} className="text-xl font-bold">{title}</h2>
       {children}
-    </m.section>
+    </section>
   );
 }

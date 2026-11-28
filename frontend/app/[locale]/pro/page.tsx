@@ -2,6 +2,7 @@
 
 import { AlertTriangle, BookOpen, CalendarClock, Check, EyeOff, FileCheck, FileText, FileX, Languages, Lock, Pencil, X } from "lucide-react";
 import { m } from "motion/react";
+import { SPRING } from "@/components/Motion";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppShell, useMe } from "@/components/AppShell";
@@ -82,22 +83,22 @@ function Queue() {
           <table ref={table} tabIndex={0} aria-label={`${t("queue")}. ${t("keys")}`} className="w-full min-w-[640px] border-separate border-spacing-0 text-start">
             <thead>
               <tr className="text-sm text-ink-soft">
-                {[t("score"), t("client"), t("why")].map((h) => <th key={h} scope="col" className="border-b border-line px-4 py-3 text-start font-semibold">{h}</th>)}
+                {[t("score"), t("client"), t("why")].map((h) => <th key={h} scope="col" className="border-b border-rule px-4 py-3 text-start font-semibold">{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {items.map((it, i) => (
                 <tr key={it.id} aria-selected={i === sel} onClick={() => { setSel(i); table.current?.focus(); }}
-                  className={`cursor-pointer ${i === sel ? "bg-harbour-tint" : ""}`}>
-                  <td className={`px-4 py-3 align-top ${i ? "border-t border-line" : ""} ${i === sel ? "shadow-[inset_4px_0_0_var(--harbour)] rtl:shadow-[inset_-4px_0_0_var(--harbour)]" : ""}`}>
+                  className={`cursor-pointer ${i === sel ? "bg-neel-tint" : ""}`}>
+                  <td className={`px-4 py-3 align-top ${i ? "border-t border-rule" : ""} ${i === sel ? "shadow-[inset_4px_0_0_var(--neel)] rtl:shadow-[inset_-4px_0_0_var(--neel)]" : ""}`}>
                     <span className="num text-[1.375rem] font-bold">{it.score}</span>
                   </td>
-                  <td className={`px-4 py-3 align-top ${i ? "border-t border-line" : ""}`}>
+                  <td className={`px-4 py-3 align-top ${i ? "border-t border-rule" : ""}`}>
                     <span className="block font-semibold">{it.client_label}</span>
                     <span className="text-sm text-ink-soft">{it.case_kind.replace("_", " ")}</span>
                     {it.status !== "open" && <span className="ms-2"><Pill tone="safe">{it.status}</Pill></span>}
                   </td>
-                  <td className={`px-4 py-3 align-top ${i ? "border-t border-line" : ""}`}>
+                  <td className={`px-4 py-3 align-top ${i ? "border-t border-rule" : ""}`}>
                     <div className="flex flex-wrap gap-1.5">
                       {it.factors.map((f) => (
                         <Pill key={f.name} tone={f.name === "days_to_deadline" && Number(f.value) > 10 ? "neutral" : FACTOR_TONE[f.name]} icon={FACTOR_ICON[f.name]}>
@@ -115,7 +116,7 @@ function Queue() {
 
       <aside aria-labelledby="drawer-title" className="panel grid content-start gap-4 p-5">
         {!detail || detail.id !== current?.id ? <Loading /> : (
-          <m.div key={detail.id} className="grid gap-4" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+          <m.div key={detail.id} className="grid gap-4" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={SPRING}>
             <div>
               <h2 id="drawer-title" className="text-[1.375rem] font-bold">{detail.client_label}</h2>
               <p className="text-sm text-ink-soft">{detail.case_kind.replace("_", " ")} · {detail.language}{detail.detained ? " · detained" : ""}</p>
@@ -127,7 +128,7 @@ function Queue() {
                   <li key={i} className="leading-relaxed">
                     {s.text}
                     {s.citations.map((c, k) => (
-                      <span key={k} className="ms-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-harbour-tint px-2 text-[13px] font-semibold text-harbour align-[1px]">
+                      <span key={k} className="ms-1 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-neel-tint px-2 text-[13px] font-semibold text-neel align-[1px]">
                         {c.kind === "document" ? <FileText className="icon-sm" aria-hidden="true" /> : <BookOpen className="icon-sm" aria-hidden="true" />}
                         {c.label}
                       </span>
@@ -151,11 +152,11 @@ function Queue() {
             ) : (
               <p className="flex items-center gap-2 text-sm text-ink-soft"><AlertTriangle className="icon-sm" aria-hidden="true" />{tc("askRep")}</p>
             )}
-            <p className="border-t border-line pt-3 text-sm text-ink-soft">{t("audited")}</p>
+            <p className="border-t border-rule pt-3 text-sm text-ink-soft">{t("audited")}</p>
           </m.div>
         )}
       </aside>
-      {toast && <div role="status" className="fixed bottom-6 end-6 z-50 rounded-[10px] bg-ink px-4 py-3 text-sm text-paper shadow-[var(--shadow-float)]">{toast}</div>}
+      {toast && <div role="status" className="fixed bottom-6 end-6 z-50 rounded-[10px] bg-ink px-4 py-3 text-sm text-paper shadow-[var(--shadow-lift)]">{toast}</div>}
     </div>
   );
 }

@@ -59,7 +59,7 @@ export default function FamilyPage() {
             {data.checks.length === 0 ? <EmptyState text={t("noChecks")} /> : (
               <ul className="panel">
                 {data.checks.map((c, i) => (
-                  <li key={c.id} className={`grid gap-1 px-4 py-3 ${i ? "border-t border-line" : ""}`}>
+                  <li key={c.id} className={`grid gap-1 px-4 py-3 ${i ? "border-t border-rule" : ""}`}>
                     <span className="flex flex-wrap items-center gap-2 font-semibold">{t(`results.${c.result}` as never)}{c.facility && `: ${c.facility}`}{c.changed && <Pill tone="caution">{t("changed")}</Pill>}</span>
                     <span className="num text-sm text-ink-soft">{fmtDate(locale, c.checked_at)} {fmtTime(locale, c.checked_at)}</span>
                     {c.note && <span className="text-sm">{c.note}</span>}

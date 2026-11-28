@@ -100,7 +100,7 @@ function PlanStep({ item, onUpdate }: { item: Item; onUpdate: (id: string, body:
   return (
     <div className="grid gap-2 pb-2">
       <span className="font-semibold" lang="en">{item.label}</span>
-      {item.url && <a className="text-sm text-harbour" href={item.url} target="_blank" rel="noreferrer">{tc("source")}</a>}
+      {item.url && <a className="text-sm text-neel" href={item.url} target="_blank" rel="noreferrer">{tc("source")}</a>}
       <div className="flex flex-wrap items-center gap-2">
         <label className="sr-only" htmlFor={`v-${item.id}`}>{t("value")}</label>
         <input id={`v-${item.id}`} className="input max-w-xs" placeholder={t("value")} value={value} onChange={(e) => setValue(e.target.value)}

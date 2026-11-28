@@ -34,7 +34,14 @@
     "inDays": "{count, plural, =0 {আজ} other {# দিন পরে}}",
     "daysAgo": "{count, plural, other {# দিন আগে}}",
     "checkOfficial": "সরকারি উৎস দেখুন",
-    "reviewPending": "খসড়া লেখা: একজন আইনজীবী ও একজন দক্ষ ভাষাভাষীর পর্যালোচনার অপেক্ষায়।"
+    "reviewPending": "খসড়া লেখা: একজন আইনজীবী ও একজন দক্ষ ভাষাভাষীর পর্যালোচনার অপেক্ষায়।",
+    "themeLabel": "থিম: {mode}",
+    "themeSystem": "ডিভাইসের সেটিং",
+    "themeLight": "আলো",
+    "themeDark": "অন্ধকার",
+    "motionPause": "নড়াচড়া থামান",
+    "motionPlay": "নড়াচড়া চালু করুন",
+    "demoTag": "ডেমো: বানানো তথ্য"
   },
   "login": {
     "title": "Rootline-এ সাইন ইন করুন",

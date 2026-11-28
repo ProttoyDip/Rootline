@@ -55,7 +55,7 @@ function Home() {
       <p className="text-[1.375rem] font-bold">{t("hello", { name: me.name.split(" ")[0] })}</p>
 
       {next ? (
-        <article aria-labelledby="next-title" className={`panel relative grid gap-3 p-4 ${days !== null && days <= 7 ? "border-s-[6px] border-s-marigold-edge" : ""}`}>
+        <article aria-labelledby="next-title" className={`panel relative grid gap-3 p-4 ${days !== null && days <= 7 ? "border-s-[6px] border-s-turmeric" : ""}`}>
           <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
             <Calendar className="icon-sm" aria-hidden="true" />
             {t("nextUp")}
@@ -63,7 +63,7 @@ function Home() {
             {next.status === "needs_check" && <Pill tone="caution">{tc("needsCheck")}</Pill>}
           </div>
           <h2 id="next-title" className="text-[1.375rem] font-bold leading-snug">{next.title}</h2>
-          <p className="text-[1.75rem] font-bold leading-tight text-harbour">{tc("inDays", { count: days ?? 0 })}</p>
+          <p className="text-[1.75rem] font-bold leading-tight text-neel">{tc("inDays", { count: days ?? 0 })}</p>
           <div className="grid gap-1.5">
             <p className="flex items-start gap-2"><Clock className="icon-sm mt-1 text-ink-soft" aria-hidden="true" /><span className="num">{fmtDate(locale, next.due_at, true)}</span></p>
             {next.place && <p className="flex items-start gap-2"><MapPin className="icon-sm mt-1 text-ink-soft" aria-hidden="true" />{next.place}</p>}
@@ -118,7 +118,7 @@ function Home() {
               return (
                 <li key={d.id}>
                   <Link href={`/documents/${d.id}`} className="panel flex min-h-16 items-center gap-3 rounded-[10px] p-3 text-ink no-underline">
-                    <span className="grid h-12 w-10 flex-none place-items-center rounded-md border border-line bg-paper text-ink-soft"><FileText className="icon" aria-hidden="true" /></span>
+                    <span className="grid h-12 w-10 flex-none place-items-center rounded-md border border-rule bg-paper text-ink-soft"><FileText className="icon" aria-hidden="true" /></span>
                     <span className="grid min-w-0 flex-1">
                       <span className="font-semibold">{ts(`kinds.${d.kind}` as never)}</span>
                       <span className="text-sm text-ink-soft">{toCheck ? t("fieldsToCheck", { count: toCheck }) : t("scanned", { date: fmtDate(locale, d.created_at) })}</span>

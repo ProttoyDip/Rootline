@@ -14,15 +14,15 @@ export default async function CreditsPage({ params }: { params: Promise<{ locale
       <ul className="grid gap-4">
         <li className="panel grid gap-1 p-4">
           <span>{t("creditSkiper")}</span>
-          <a className="text-harbour" href="https://skiper-ui.com" target="_blank" rel="noreferrer">skiper-ui.com</a>
+          <a className="text-neel" href="https://skiper-ui.com" target="_blank" rel="noreferrer">skiper-ui.com</a>
         </li>
         <li className="panel grid gap-1 p-4">
           <span>{t("creditCodepen")}</span>
-          <a className="break-all text-harbour" href="https://codepen.io/zadvorsky/pen/xxwbBQV" target="_blank" rel="noreferrer">codepen.io/zadvorsky/pen/xxwbBQV</a>
+          <a className="break-all text-neel" href="https://codepen.io/zadvorsky/pen/xxwbBQV" target="_blank" rel="noreferrer">codepen.io/zadvorsky/pen/xxwbBQV</a>
         </li>
         <li className="panel grid gap-1 p-4">
           <span>{t("creditPeeps")}</span>
-          <a className="text-harbour" href="https://www.openpeeps.com" target="_blank" rel="noreferrer">openpeeps.com</a>
+          <a className="text-neel" href="https://www.openpeeps.com" target="_blank" rel="noreferrer">openpeeps.com</a>
         </li>
       </ul>
     </main>

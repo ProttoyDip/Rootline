@@ -3,10 +3,12 @@
 import { ArrowLeft, FileText, Home, LayoutGrid, LogOut, ScanLine, WifiOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { domAnimation, LazyMotion, m, MotionConfig } from "motion/react";
+import { ThemeToggle } from "@/components/Chrome";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { api, ApiError, type Me } from "@/lib/api";
+import { stickyBar } from "@/lib/layout";
+import { CRISIS_PATHS } from "@/lib/motion-pref";
 import { flushAlerts } from "@/lib/offline";
 
 const LOCALE_NAMES: Record<Locale, string> = { en: "English", es: "Español", bn: "বাংলা", ht: "Kreyòl", ar: "العربية" };
@@ -76,6 +78,8 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
 
   const isStaff = me && STAFF.includes(me.role);
   const isImmigrant = me?.role === "immigrant";
+  const still = CRISIS_PATHS.includes(pathname);
+  const width = isStaff ? "max-w-[1200px]" : "max-w-[760px]";
   const homeHref = isStaff ? "/pro" : me?.role === "recruiter" ? "/employer" : me ? "/home" : "/";
   const showBack = !["/", "/home", "/pro", "/employer"].includes(pathname);
   // A link opened directly has no in-app history, so fall back to the right home.
@@ -88,9 +92,10 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
 
   return (
     <MeContext.Provider value={{ me, reload }}>
+      <div className={still ? "still" : undefined}>
       <a className="skip" href="#main">{t("skip")}</a>
-      <header className="no-print border-b border-line bg-surface">
-        <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-3 px-4 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>
+      <header className={stickyBar}>
+        <div className={`mx-auto flex min-h-16 flex-wrap items-center justify-between gap-2 px-4 py-1 ${width}`}>
           <div className="flex items-center gap-1">
             {showBack && (
               <button className="btn btn-quiet min-h-11 px-3" onClick={goBack}>
@@ -109,6 +114,7 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
             </nav>
           )}
           <div className="flex items-center gap-2">
+            <ThemeToggle />
             <LocaleSwitcher />
             {me && (
               <button className="btn btn-quiet min-h-11 px-3" onClick={signOut}>
@@ -120,22 +126,17 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
         </div>
       </header>
       {!online && (
-        <div role="status" className="flex items-center gap-2 border-b border-caution bg-caution-tint px-4 py-2 text-sm">
-          <WifiOff className="icon-sm text-caution" aria-hidden="true" />
+        <div role="status" className="flex items-center gap-2 border-b border-amber bg-amber-tint px-4 py-2 text-sm">
+          <WifiOff className="icon-sm text-amber" aria-hidden="true" />
           {t("offline")}
         </div>
       )}
-      <main id="main" className={`mx-auto px-4 pb-32 pt-6 ${isStaff ? "max-w-7xl" : "max-w-3xl"}`}>
-        <MotionConfig reducedMotion="user">
-          <LazyMotion features={domAnimation}>
-            {/* Screen change: a short fade and rise (owner decision, DESIGN.md Motion). */}
-            <m.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22, ease: "easeOut" }}>
-              {children}
-            </m.div>
-          </LazyMotion>
-        </MotionConfig>
+      <main id="main" className={`mx-auto px-4 pb-32 pt-6 ${width}`}>
+        {/* page-in is opacity only, so fixed bars inside a page stay put */}
+        <div key={pathname} className={still ? undefined : "page-in"}>{children}</div>
       </main>
       {isImmigrant && <BottomNav />}
+      </div>
     </MeContext.Provider>
   );
 }
@@ -151,7 +152,7 @@ function BottomNav() {
     { href: "/more", label: t("more"), icon: LayoutGrid },
   ];
   return (
-    <nav aria-label={t("more")} className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface">
+    <nav aria-label={t("more")} className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-paper-raised">
       <ul className="mx-auto grid max-w-3xl grid-cols-4">
         {items.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href);
@@ -160,7 +161,7 @@ function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`grid min-h-16 place-items-center gap-0.5 px-1 py-2 text-center text-[13px] font-semibold no-underline ${active ? "text-harbour" : "text-ink-soft"}`}
+                className={`grid min-h-16 place-items-center gap-0.5 px-1 py-2 text-center text-[13px] font-semibold no-underline ${active ? "text-neel" : "text-ink-soft"}`}
               >
                 <Icon className="icon" aria-hidden="true" />
                 {label}

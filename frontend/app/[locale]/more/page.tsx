@@ -27,7 +27,7 @@ export default function MorePage() {
         {items.map(([key, Icon]) => (
           <li key={key}>
             <Link href={`/${key}`} className="panel flex min-h-14 items-center gap-3 rounded-[10px] px-4 font-semibold text-ink no-underline">
-              <Icon className="icon text-harbour" aria-hidden="true" />
+              <Icon className="icon text-neel" aria-hidden="true" />
               {t(key as never)}
             </Link>
           </li>

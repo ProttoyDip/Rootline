@@ -34,7 +34,14 @@
     "inDays": "{count, plural, =0 {Hoy} one {En # día} other {En # días}}",
     "daysAgo": "{count, plural, one {Hace # día} other {Hace # días}}",
     "checkOfficial": "Consulte la fuente oficial",
-    "reviewPending": "Contenido en borrador: pendiente de revisión por un abogado y un hablante nativo."
+    "reviewPending": "Contenido en borrador: pendiente de revisión por un abogado y un hablante nativo.",
+    "themeLabel": "Tema: {mode}",
+    "themeSystem": "del dispositivo",
+    "themeLight": "claro",
+    "themeDark": "oscuro",
+    "motionPause": "Pausar animaciones",
+    "motionPlay": "Activar animaciones",
+    "demoTag": "Demostración: datos inventados"
   },
   "login": {
     "title": "Entrar a Rootline",

@@ -15,9 +15,9 @@ type Verdict = {
 };
 
 const STYLE = {
-  likely_scam: { icon: AlertTriangle, box: "border-danger bg-danger-tint", text: "text-danger" },
-  couldnt_verify: { icon: HelpCircle, box: "border-caution bg-caution-tint", text: "text-caution" },
-  matches_official_listing: { icon: ShieldCheck, box: "border-safe bg-safe-tint", text: "text-safe" },
+  likely_scam: { icon: AlertTriangle, box: "border-red bg-red-tint", text: "text-red" },
+  couldnt_verify: { icon: HelpCircle, box: "border-amber bg-amber-tint", text: "text-amber" },
+  matches_official_listing: { icon: ShieldCheck, box: "border-green bg-green-tint", text: "text-green" },
 };
 
 export default function ScamPage() {
@@ -69,7 +69,7 @@ export default function ScamPage() {
             {out.reasons.map((r, i) => (
               <li key={i} className="panel grid gap-1 rounded-[10px] p-3">
                 <span>{r.text}</span>
-                <a className="flex min-h-11 items-center gap-1.5 break-all text-sm font-semibold text-harbour" href={r.source.ref} target="_blank" rel="noreferrer">
+                <a className="flex min-h-11 items-center gap-1.5 break-all text-sm font-semibold text-neel" href={r.source.ref} target="_blank" rel="noreferrer">
                   <BookOpen className="icon-sm flex-none" aria-hidden="true" />{r.source.label}
                 </a>
               </li>
@@ -77,7 +77,7 @@ export default function ScamPage() {
           </ul>
           <h3 className="text-lg font-bold">{t("lists")}</h3>
           <ul className="grid gap-1">
-            {out.official_listings.map((l) => <li key={l.url}><a className="text-harbour" href={l.url} target="_blank" rel="noreferrer">{l.name}</a></li>)}
+            {out.official_listings.map((l) => <li key={l.url}><a className="text-neel" href={l.url} target="_blank" rel="noreferrer">{l.name}</a></li>)}
           </ul>
           <AskRep />
         </section>

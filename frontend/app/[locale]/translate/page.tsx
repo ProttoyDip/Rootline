@@ -115,10 +115,10 @@ export default function TranslatePage() {
             {tr.flags.length === 0 ? <p>{t("noFlags")}</p> : (
               <ul className="grid gap-2">
                 {tr.flags.map((f, i) => (
-                  <li key={i} className="flex flex-wrap items-center gap-3 rounded-[10px] border border-caution bg-caution-tint p-3">
-                    <AlertTriangle className="icon text-caution" aria-hidden="true" />
+                  <li key={i} className="flex flex-wrap items-center gap-3 rounded-[10px] border border-amber bg-amber-tint p-3">
+                    <AlertTriangle className="icon text-amber" aria-hidden="true" />
                     <strong>{t(`flagKinds.${f.kind}`)}</strong>
-                    <span className="num underline decoration-caution decoration-[3px] underline-offset-4">{f.source_token}</span>
+                    <span className="num underline decoration-amber decoration-[3px] underline-offset-4">{f.source_token}</span>
                     {f.back_token && <span className="num text-sm text-ink-soft">({f.back_token})</span>}
                   </li>
                 ))}

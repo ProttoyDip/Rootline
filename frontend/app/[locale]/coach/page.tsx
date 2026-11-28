@@ -46,10 +46,10 @@ export default function CoachPage() {
           ) : (
             <div className="panel grid gap-4 p-4" aria-live="polite">
               <p className="num text-sm font-semibold text-ink-soft">{t("score", { correct: s.correct, wrong: s.wrong })} · {s.asked}/20</p>
-              {s.last && (s.last.correct ? <Pill tone="safe" icon={Check}>{t("right")}</Pill> : <p className="flex items-start gap-2 text-caution"><X className="icon" aria-hidden="true" />{t("wrong", { answer: s.last.accepted })}</p>)}
+              {s.last && (s.last.correct ? <Pill tone="safe" icon={Check}>{t("right")}</Pill> : <p className="flex items-start gap-2 text-amber"><X className="icon" aria-hidden="true" />{t("wrong", { answer: s.last.accepted })}</p>)}
               {s.finished ? (
                 <>
-                  <p className={`text-[1.375rem] font-bold ${s.outcome === "pass" ? "text-safe" : "text-caution"}`}>{s.outcome === "pass" ? t("pass") : t("fail")}</p>
+                  <p className={`text-[1.375rem] font-bold ${s.outcome === "pass" ? "text-green" : "text-amber"}`}>{s.outcome === "pass" ? t("pass") : t("fail")}</p>
                   <button className="btn btn-quiet w-fit" onClick={() => setS(null)}>{t("start")}</button>
                 </>
               ) : (
@@ -80,9 +80,9 @@ export default function CoachPage() {
           </form>
           {nat && (
             <div className="panel grid gap-2 p-4" aria-live="polite">
-              <p className="num text-[1.375rem] font-bold text-harbour">{t("earliest", { date: fmtDate(locale, nat.earliest_file_on) })}</p>
+              <p className="num text-[1.375rem] font-bold text-neel">{t("earliest", { date: fmtDate(locale, nat.earliest_file_on) })}</p>
               <p className="num">{t("abroad", { days: nat.days_abroad })}</p>
-              {nat.long_trips.length > 0 && <p className="text-caution">{t("longTrip")}</p>}
+              {nat.long_trips.length > 0 && <p className="text-amber">{t("longTrip")}</p>}
               <RuleSource rule={nat.rule} />
             </div>
           )}

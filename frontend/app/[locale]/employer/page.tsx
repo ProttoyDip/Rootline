@@ -46,12 +46,12 @@ export default function EmployerPage() {
           {rows.length === 0 ? <EmptyState text={t("none")} /> : (
             <div className="panel overflow-x-auto">
               <table className="w-full min-w-[520px] border-separate border-spacing-0 text-start">
-                <thead><tr className="text-sm text-ink-soft">{[t("employee"), t("expires"), t("status")].map((h) => <th key={h} scope="col" className="border-b border-line px-4 py-3 text-start font-semibold">{h}</th>)}</tr></thead>
+                <thead><tr className="text-sm text-ink-soft">{[t("employee"), t("expires"), t("status")].map((h) => <th key={h} scope="col" className="border-b border-rule px-4 py-3 text-start font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{rows.map((r, i) => (
                   <tr key={i}>
-                    <td className={`px-4 py-3 ${i ? "border-t border-line" : ""}`}><span className="font-semibold">{r.person_label}</span> <span className="text-sm text-ink-soft">{r.category}</span></td>
-                    <td className={`num px-4 py-3 ${i ? "border-t border-line" : ""}`}>{fmtDate(locale, r.expires_on)}<br /><span className="text-sm text-ink-soft">{r.file_by && tp("fileBy", { date: fmtDate(locale, r.file_by) })}</span></td>
-                    <td className={`px-4 py-3 ${i ? "border-t border-line" : ""}`}><Pill tone={tone[r.state]}>{tp(`states.${r.state}`)}</Pill></td>
+                    <td className={`px-4 py-3 ${i ? "border-t border-rule" : ""}`}><span className="font-semibold">{r.person_label}</span> <span className="text-sm text-ink-soft">{r.category}</span></td>
+                    <td className={`num px-4 py-3 ${i ? "border-t border-rule" : ""}`}>{fmtDate(locale, r.expires_on)}<br /><span className="text-sm text-ink-soft">{r.file_by && tp("fileBy", { date: fmtDate(locale, r.file_by) })}</span></td>
+                    <td className={`px-4 py-3 ${i ? "border-t border-rule" : ""}`}><Pill tone={tone[r.state]}>{tp(`states.${r.state}`)}</Pill></td>
                   </tr>
                 ))}</tbody>
               </table>
