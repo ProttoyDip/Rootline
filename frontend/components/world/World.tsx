@@ -8,9 +8,8 @@ import { usePauseMotion, motionAllowed } from "@/lib/motion-pref";
 /** False on the server and during hydration: the canvas is never in the server HTML. */
 const useClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
 
-/** Phones get at most two live lights; the rest keep their CSS fallback. */
-const PHONE_LIMIT = 2;
-let live = 0;
+/** Phones keep the still CSS light: the shader cost them the landing page's speed budget (DESIGN.md). */
+const onPhone = () => window.matchMedia("(max-width: 767px)").matches;
 
 function subscribeTheme(cb: () => void) {
   const mo = new MutationObserver(cb);
@@ -45,11 +44,10 @@ export function ClothWorld({ config, darkConfig, className = "" }: { config: Wor
     const sync = () => w?.setRunning(near && document.visibilityState === "visible" && motionAllowed());
     const build = () => {
       if (w || !create || !near) return;
-      if (live >= PHONE_LIMIT && window.matchMedia("(max-width: 767px)").matches) return;
       w = create(canvas, active, false);
-      if (w) { live++; setOn(true); sync(); }
+      if (w) { setOn(true); sync(); }
     };
-    const drop = () => { if (w) { w.destroy(); w = null; live--; } };
+    const drop = () => { w?.destroy(); w = null; };
     const io = new IntersectionObserver(([e]) => {
       near = !!e?.isIntersecting;
       if (near) build();
@@ -58,6 +56,7 @@ export function ClothWorld({ config, darkConfig, className = "" }: { config: Wor
     io.observe(canvas);
     const start = () => { void import("./engine").then((m) => { if (!dead) { create = m.createWorld; build(); } }); };
     // requestIdleCallback where it exists (not Safari): the h1 stays the LCP
+    if (onPhone()) return () => io.disconnect();
     const idle = typeof requestIdleCallback === "function" ? requestIdleCallback(start, { timeout: 2500 }) : Number(setTimeout(start, 1200));
     const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); w?.pointer(e.clientX - r.left, e.clientY - r.top); };
     document.addEventListener("visibilitychange", sync);
