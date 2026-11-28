@@ -393,6 +393,9 @@ html.motion-ok .hero-cta { animation: pull-up 600ms cubic-bezier(0.16, 1, 0.3, 1
 /* the root line under the brand word: drawn once, then it stays */
 .hero-stitch { background: repeating-linear-gradient(90deg, var(--hero-ink) 0 9px, transparent 9px 15px); transform-origin: left center; }
 @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* the brand word is the largest paint: it rises but never fades, so it counts as painted at once */
+@keyframes rise { from { transform: translateY(20px); } to { transform: none; } }
+html.motion-ok #hero-h .pull-up > span > span { animation-name: rise; }
 html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900ms both; }
 .draw-link { background: linear-gradient(currentColor, currentColor) left bottom 8px / 0 1px no-repeat; transition: background-size 220ms var(--ease-out-quint); }
 .draw-link:hover, .draw-link:focus-visible { background-size: 100% 1px; }

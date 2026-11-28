@@ -12,9 +12,10 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { motionArmScript, revealArmScript } from "@/lib/reveal"; // server-safe: no "use client"
 import "../globals.css";
 
-// next/font downloads these at build time and serves them from this site. latin-ext covers Haitian Creole and Spanish.
-const instrument = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-instrument", display: "swap" });
-const schibsted = Schibsted_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-schibsted", display: "swap" });
+// next/font downloads these at build time and serves them from this site. `subsets` only picks what is preloaded;
+// latin-ext (Haitian Creole, Spanish) still loads by unicode-range when a page needs it.
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
 const hind = Hind_Siliguri({ subsets: ["bengali"], weight: ["400", "600", "700"], variable: "--font-hind", display: "swap", preload: false });
 const anek = Anek_Bangla({ subsets: ["bengali"], variable: "--font-anek", display: "swap", preload: false });
 const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap", preload: false });

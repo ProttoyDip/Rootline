@@ -115,7 +115,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           <ul className="flex flex-wrap gap-x-5">
             {locales.map((l) => (
               <li key={l}>
-                <Link href="/" locale={l} lang={l} aria-current={l === locale ? "page" : undefined} className="inline-flex min-h-11 items-center text-neel">{LANGUAGE_NAMES[l]}</Link>
+                <Link href="/" locale={l} lang={l} aria-current={l === locale ? "page" : undefined} style={{ fontFamily: "system-ui, sans-serif" }} className="inline-flex min-h-11 items-center text-neel">{LANGUAGE_NAMES[l]}</Link>
               </li>
             ))}
           </ul>
