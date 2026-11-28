@@ -59,7 +59,7 @@ export function HowStory({ locale }: { locale: string }) {
               <div className="min-w-0 pt-1">
                 <h3 className="text-[22px] font-semibold leading-snug">{t(`${s.key}.title`)}</h3>
                 <p className="mt-1 max-w-[52ch] text-ink-soft">{t(`${s.key}.body`)}</p>
-                <p className={`mt-2 inline-flex items-center gap-1.5 text-[15px] font-semibold ${human ? "text-neel" : "text-ink-faint"}`}>
+                <p className={`mt-2 inline-flex items-center gap-1.5 text-[15px] font-semibold ${human ? "text-neel" : "text-ink-soft"}`}>
                   <Icon aria-hidden size={15} /> {t(`actors.${s.actor}`)}
                 </p>
                 <div aria-hidden className="story-inline mt-5 max-w-[440px]">{visual(i)}</div>

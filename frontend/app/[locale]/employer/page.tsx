@@ -44,7 +44,7 @@ export default function EmployerPage() {
       {!rows ? <Loading /> : (
         <div className="grid gap-8">
           {rows.length === 0 ? <EmptyState text={t("none")} /> : (
-            <div className="panel overflow-x-auto">
+            <div className="panel overflow-x-auto" tabIndex={0} role="region" aria-label={t("title")}>
               <table className="w-full min-w-[520px] border-separate border-spacing-0 text-start">
                 <thead><tr className="text-sm text-ink-soft">{[t("employee"), t("expires"), t("status")].map((h) => <th key={h} scope="col" className="border-b border-rule px-4 py-3 text-start font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{rows.map((r, i) => (

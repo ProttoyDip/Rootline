@@ -24,11 +24,16 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
     if (ring.current) ring.current.style.strokeDashoffset = String(RING * (1 - p));
   };
 
+  const opener = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!fired) return;
+    const back = opener.current;
+    dialog.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFired(null); };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); back?.focus(); };
   }, [fired]);
 
   async function fire() {
@@ -67,6 +72,7 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
     <>
       <div className="grid justify-items-center gap-1">
         <button
+          ref={opener}
           type="button"
           aria-describedby="sos-hint"
           onPointerDown={(e) => { e.preventDefault(); begin(); }}
@@ -90,7 +96,7 @@ export function EmergencyButton({ size = 76 }: { size?: number }) {
         <span id="sos-hint" className="max-w-[84px] text-center text-xs leading-tight text-ink-soft">{t("hold")}</span>
       </div>
       {fired && (
-        <div role="dialog" aria-modal="true" aria-label={t("heading")} className="still fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-6">
+        <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label={t("heading")} className="still fixed inset-0 z-50 overflow-y-auto bg-paper px-4 py-6">
           <div className="mx-auto max-w-3xl">
             <EmergencyStatus clientId={fired.id} startedAt={fired.at} onClose={() => setFired(null)} />
           </div>

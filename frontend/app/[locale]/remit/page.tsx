@@ -65,7 +65,7 @@ export default function RemitPage() {
             <p className="panel p-4">{t("noTax")} <RuleSource rule={est.tax_rule} /></p>
           )}
           <h2 className="text-lg font-bold">{t("providers")}</h2>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("title")}>
             <table className="panel w-full min-w-[480px] border-separate border-spacing-0 text-start">
               <thead><tr className="text-sm text-ink-soft">{["", t("fee"), t("fx"), t("total")].map((h, i) => <th key={i} className="border-b border-rule px-3 py-2 text-start font-semibold">{h}</th>)}</tr></thead>
               <tbody>{est.providers.map((p) => (

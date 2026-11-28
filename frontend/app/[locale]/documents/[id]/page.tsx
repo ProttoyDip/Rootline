@@ -154,7 +154,7 @@ function FieldRow({ field, onSave }: { field: Field; onSave: (name: string, valu
               <Quote className="icon-sm" aria-hidden="true" />{tf("fromPage")}
             </button>
           )}
-          {showSpan && field.source_span && <blockquote className="rounded-md border-s-4 border-ink-faint bg-paper p-2 text-sm">{field.source_span.text}</blockquote>}
+          {showSpan && field.source_span && <blockquote className="rounded-card border border-rule-strong bg-paper-sunk p-3 text-sm">{field.source_span.text}</blockquote>}
           <div className="flex flex-wrap gap-2">
             {needs && field.value && (
               <button className="btn btn-primary min-h-11" onClick={() => onSave(field.name, field.value as string)}>
