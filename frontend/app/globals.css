@@ -383,6 +383,21 @@ html.motion-ok .call-ring { animation: call-ring 1.4s ease-in-out infinite; tran
 html.motion-ok .helper-eye { animation: helper-blink 5.4s ease-in-out infinite; }
 @keyframes helper-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.12); } }
 
+/* ---------- video hero (dark video in both themes) ---------- */
+.video-hero { --hero-ink: #e1e0cc; }
+.grain { opacity: 0.07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes pull-up { from { opacity: 0.01; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.pull-up > span > span { display: inline-block; }
+html.motion-ok .pull-up > span > span { animation: pull-up 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both; }
+html.motion-ok .hero-cta { animation: pull-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both; }
+/* the root line under the brand word: drawn once, then it stays */
+.hero-stitch { background: repeating-linear-gradient(90deg, var(--hero-ink) 0 9px, transparent 9px 15px); transform-origin: left center; }
+@keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900ms both; }
+.draw-link { background: linear-gradient(currentColor, currentColor) left bottom 8px / 0 1px no-repeat; transition: background-size 220ms var(--ease-out-quint); }
+.draw-link:hover, .draw-link:focus-visible { background-size: 100% 1px; }
+[dir="rtl"] .draw-link { background-position: right bottom 8px; }
+
 .landing-light { background: var(--paper); color: var(--ink); }
 .landing { --section-y: clamp(64px, 9vw, 112px); --section-y-tight: clamp(48px, 6vw, 72px); }
 

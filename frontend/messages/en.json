@@ -551,7 +551,8 @@
     "evidenceTitle": "Why it matters",
     "e1": "In immigration court, the share of people with a lawyer fell from <from></from> in 2021 to <to></to> in 2026.",
     "e2": "Removal orders given to people who weren't in court nearly tripled, to more than <n></n> in 2025.",
-    "e4": "In a New York City study, text reminders cut missed court dates by <n></n>."
+    "e4": "In a New York City study, text reminders cut missed court dates by <n></n>.",
+    "languages": "Languages"
   },
   "account": {
     "register": "Create an account",
@@ -646,5 +647,17 @@
     "ride": "I have a ride",
     "help": "I need help getting there",
     "emergency": "Emergency"
+  },
+  "videoHero": {
+    "navLabel": "Main",
+    "navFamilies": "Families",
+    "navLegal": "Legal teams",
+    "navEmployers": "Employers",
+    "navHow": "How it works",
+    "navLanguages": "Languages",
+    "lead": "Far from home, you are not alone. Rootline keeps your dates, your papers and your people in one safe place, with a real lawyer behind every answer.",
+    "scene": "A person sits alone in a small room far from home.",
+    "pause": "Pause video",
+    "play": "Play video"
   }
 }

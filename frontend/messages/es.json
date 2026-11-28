@@ -551,7 +551,8 @@
     "evidenceTitle": "Por qué importa",
     "e1": "En la corte de inmigración, la proporción de personas con abogado bajó del <from></from> en 2021 al <to></to> en 2026.",
     "e2": "Las órdenes de deportación contra personas que no estaban en la corte casi se triplicaron: más de <n></n> en 2025.",
-    "e4": "En un estudio en Nueva York, los recordatorios por mensaje redujeron un <n></n> las faltas a la corte."
+    "e4": "En un estudio en Nueva York, los recordatorios por mensaje redujeron un <n></n> las faltas a la corte.",
+    "languages": "Idiomas"
   },
   "account": {
     "register": "Crear una cuenta",
@@ -646,5 +647,17 @@
     "ride": "Tengo transporte",
     "help": "Necesito ayuda para llegar",
     "emergency": "Emergencia"
+  },
+  "videoHero": {
+    "navLabel": "Principal",
+    "navFamilies": "Familias",
+    "navLegal": "Equipos legales",
+    "navEmployers": "Empleadores",
+    "navHow": "Cómo funciona",
+    "navLanguages": "Idiomas",
+    "lead": "Lejos de casa, no está solo. Rootline guarda sus fechas, sus papeles y su gente en un lugar seguro, con un abogado de verdad detrás de cada respuesta.",
+    "scene": "Una persona está sentada sola en un cuarto pequeño, lejos de casa.",
+    "pause": "Pausar video",
+    "play": "Reproducir video"
   }
 }

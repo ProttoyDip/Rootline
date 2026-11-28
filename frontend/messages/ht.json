@@ -551,7 +551,8 @@
     "evidenceTitle": "Poukisa sa enpòtan",
     "e1": "Nan tribinal imigrasyon, kantite moun ki gen avoka desann soti <from></from> an 2021 pou rive <to></to> an 2026.",
     "e2": "Lòd depòtasyon kont moun ki pa t nan tribinal prèske miltipliye pa twa: plis pase <n></n> an 2025.",
-    "e4": "Nan yon etid nan vil New York, rapèl pa tèks diminye <n></n> nan dat tribinal moun rate."
+    "e4": "Nan yon etid nan vil New York, rapèl pa tèks diminye <n></n> nan dat tribinal moun rate.",
+    "languages": "Lang"
   },
   "account": {
     "register": "Kreye yon kont",
@@ -646,5 +647,17 @@
     "ride": "Mwen gen transpò",
     "help": "Mwen bezwen èd pou rive",
     "emergency": "Ijans"
+  },
+  "videoHero": {
+    "navLabel": "Prensipal",
+    "navFamilies": "Fanmi",
+    "navLegal": "Ekip legal",
+    "navEmployers": "Patwon",
+    "navHow": "Kijan sa mache",
+    "navLanguages": "Lang",
+    "lead": "Lwen lakay ou, ou pa poukont ou. Rootline kenbe dat ou, papye ou ak moun pa ou nan yon sèl kote ki an sekirite, ak yon vrè avoka dèyè chak repons.",
+    "scene": "Yon moun chita poukont li nan yon ti chanm lwen lakay li.",
+    "pause": "Kanpe videyo a",
+    "play": "Jwe videyo a"
   }
 }

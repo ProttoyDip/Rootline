@@ -1,5 +1,4 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LocaleSwitcher } from "@/components/AppShell";
 import { DemoTag, ThemeToggle } from "@/components/Chrome";
 import { Breeze, HeadBreeze } from "@/components/landing/Breeze";
 import { CallDemo } from "@/components/landing/CallDemo";
@@ -10,12 +9,14 @@ import { HowStory } from "@/components/landing/HowStory";
 import { NoticeDemo } from "@/components/landing/NoticeDemo";
 import { RedFlagMarquee } from "@/components/landing/RedFlagMarquee";
 import { RollDoors } from "@/components/landing/RollDoors";
+import { VideoHero } from "@/components/landing/VideoHero";
 import { MotionToggle } from "@/components/MotionToggle";
 import { Link } from "@/i18n/navigation";
-import { stickyBar } from "@/lib/layout";
+import { locales } from "@/i18n/routing";
 import { reveal } from "@/lib/reveal";
 
 const WRAP = "mx-auto max-w-[1200px] px-5 sm:px-8";
+const LANGUAGE_NAMES = { en: "English", es: "Español", bn: "বাংলা", ht: "Kreyòl", ar: "العربية" } as const;
 const H2 = "font-display text-[clamp(34px,4.2vw,54px)] leading-[1.06]";
 
 /** The public landing page. The server renders every finished state; motion is added on top. */
@@ -40,38 +41,25 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   return (
     <div className="landing landing-light">
       <a className="skip" href="#main">{tc("skip")}</a>
-      <header className={stickyBar}>
-        <div className={`${WRAP} flex min-h-16 flex-wrap items-center justify-between gap-2 py-1`}>
-          <span className="font-display text-[1.5rem]">Rootline</span>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <LocaleSwitcher />
-            <Link href="/login" className="btn btn-quiet min-h-11">{t("signIn")}</Link>
-          </div>
-        </div>
-      </header>
-
       <main id="main">
-        <section className="relative isolate">
+        <VideoHero />
+
+        {/* "And here are all the people around you" */}
+        <CrowdBand pauseLabel={t("pause")} playLabel={t("play")} />
+
+        <section aria-labelledby="promise-h" className="relative isolate">
           <HeadBreeze />
-          <div className={`${WRAP} grid items-center gap-10 py-[var(--section-y-tight)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}>
+          <div className={`${WRAP} grid items-center gap-10 py-[var(--section-y)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}>
             <div className="min-w-0">
-              <h1 className="font-display text-[clamp(40px,4.8vw,68px)] leading-[1.08]">
+              <h2 id="promise-h" className="font-display text-[clamp(34px,4.2vw,54px)] leading-[1.08]">
                 <DriftLine dx={6} dy={3}>{t("h1a")}</DriftLine>{" "}
                 <DriftLine dx={12} dy={5}>{t("h1b")}</DriftLine>
-              </h1>
+              </h2>
               <p className="mt-5 max-w-[56ch] text-xl text-ink-soft">{t("sub")}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/home" className="btn btn-primary">{t("getStarted")}</Link>
-                <Link href="/pro" className="btn btn-quiet min-h-14">{t("helpers")}</Link>
-              </div>
             </div>
             <NoticeDemo />
           </div>
         </section>
-
-        {/* From the system to the people */}
-        <CrowdBand pauseLabel={t("pause")} playLabel={t("play")} />
 
         <section aria-labelledby="why-h" className="relative isolate py-[var(--section-y)]">
           <Breeze tone="dawn" />
@@ -86,7 +74,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section aria-labelledby="how-h" className="relative isolate border-t border-rule py-[var(--section-y)]">
+        <section id="how" aria-labelledby="how-h" className="relative isolate border-t border-rule py-[var(--section-y)]">
           <Breeze />
           <div className={WRAP}>
             <h2 id="how-h" className={H2}>{t("howTitle")}</h2>
@@ -123,6 +111,15 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       </main>
 
       <footer className="border-t border-rule">
+        <nav id="languages" aria-label={t("languages")} className={`${WRAP} pt-6`}>
+          <ul className="flex flex-wrap gap-x-5">
+            {locales.map((l) => (
+              <li key={l}>
+                <Link href="/" locale={l} lang={l} aria-current={l === locale ? "page" : undefined} className="inline-flex min-h-11 items-center text-neel">{LANGUAGE_NAMES[l]}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className={`${WRAP} flex flex-wrap items-center justify-between gap-3 py-6 text-base text-ink-soft`}>
           <span>{tc("notLawFirm")}</span>
           <div className="flex flex-wrap items-center gap-3">
