@@ -11,7 +11,7 @@ test("without JavaScript the hero is fully readable over the poster", async ({ b
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1, name: /Rootline/ })).toBeVisible();
   await expect(page.locator(".video-hero p")).toHaveText(/Far from home, you are not alone\./);
-  await expect(page.locator(".video-hero p span span span").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator(".video-hero p")).toHaveCSS("opacity", "0.9"); // its resting style, not a start state
   await expect(page.getByRole("link", { name: "Get started" }).first()).toBeVisible();
   await expect(page.locator(".video-hero img")).toHaveAttribute("fetchpriority", "high");
   await ctx.close();

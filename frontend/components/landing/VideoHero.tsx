@@ -52,8 +52,8 @@ export async function VideoHero() {
         <div className="absolute inset-x-0 bottom-0 z-10 grid items-end gap-x-6 gap-y-5 px-4 pb-6 sm:px-8 lg:grid-cols-12 lg:pb-8">
           <h1 id="hero-h" className="min-w-0 lg:col-span-8">
             <span dir="ltr" lang="en" className="relative inline-block">
-              <span className="pull-up block font-display whitespace-nowrap text-[clamp(88px,16.5vw,300px)] leading-[0.85] tracking-[-0.07em]">
-                <span><span>Rootline</span></span>
+              <span className="block font-display whitespace-nowrap text-[clamp(88px,16.5vw,300px)] leading-[0.85] tracking-[-0.07em]">
+                <WordsPullUp text="Rootline" />
               </span>
               {/* the root line, in place of the reference's asterisk */}
               <span aria-hidden className="hero-stitch absolute -bottom-1 end-1 h-[3px] w-[38%]" />
@@ -61,8 +61,8 @@ export async function VideoHero() {
             <span className="sr-only">{t("scene")}</span>
           </h1>
           <div className="grid min-w-0 gap-5 lg:col-span-4 lg:pb-3">
-            <p className="max-w-[44ch] text-base leading-snug opacity-90 sm:text-lg xl:text-xl">
-              <WordsPullUp text={t("lead")} delay={500} />
+            <p className="hero-lead max-w-[44ch] text-base leading-snug opacity-90 sm:text-lg xl:text-xl">
+              {t("lead")}
             </p>
             <div className="hero-cta flex flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/home" className="group inline-flex min-h-14 items-center gap-2.5 rounded-full bg-[var(--hero-ink)] py-1.5 pe-1.5 ps-6 text-base font-semibold text-[#101820] no-underline transition-[gap,transform] hover:gap-4 active:scale-[0.97]">
