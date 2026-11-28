@@ -48,10 +48,17 @@ export function TextRoll({ children, className, center = false, still = false }:
   if (still) return <span className={cn("block", className)}>{children}</span>;
   const parts = rollUnits(children);
   const delay = (i: number) => (center ? STAGGER_MS * Math.abs(i - (parts.length - 1) / 2) : STAGGER_MS * i);
+  // Units are grouped by word so a long label wraps between words, never inside one.
+  let n = 0;
+  const words = children.split(/(\s+)/).filter(Boolean).map((w) => rollUnits(w).map((u) => ({ u, i: n++ })));
   const row = (cls: string) =>
-    parts.map((part, i) => (
-      <span key={i} className={cn("roll-unit inline-block whitespace-pre", cls)} style={{ transitionDelay: `${delay(i)}ms` }}>
-        {part}
+    words.map((word, w) => (
+      <span key={w} className="inline-block whitespace-pre">
+        {word.map(({ u, i }) => (
+          <span key={i} className={cn("roll-unit inline-block whitespace-pre", cls)} style={{ transitionDelay: `${delay(i)}ms` }}>
+            {u}
+          </span>
+        ))}
       </span>
     ));
   return (

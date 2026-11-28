@@ -23,3 +23,41 @@ for (const path of ["emergency", "encounter", "family", "safe"]) {
     await expect(page.locator("canvas")).toHaveCount(0);
   });
 }
+
+test("Pause motion stops the marquee, the story stage and the light, and survives a reload", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en");
+  await expect(page.locator("html")).toHaveClass(/motion-ok/);
+  await expect(page.locator(".story-stage")).toBeVisible();
+  await page.locator("footer").getByRole("button", { name: "Pause motion" }).click();
+  for (let round = 0; round < 2; round++) {
+    await expect(page.locator("html")).not.toHaveClass(/motion-ok/);
+    await expect(page.locator(".story-stage")).toBeHidden();
+    await expect(page.locator("[data-world] canvas")).toHaveCount(0);
+    expect(await page.locator(".marquee-track").first().evaluate((el) => el.getAnimations().length)).toBe(0);
+    await page.reload();
+  }
+});
+
+test("reduced motion: no pinned stage, no light, the finished notice", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/en");
+  await expect(page.locator(".story-stage")).toBeHidden();
+  await expect(page.locator(".story-inline").first()).toBeVisible();
+  await expect(page.locator("[data-world] canvas")).toHaveCount(0);
+  await expect(page.getByText("Reviewed by an accredited representative")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pause motion" })).toHaveCount(0); // nothing left to pause
+  await ctx.close();
+});
+
+test("the lens toggle works with the keyboard and shows what needs a check", async ({ page }) => {
+  await page.goto("/en");
+  const toggle = page.getByRole("button", { name: "Show what Rootline reads" });
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".lens-twin").getByText("Needs check")).toBeVisible(); // the 0.5 field
+  await page.keyboard.press("Space");
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+});

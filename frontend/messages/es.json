@@ -526,7 +526,6 @@
     "openEmergency": "Ir al botón de emergencia"
   },
   "landing": {
-    "h1": "Sus fechas, sus papeles y su gente, en un solo lugar seguro.",
     "sub": "Rootline ayuda a las familias inmigrantes a no perder fechas de la corte, detectar estafas y tener sus papeles en orden, junto con su abogado y su empleador.",
     "getStarted": "Empezar",
     "helpers": "Ayudo a inmigrantes",
@@ -540,17 +539,19 @@
     "legalDesc": "Vea qué caso le necesita hoy, con cada dato citado.",
     "employers": "Para empleadores",
     "employersDesc": "Sepa a tiempo cuándo vencen los permisos y contrate por habilidades reales.",
-    "howTitle": "Cómo ayuda Rootline",
-    "how1": "Tome una foto de un aviso de la corte o de USCIS.",
-    "how2": "Rootline lee la fecha y le avisa antes, en su idioma.",
-    "how3": "Su abogado ve el mismo expediente, con cada dato citado.",
-    "how4": "Si algo pasa, con un solo toque avisa a su familia y a su abogado.",
+    "howTitle": "De la foto al abogado",
     "credits": "Créditos",
     "creditsTitle": "Créditos",
     "creditsIntro": "Rootline se apoya en el trabajo generoso de otras personas.",
     "creditSkiper": "La multitud de la portada y los enlaces animados están adaptados de Skiper UI (Skiper 39 y Skiper 58). Sus componentes gratuitos requieren atribución.",
     "creditCodepen": "La multitud se basa en un CodePen de zadvorsky.",
-    "creditPeeps": "Ilustraciones: Open Peeps de Pablo Stanley, publicadas con licencia CC0."
+    "creditPeeps": "Ilustraciones: Open Peeps de Pablo Stanley, publicadas con licencia CC0.",
+    "h1a": "Sus fechas, sus papeles y su gente,",
+    "h1b": "en un lugar seguro.",
+    "evidenceTitle": "Por qué importa",
+    "e1": "En la corte de inmigración, la proporción de personas con abogado bajó del <from></from> en 2021 al <to></to> en 2026.",
+    "e2": "Las órdenes de deportación contra personas que no estaban en la corte casi se triplicaron: más de <n></n> en 2025.",
+    "e4": "En un estudio en Nueva York, los recordatorios por mensaje redujeron un <n></n> las faltas a la corte."
   },
   "account": {
     "register": "Crear una cuenta",
@@ -570,5 +571,80 @@
     "badLink": "Este enlace ya no es válido. Pida uno nuevo.",
     "taken": "Ya existe una cuenta con este correo. Entre o restablezca su contraseña.",
     "staffNote": "Equipos legales y empleadores: su organización crea su cuenta."
+  },
+  "hero": {
+    "noticeTitle": "Aviso de audiencia",
+    "fields": {
+      "date": "Fecha de audiencia",
+      "time": "Hora",
+      "court": "Corte",
+      "anumber": "Número A"
+    },
+    "timeValue": "9:00 a. m.",
+    "courtValue": "Corte de Inmigración Demo",
+    "showRead": "Ver lo que Rootline lee",
+    "replay": "Repetir",
+    "remindersLabel": "Recordatorios listos",
+    "r7": "7 días antes",
+    "r2": "2 días antes",
+    "r0": "Esa mañana",
+    "reviewed": "Revisado por un representante acreditado"
+  },
+  "story": {
+    "actors": {
+      "family": "Usted",
+      "ai": "La IA lee",
+      "rules": "Reglas fijas",
+      "human": "Decide una persona"
+    },
+    "scan": {
+      "title": "Tome una foto",
+      "body": "Un aviso de la corte o de USCIS, un pasaporte, un permiso de trabajo.",
+      "show": "Una foto del aviso"
+    },
+    "read": {
+      "title": "Rootline lo lee",
+      "body": "La fecha, la corte y sus números. Lo dudoso queda marcado para que usted lo revise.",
+      "show": "Si hay duda, “revisar”"
+    },
+    "rules": {
+      "title": "Las reglas calculan los plazos",
+      "body": "Reglas con versión y fuentes oficiales, nunca una suposición de la IA.",
+      "show": "Cada plazo tiene su fuente"
+    },
+    "remind": {
+      "title": "Recibe recordatorios",
+      "body": "Antes de la audiencia, en su idioma, con lo que pasa si falta.",
+      "show": "7 días, 2 días, esa mañana"
+    },
+    "approve": {
+      "title": "Un abogado aprueba",
+      "body": "Cada decisión legal la toma un abogado con licencia o un representante acreditado.",
+      "show": "Su abogado ve el mismo registro"
+    }
+  },
+  "flags": {
+    "title": "Reconozca una estafa al oírla",
+    "pair": "Los estafadores dicen: {scam}. La verdad: {truth}.",
+    "sourceUscis": "USCIS: estafas comunes",
+    "sourceEoir": "Departamento de Justicia: representantes acreditados",
+    "s0": "Green card garantizada",
+    "t0": "Nadie puede garantizar un caso",
+    "s1": "Pague hoy por Zelle",
+    "t1": "Las agencias nunca aceptan Zelle ni tarjetas de regalo",
+    "s2": "Agente de ICE por WhatsApp",
+    "t2": "ICE no le contacta por WhatsApp",
+    "s3": "Falte a la corte, nosotros lo arreglamos",
+    "t3": "Faltar a la corte puede significar deportación",
+    "s4": "Firme este formulario en blanco",
+    "t4": "Nunca firme un formulario en blanco"
+  },
+  "call": {
+    "title": "Un recordatorio que puede contestar",
+    "planned": "Planeado, todavía no construido",
+    "prompt": "“Su audiencia es en 7 días. Marque 1 si tiene transporte, 2 si necesita ayuda para llegar, 9 si es una emergencia.”",
+    "ride": "Tengo transporte",
+    "help": "Necesito ayuda para llegar",
+    "emergency": "Emergencia"
   }
 }

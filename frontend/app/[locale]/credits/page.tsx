@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { HeadBreeze } from "@/components/landing/Breeze";
 import { Link } from "@/i18n/navigation";
 
 /** Credits (required): Skiper UI asks for attribution on its free components. */
@@ -7,7 +8,8 @@ export default async function CreditsPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations("landing");
   return (
-    <main id="main" className="mx-auto grid max-w-3xl gap-6 px-4 py-12">
+    <main id="main" className="relative isolate mx-auto grid max-w-[760px] gap-6 px-5 py-12">
+      <HeadBreeze />
       <Link href="/" className="text-[1.375rem] font-bold text-ink no-underline">Rootline</Link>
       <h1 className="text-[1.75rem] font-bold">{t("creditsTitle")}</h1>
       <p className="text-ink-soft">{t("creditsIntro")}</p>

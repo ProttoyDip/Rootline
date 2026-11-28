@@ -9,8 +9,7 @@ import { MotionProvider } from "@/components/Motion";
 import { RevealController } from "@/components/Reveal";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { motionArmScript } from "@/lib/motion-pref";
-import { revealArmScript } from "@/lib/reveal";
+import { motionArmScript, revealArmScript } from "@/lib/reveal"; // server-safe: no "use client"
 import "../globals.css";
 
 // next/font downloads these at build time and serves them from this site. latin-ext covers Haitian Creole and Spanish.

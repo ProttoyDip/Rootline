@@ -526,7 +526,6 @@
     "openEmergency": "Go to the emergency button"
   },
   "landing": {
-    "h1": "Your dates, your papers and your people, in one safe place.",
     "sub": "Rootline helps immigrant families keep track of court dates, spot scams and get paperwork right, with their lawyer and employer on the same page.",
     "getStarted": "Get started",
     "helpers": "I help immigrants",
@@ -540,17 +539,19 @@
     "legalDesc": "See which case needs you today, with every fact cited.",
     "employers": "For employers",
     "employersDesc": "Hear about permit gaps early and hire for real skills.",
-    "howTitle": "How Rootline helps",
-    "how1": "Take a photo of a court or USCIS notice.",
-    "how2": "Rootline reads the date and reminds you before it, in your language.",
-    "how3": "Your lawyer sees the same record, with every fact cited.",
-    "how4": "If something happens, one press tells your family and your lawyer.",
+    "howTitle": "From photo to lawyer",
     "credits": "Credits",
     "creditsTitle": "Credits",
     "creditsIntro": "Rootline stands on other people's generous work.",
     "creditSkiper": "The landing crowd and rolling links are adapted from Skiper UI (Skiper 39 and Skiper 58). Attribution is required for its free components.",
     "creditCodepen": "The crowd builds on a CodePen by zadvorsky.",
-    "creditPeeps": "Illustrations: Open Peeps by Pablo Stanley, released under CC0."
+    "creditPeeps": "Illustrations: Open Peeps by Pablo Stanley, released under CC0.",
+    "h1a": "Your dates, your papers and your people,",
+    "h1b": "in one safe place.",
+    "evidenceTitle": "Why it matters",
+    "e1": "In immigration court, the share of people with a lawyer fell from <from></from> in 2021 to <to></to> in 2026.",
+    "e2": "Removal orders given to people who weren't in court nearly tripled, to more than <n></n> in 2025.",
+    "e4": "In a New York City study, text reminders cut missed court dates by <n></n>."
   },
   "account": {
     "register": "Create an account",
@@ -570,5 +571,80 @@
     "badLink": "This link is not valid any more. Ask for a new one.",
     "taken": "An account with this email already exists. Sign in, or reset your password.",
     "staffNote": "Legal teams and employers: your organisation creates your account."
+  },
+  "hero": {
+    "noticeTitle": "Notice of hearing",
+    "fields": {
+      "date": "Hearing date",
+      "time": "Time",
+      "court": "Court",
+      "anumber": "A-number"
+    },
+    "timeValue": "9:00 AM",
+    "courtValue": "Demo Immigration Court",
+    "showRead": "Show what Rootline reads",
+    "replay": "Play again",
+    "remindersLabel": "Reminders set",
+    "r7": "7 days before",
+    "r2": "2 days before",
+    "r0": "Morning of",
+    "reviewed": "Reviewed by an accredited representative"
+  },
+  "story": {
+    "actors": {
+      "family": "You",
+      "ai": "AI reads",
+      "rules": "Fixed rules",
+      "human": "A person decides"
+    },
+    "scan": {
+      "title": "Take a photo",
+      "body": "A court or USCIS notice, a passport, a work permit.",
+      "show": "One photo of the notice"
+    },
+    "read": {
+      "title": "Rootline reads it",
+      "body": "The date, the court and your numbers. Anything unsure is marked for you to check.",
+      "show": "Unsure means “needs check”"
+    },
+    "rules": {
+      "title": "Rules work out the deadlines",
+      "body": "Versioned rules with official sources, never a guess by AI.",
+      "show": "Each deadline has its source"
+    },
+    "remind": {
+      "title": "You get reminders",
+      "body": "Before the hearing, in your language, with what happens if you miss it.",
+      "show": "7 days, 2 days, the morning of"
+    },
+    "approve": {
+      "title": "An attorney approves",
+      "body": "Every legal judgement is made by a licensed attorney or accredited representative.",
+      "show": "Your lawyer sees the same record"
+    }
+  },
+  "flags": {
+    "title": "Know a scam when you hear it",
+    "pair": "Scammers say: {scam}. The truth: {truth}.",
+    "sourceUscis": "USCIS: common scams",
+    "sourceEoir": "Justice Department: accredited representatives",
+    "s0": "Guaranteed green card",
+    "t0": "No one can guarantee a case",
+    "s1": "Pay by Zelle today",
+    "t1": "Agencies never take Zelle or gift cards",
+    "s2": "ICE agent on WhatsApp",
+    "t2": "ICE doesn't contact you on WhatsApp",
+    "s3": "Skip your court date, we'll fix it",
+    "t3": "Missing court can mean removal",
+    "s4": "Sign this blank form",
+    "t4": "Never sign a blank form"
+  },
+  "call": {
+    "title": "A reminder you can answer",
+    "planned": "Planned, not built yet",
+    "prompt": "“Your hearing is in 7 days. Press 1 if you have a ride, 2 if you need help getting there, 9 for an emergency.”",
+    "ride": "I have a ride",
+    "help": "I need help getting there",
+    "emergency": "Emergency"
   }
 }

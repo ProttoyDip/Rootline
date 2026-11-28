@@ -13,9 +13,6 @@ const EVENT = "motionpref";
 /** Screens used in a crisis: no motion, no reveal, no smooth scroll, no light. */
 export const CRISIS_PATHS = ["/emergency", "/encounter", "/family", "/safe"];
 
-/** Runs before paint (inline in <head>). */
-export const motionArmScript = `(function(){try{var d=document.documentElement,p=localStorage.getItem('${KEY}')==='1';if(!p&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion-ok')}if(sessionStorage.getItem('heroSeen')){d.classList.add('hero-seen')}}catch(e){}})();`;
-
 function readPaused(): boolean {
   try {
     return localStorage.getItem(KEY) === "1";

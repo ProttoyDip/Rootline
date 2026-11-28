@@ -289,7 +289,6 @@ button:not(:disabled):active, a[class*="rounded"]:active, a.btn:active { transfo
 
 .icon { width: 20px; height: 20px; stroke-width: 1.75; flex: none; }
 .icon-sm { width: 17px; height: 17px; stroke-width: 1.75; flex: none; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; inset-inline-start: 16px; inset-block-start: -80px; background: var(--paper-raised); padding: 8px 16px; border-radius: var(--radius-card); border: 1px solid var(--ink-faint); z-index: 50; }
 .skip:focus { inset-block-start: 16px; }
 

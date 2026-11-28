@@ -526,7 +526,6 @@
     "openEmergency": "Ale nan bouton ijans lan"
   },
   "landing": {
-    "h1": "Dat ou, papye ou ak moun ou, nan yon sèl kote ki an sekirite.",
     "sub": "Rootline ede fanmi imigran yo pa rate dat tribinal, rekonèt eskwokri epi mete papye yo an lòd, ansanm ak avoka yo ak patwon yo.",
     "getStarted": "Kòmanse",
     "helpers": "Mwen ede imigran",
@@ -540,17 +539,19 @@
     "legalDesc": "Wè ki dosye ki bezwen w jodi a, ak sous chak enfòmasyon.",
     "employers": "Pou patwon",
     "employersDesc": "Konnen davans lè pèmi yo pral fini epi anboche pou vrè konpetans.",
-    "howTitle": "Kijan Rootline ede",
-    "how1": "Pran foto yon avi tribinal oswa USCIS.",
-    "how2": "Rootline li dat la epi li fè w sonje anvan, nan lang ou.",
-    "how3": "Avoka w wè menm dosye a, ak sous chak enfòmasyon.",
-    "how4": "Si yon bagay rive, yon sèl peze avèti fanmi w ak avoka w.",
+    "howTitle": "Soti nan foto rive kote avoka",
     "credits": "Kredi",
     "creditsTitle": "Kredi",
     "creditsIntro": "Rootline kanpe sou travay jenere lòt moun.",
     "creditSkiper": "Foul moun sou paj akèy la ak lyen k ap woule yo adapte de Skiper UI (Skiper 39 ak Skiper 58). Konpozan gratis yo mande pou yo bay kredi.",
     "creditCodepen": "Foul moun nan baze sou yon CodePen zadvorsky fè.",
-    "creditPeeps": "Ilistrasyon: Open Peeps Pablo Stanley, pibliye anba lisans CC0."
+    "creditPeeps": "Ilistrasyon: Open Peeps Pablo Stanley, pibliye anba lisans CC0.",
+    "h1a": "Dat ou, papye ou ak moun pa ou,",
+    "h1b": "nan yon sèl kote ki an sekirite.",
+    "evidenceTitle": "Poukisa sa enpòtan",
+    "e1": "Nan tribinal imigrasyon, kantite moun ki gen avoka desann soti <from></from> an 2021 pou rive <to></to> an 2026.",
+    "e2": "Lòd depòtasyon kont moun ki pa t nan tribinal prèske miltipliye pa twa: plis pase <n></n> an 2025.",
+    "e4": "Nan yon etid nan vil New York, rapèl pa tèks diminye <n></n> nan dat tribinal moun rate."
   },
   "account": {
     "register": "Kreye yon kont",
@@ -570,5 +571,80 @@
     "badLink": "Lyen sa a pa valab ankò. Mande yon lòt.",
     "taken": "Gen yon kont ak imèl sa a deja. Konekte, oswa chanje modpas ou.",
     "staffNote": "Ekip legal ak patwon: se òganizasyon w ki kreye kont ou."
+  },
+  "hero": {
+    "noticeTitle": "Avi odyans",
+    "fields": {
+      "date": "Dat odyans",
+      "time": "Lè",
+      "court": "Tribinal",
+      "anumber": "Nimewo A"
+    },
+    "timeValue": "9:00 AM",
+    "courtValue": "Tribinal Imigrasyon Demo",
+    "showRead": "Montre sa Rootline li",
+    "replay": "Jwe ankò",
+    "remindersLabel": "Rapèl yo pare",
+    "r7": "7 jou anvan",
+    "r2": "2 jou anvan",
+    "r0": "Maten an",
+    "reviewed": "Yon reprezantan akredite revize l"
+  },
+  "story": {
+    "actors": {
+      "family": "Ou",
+      "ai": "AI li",
+      "rules": "Règ fiks",
+      "human": "Yon moun deside"
+    },
+    "scan": {
+      "title": "Pran yon foto",
+      "body": "Yon avi tribinal oswa USCIS, yon paspò, yon pèmi travay.",
+      "show": "Yon foto avi a"
+    },
+    "read": {
+      "title": "Rootline li l",
+      "body": "Dat la, tribinal la ak nimewo ou yo. Sa ki pa klè make pou ou verifye.",
+      "show": "Si gen dout, “bezwen verifye”"
+    },
+    "rules": {
+      "title": "Règ yo kalkile dat limit yo",
+      "body": "Règ ki gen vèsyon ak sous ofisyèl, pa janm yon devinèt AI.",
+      "show": "Chak dat limit gen sous li"
+    },
+    "remind": {
+      "title": "Ou resevwa rapèl",
+      "body": "Anvan odyans la, nan lang ou, ak sa k ap rive si ou rate l.",
+      "show": "7 jou, 2 jou, maten an"
+    },
+    "approve": {
+      "title": "Yon avoka apwouve",
+      "body": "Se yon avoka ki gen lisans oswa yon reprezantan akredite ki pran chak desizyon legal.",
+      "show": "Avoka ou wè menm dosye a"
+    }
+  },
+  "flags": {
+    "title": "Rekonèt yon magouy lè ou tande l",
+    "pair": "Magouyè yo di: {scam}. Laverite: {truth}.",
+    "sourceUscis": "USCIS: magouy ki kouran",
+    "sourceEoir": "Depatman Jistis: reprezantan akredite",
+    "s0": "Kat vèt garanti",
+    "t0": "Pèsonn pa ka garanti yon dosye",
+    "s1": "Peye pa Zelle jodi a",
+    "t1": "Ajans yo pa janm pran Zelle ni kat kado",
+    "s2": "Ajan ICE sou WhatsApp",
+    "t2": "ICE pa kontakte ou sou WhatsApp",
+    "s3": "Pa ale nan tribinal, n ap ranje sa",
+    "t3": "Rate tribinal ka vle di depòtasyon",
+    "s4": "Siyen fòm blan sa a",
+    "t4": "Pa janm siyen yon fòm blan"
+  },
+  "call": {
+    "title": "Yon rapèl ou ka reponn",
+    "planned": "Nan plan, poko bati",
+    "prompt": "“Odyans ou nan 7 jou. Peze 1 si ou gen transpò, 2 si ou bezwen èd pou rive, 9 pou ijans.”",
+    "ride": "Mwen gen transpò",
+    "help": "Mwen bezwen èd pou rive",
+    "emergency": "Ijans"
   }
 }
