@@ -316,13 +316,13 @@ html.reveal-armed.motion-ok:not(.reveal-live) [data-reveal]:not([data-shown]) { 
 .still [data-reveal] { opacity: 1 !important; transform: none !important; }
 
 /* RollLink (landing doors): two stacked copies of the label slide up one unit at a time. */
-.roll-unit { transition: transform 300ms ease-in-out; }
-.roll-in { transform: translateY(130%); } /* extra room: Bangla and Arabic marks rise above the line box */
-.roll:hover .roll-out, .roll:focus-visible .roll-out { transform: translateY(-130%); }
-.roll:hover .roll-in, .roll:focus-visible .roll-in { transform: none; }
+.roll-unit { transition: transform 300ms ease-in-out, opacity 200ms; }
+.roll-in { transform: translateY(130%); opacity: 0; } /* a label that wraps is taller than one shift, so the spare copy is also invisible */
+.roll:hover .roll-out, .roll:focus-visible .roll-out { transform: translateY(-130%); opacity: 0; }
+.roll:hover .roll-in, .roll:focus-visible .roll-in { transform: none; opacity: 1; }
 html:not(.motion-ok) .roll-unit { transition: none; }
 html:not(.motion-ok) .roll-in { display: none; }
-html:not(.motion-ok) .roll:hover .roll-out, html:not(.motion-ok) .roll:focus-visible .roll-out { transform: none; }
+html:not(.motion-ok) .roll:hover .roll-out, html:not(.motion-ok) .roll:focus-visible .roll-out { transform: none; opacity: 1; }
 
 /* Hero moment (NoticeDemo): the server renders the final frame (step 4). Start states exist only when
    motion is allowed and the visitor has not seen it this session, or pressed replay. */

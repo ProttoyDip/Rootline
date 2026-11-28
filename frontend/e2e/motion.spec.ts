@@ -61,3 +61,11 @@ test("the lens toggle works with the keyboard and shows what needs a check", asy
   await page.keyboard.press("Space");
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
 });
+
+test("a door label that wraps on a phone never shows its spare copy", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en");
+  const door = page.locator("#door-legal-desc").locator("xpath=preceding-sibling::a");
+  await door.scrollIntoViewIfNeeded();
+  expect(await door.locator(".roll-in").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "0"))).toBe(true);
+});
