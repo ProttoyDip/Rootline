@@ -24,7 +24,7 @@ export function CrowdBand({ pauseLabel, playLabel }: { pauseLabel: string; playL
   const saveData = useSaveData();
   return (
     // Light in both themes: inverted line art read as a muddy photo negative in dark mode (docs/design/review).
-    <div className="relative w-full overflow-hidden" style={{ height: "clamp(160px, 30vh, 300px)", background: "var(--crowd-ground)" }} data-testid="crowd-band">
+    <div className="crowd-band relative w-full overflow-hidden" style={{ height: "clamp(160px, 30vh, 300px)", background: "var(--crowd-ground)" }} data-testid="crowd-band">
       {saveData ? (
         <Still />
       ) : (

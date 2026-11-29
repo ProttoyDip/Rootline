@@ -389,6 +389,8 @@ html.motion-ok .helper-eye { animation: helper-blink 5.4s ease-in-out infinite; 
 /* the floating landing bar: one ink look over the dark hero and the light page */
 .landing-nav { position: fixed; inset-inline: 0; top: 0.75rem; z-index: 40; padding-inline: 0.75rem; color: var(--hero-ink); }
 @media (min-width: 768px) { .landing-nav { top: 1.5rem; padding-inline: 1.5rem; } }
+.landing-nav::before { content: ""; position: absolute; z-index: -1; inset-inline: 0; top: -1.5rem; bottom: -0.75rem; background: var(--paper); border-block-end: 1px solid var(--rule); opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
+.landing-nav[data-solid]::before { opacity: 1; }
 .landing-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem; border-radius: 999px; font-size: 15px; font-weight: 500; color: rgb(225 224 204 / 0.82); text-decoration: none; }
 .landing-link:hover, .landing-link:focus-visible { color: var(--hero-ink); background: rgb(255 255 255 / 0.08); }
 .landing-nav .input, .landing-nav button.rounded-chip, .landing-icon {
@@ -418,6 +420,9 @@ html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900m
 .draw-link { background: linear-gradient(currentColor, currentColor) left bottom 8px / 0 1px no-repeat; transition: background-size 220ms var(--ease-out-quint); }
 .draw-link:hover, .draw-link:focus-visible { background-size: 100% 1px; }
 [dir="rtl"] .draw-link { background-position: right bottom 8px; }
+
+/* the crowd stays light line art, dimmed so it is not a white stripe in the dark theme */
+:root[data-theme="dark"] .crowd-band { filter: brightness(0.72); }
 
 .landing-light { background: var(--paper); color: var(--ink); }
 .landing { --section-y: clamp(64px, 9vw, 112px); --section-y-tight: clamp(48px, 6vw, 72px); }

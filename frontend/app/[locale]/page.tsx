@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoTag, ThemeToggle } from "@/components/Chrome";
-import { Breeze, HeadBreeze } from "@/components/landing/Breeze";
 import { CallDemo } from "@/components/landing/CallDemo";
 import { CountUp } from "@/components/landing/CountUp";
 import { CrowdBand } from "@/components/landing/CrowdBand";
@@ -50,8 +49,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         {/* "And here are all the people around you" */}
         <CrowdBand pauseLabel={t("pause")} playLabel={t("play")} />
 
-        <section aria-labelledby="promise-h" className="relative isolate">
-          <HeadBreeze />
+        <section aria-labelledby="promise-h">
           <div className={`${WRAP} grid items-center gap-10 py-[var(--section-y)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}>
             <div className="min-w-0">
               <h2 id="promise-h" className="font-display text-[clamp(34px,4.2vw,54px)] leading-[1.08]">
@@ -64,8 +62,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section aria-labelledby="why-h" className="relative isolate py-[var(--section-y)]">
-          <Breeze tone="dawn" />
+        <section aria-labelledby="why-h" className="border-y border-rule bg-paper-raised py-[var(--section-y)]">
           <div className="mx-auto grid max-w-[760px] gap-8 px-5 sm:px-8">
             <h2 id="why-h" className={H2}>{t("evidenceTitle")}</h2>
             {evidence.map((e, i) => (
@@ -77,8 +74,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section id="how" aria-labelledby="how-h" className="relative isolate py-[var(--section-y)]">
-          <Breeze />
+        <section id="how" aria-labelledby="how-h" className="py-[var(--section-y)]">
           <div className={WRAP}>
             <h2 id="how-h" className={H2}>{t("howTitle")}</h2>
             <HowStory locale={locale} />
@@ -87,8 +83,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
 
         <RedFlagMarquee />
 
-        <section aria-labelledby="call-h" className="dyed-band relative isolate py-[var(--section-y)]">
-          <Breeze tone="dye" />
+        <section aria-labelledby="call-h" className="dyed-band py-[var(--section-y)]">
           <div className={`${WRAP} grid items-start gap-10 lg:grid-cols-2`}>
             <div className="grid min-w-0 gap-4">
               <h2 id="call-h" className={H2}>{call("title")}</h2>
@@ -98,8 +93,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section aria-labelledby="who-h" className="relative isolate py-[var(--section-y)]">
-          <Breeze tone="dawn" />
+        <section aria-labelledby="who-h" className="bg-paper-raised py-[var(--section-y)]">
           <div className={`${WRAP} grid gap-8`}>
             <h2 id="who-h" className={H2}>{t("whoFor")}</h2>
             <RollDoors

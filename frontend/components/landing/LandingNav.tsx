@@ -2,6 +2,7 @@
 
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
 import { LocaleSwitcher } from "@/components/AppShell";
 import { ThemeToggle } from "@/components/Chrome";
 import { Link } from "@/i18n/navigation";
@@ -13,6 +14,15 @@ import { Link } from "@/i18n/navigation";
 export function LandingNav() {
   const t = useTranslations("videoHero");
   const tl = useTranslations("landing");
+  // past the hero the bar gets a solid backing, so page text never shows above or through it
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector(".video-hero");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setSolid(!e?.isIntersecting), { rootMargin: "-96px 0px 0px 0px" });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
   const links = [
     { label: t("navFamilies"), href: "/home" },
     { label: t("navLegal"), href: "/pro" },
@@ -25,8 +35,8 @@ export function LandingNav() {
       : <Link href={l.href} className={className}>{l.label}</Link>;
 
   return (
-    <header className="landing-nav no-print">
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-2 rounded-full border border-white/15 bg-[#101820]/95 py-2 pe-2 ps-5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65),inset_0_1px_0_rgb(255_255_255/0.08)]">
+    <header className="landing-nav no-print" data-solid={solid ? "" : undefined}>
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-2 rounded-full border border-white/15 bg-[#101820] py-2 pe-2 ps-5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.65),inset_0_1px_0_rgb(255_255_255/0.08)]">
         <Link href="/" className="flex min-h-11 flex-col justify-center no-underline">
           <span dir="ltr" className="font-display text-[1.35rem] leading-none">Rootline</span>
           <span aria-hidden className="hero-stitch-mini mt-1 h-[2px] w-full" />

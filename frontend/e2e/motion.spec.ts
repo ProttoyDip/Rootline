@@ -70,17 +70,20 @@ test("a door label that wraps on a phone never shows its spare copy", async ({ p
   expect(await door.locator(".roll-in").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "0"))).toBe(true);
 });
 
-// The landing page is light while the system is dark, unless the reader picks dark: the light must follow the page.
-for (const [name, stored, tone] of [["a dark system", null, "light"], ["the dark theme picked", "dark", "dark"]] as const) {
-  test(`landing light with ${name} uses ${tone} colours`, async ({ browser }) => {
-    const ctx = await browser.newContext({ colorScheme: "dark" });
-    if (stored) await ctx.addInitScript((t) => localStorage.setItem("theme", t), stored);
-    const page = await ctx.newPage();
-    await page.goto("/en");
-    const lights = page.locator("[data-world]:not(.dyed-band [data-world])");
-    await expect.poll(() => lights.first().getAttribute("data-tone")).toBe(tone);
-    // every light but the dark band's own, which is one colour in both themes
-    expect(await page.locator("section:not(.dyed-band) [data-world]").evaluateAll((els, t) => els.every((e) => e.getAttribute("data-tone") === t), tone)).toBe(true);
-    await ctx.close();
-  });
-}
+test("landing sections are flat, and the bar turns solid past the hero", async ({ page }) => {
+  await page.goto("/en");
+  await expect(page.locator("main [data-world]")).toHaveCount(0);
+  await expect(page.locator(".landing-nav")).not.toHaveAttribute("data-solid", "");
+  await page.locator("#why-h").scrollIntoViewIfNeeded();
+  await expect(page.locator(".landing-nav")).toHaveAttribute("data-solid", "");
+});
+
+test("an evidence figure counts once and then stays true", async ({ page }) => {
+  await page.goto("/en");
+  const figures = page.locator("section[aria-labelledby=why-h] b");
+  await page.locator("#why-h").scrollIntoViewIfNeeded();
+  await expect.poll(() => figures.first().innerText()).toBe("63%");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator("#why-h").scrollIntoViewIfNeeded();
+  expect(await figures.first().innerText()).toBe("63%"); // no replay through wrong numbers
+});

@@ -125,7 +125,7 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Ask companion | `components/HelperMark.tsx`, `components/world/World.tsx` |
 | Root line growth (the one celebration) | `components/RootLine.tsx` |
 
-Breezes appear on landing-like pages only, never on working screens; Ask is the one exception, behind an opaque card.
+Owner decision (2026-11-29): the landing sections use flat bands, not the breeze; the moving light smudged the text and banded between sections. It remains on Credits and behind Ask.
 
 ## Anti-slop list (fail the review if any appear)
 - gradient blobs, mesh backgrounds (the slow breeze light above is the one exception), glassmorphism
