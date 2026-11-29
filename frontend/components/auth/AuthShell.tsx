@@ -83,7 +83,7 @@ export function AuthShell({ title, intro, art, quote, children }: { title: strin
       <a className="skip" href="#main">{tc("skip")}</a>
       <div className="flex min-h-dvh flex-col px-6 pb-12 pt-5">
         <header className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn auth-pill" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}>
+          <button type="button" className="nav-pill nav-back" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))}>
             <ArrowLeft aria-hidden size={18} className="mirror" />
             <span className="sr-only sm:not-sr-only">{tc("back")}</span>
           </button>

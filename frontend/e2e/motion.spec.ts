@@ -91,11 +91,22 @@ for (const [name, stored, tone] of [["a dark system", null, "light"], ["the dark
   });
 }
 
-test("the language list on the landing bar is readable", async ({ page }) => {
+test("the language menu opens, is readable, works by keyboard and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/en");
-  const option = page.locator(".landing-nav .input option").first();
-  await expect(option).toHaveCSS("background-color", "rgb(16, 24, 32)");
-  await expect(option).toHaveCSS("color", "rgb(225, 224, 204)");
+  const button = page.locator(".landing-nav .lang-menu button[aria-haspopup]").first();
+  await button.click();
+  const list = page.getByRole("menu");
+  await expect(list).toHaveCSS("background-color", "rgb(16, 24, 32)");
+  await expect(list).toHaveCSS("color", "rgb(225, 224, 204)");
+  await expect(page.getByRole("menuitemradio", { name: "English" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(list).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/es$/);
 });
 
 test("evidence figures count once, never move the words around them, and end true", async ({ page }) => {
@@ -152,4 +163,24 @@ test("the sign-in screens: password can be shown, Google says it is not set up, 
   await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
   await page.getByRole("button", { name: "Back" }).click();
   await expect(page).toHaveURL(/\/en\/login$/);
+});
+
+test("the toolbar: 208 by 48 as the original, label follows keyboard focus, shortcuts never steal typing", async ({ page }) => {
+  await page.goto("/en/toolbar-demo");
+  const pill = page.locator("button", { hasText: "Comment" }).locator("..");
+  const box = await pill.boundingBox();
+  expect([Math.round(box!.width), Math.round(box!.height)]).toEqual([208, 48]);
+  await login(page);
+  await page.goto("/en/ask");
+  const dock = page.getByRole("navigation", { name: "Main" });
+  await expect(dock.getByRole("button")).toHaveCount(6);
+  await dock.getByRole("button", { name: "Privacy" }).focus();
+  await expect.poll(() => dock.locator("[aria-hidden] > div.flex").first().evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.9);
+  await page.locator("textarea").first().click();
+  await page.keyboard.type("a c");
+  await expect(page).toHaveURL(/\/en\/ask$/);
+  await page.locator("h1").click();
+  await page.keyboard.press("Control+k");
+  await expect(page).toHaveURL(/\/en\/more$/);
+  await expect(page.getByRole("link", { name: "Scan notice" })).toBeVisible();
 });

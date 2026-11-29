@@ -680,5 +680,17 @@
   "expand": {
     "first": "Far from home,",
     "second": "not alone."
+  },
+  "toolbar": {
+    "label": "Main",
+    "ask": "Ask",
+    "reminders": "Reminders",
+    "remindersDue": "Reminders: something is due",
+    "pause": "Pause motion",
+    "play": "Play motion",
+    "motionOff": "Motion is off on this device",
+    "privacy": "Privacy",
+    "share": "Share plan",
+    "menu": "Menu"
   }
 }

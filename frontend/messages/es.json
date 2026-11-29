@@ -680,5 +680,17 @@
   "expand": {
     "first": "Lejos de casa,",
     "second": "no está solo."
+  },
+  "toolbar": {
+    "label": "Principal",
+    "ask": "Preguntar",
+    "reminders": "Recordatorios",
+    "remindersDue": "Recordatorios: algo vence pronto",
+    "pause": "Pausar animaciones",
+    "play": "Activar animaciones",
+    "motionOff": "Las animaciones están desactivadas en este aparato",
+    "privacy": "Privacidad",
+    "share": "Compartir plan",
+    "menu": "Menú"
   }
 }

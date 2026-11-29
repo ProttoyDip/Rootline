@@ -393,12 +393,9 @@ html.motion-ok .helper-eye { animation: helper-blink 5.4s ease-in-out infinite; 
 .landing-nav[data-solid]::before { opacity: 1; }
 .landing-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem; border-radius: 999px; font-size: 15px; font-weight: 500; color: rgb(225 224 204 / 0.82); text-decoration: none; }
 .landing-link:hover, .landing-link:focus-visible { color: var(--hero-ink); background: rgb(255 255 255 / 0.08); }
-.landing-nav .input, .landing-nav button.rounded-chip, .landing-icon {
+.landing-nav button.rounded-chip, .landing-icon {
   min-height: 44px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 999px; background-color: transparent; color: var(--hero-ink);
 }
-.landing-nav .input { font-size: 14px; padding-inline: 0.75rem; }
-/* the opened list is drawn by the system: give it its own pair, or it inherits the bar's text onto a light or dark sheet */
-.landing-nav .input option { background-color: #101820; color: var(--hero-ink); }
 .landing-icon { display: inline-flex; width: 44px; align-items: center; justify-content: center; cursor: pointer; }
 @media (min-width: 1024px) { .landing-nav .landing-menu-btn { display: none; } }
 .landing-nav :focus-visible { outline-color: var(--hero-ink); }
@@ -436,11 +433,28 @@ html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900m
 }
 .auth-screen .input { min-height: 50px; border-radius: 16px; padding-inline: 16px; }
 .auth-screen .input::placeholder { color: #8a8a8a; }
-.auth-screen select.input { min-height: 44px; width: auto; border-radius: 999px; }
-.auth-pill { min-height: 44px; border-radius: 999px; border-color: var(--rule-strong); color: var(--ink); background: transparent; padding-inline: 14px; }
 .auth-button { width: 100%; min-height: 52px; border-radius: 16px; border-color: var(--rule-strong); background: transparent; color: var(--ink); }
 .auth-button:hover:not(:disabled) { background: var(--paper-sunk); border-color: var(--ink-faint); }
 .auth-screen input[type="password"]::-ms-reveal { display: none; }
+
+/* ---------- header pills: back, sign out, language ---------- */
+.nav-pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding-inline: 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: var(--shadow-soft); }
+.nav-pill:hover { border-color: var(--ink-faint); background: var(--paper-sunk); }
+.nav-back svg { transition: transform 180ms var(--ease-out-quint); }
+.nav-back:hover svg { transform: translateX(-3px); }
+[dir="rtl"] .nav-back:hover svg { transform: translateX(3px) scaleX(-1); }
+.nav-pill-danger:hover { color: var(--red); border-color: var(--red-line); background: var(--red-tint); }
+.lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 60; min-width: 190px; padding: 6px; border-radius: 18px; border: 1px solid var(--rule-strong); background: var(--paper-raised); color: var(--ink); box-shadow: var(--shadow-lift); }
+.lang-option { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 12px; border-radius: 12px; font-size: 15px; text-align: start; cursor: pointer; }
+.lang-option:hover, .lang-option:focus-visible { background: var(--neel-tint); }
+.lang-option[aria-checked="true"] { font-weight: 700; }
+.landing-nav .nav-pill { background: transparent; color: var(--hero-ink); border-color: rgb(255 255 255 / 0.16); box-shadow: none; }
+.landing-nav .nav-pill:hover { background: rgb(255 255 255 / 0.08); }
+.landing-nav .lang-list { background: #101820; color: var(--hero-ink); border-color: rgb(255 255 255 / 0.15); }
+.landing-nav .lang-option:hover, .landing-nav .lang-option:focus-visible { background: rgb(255 255 255 / 0.1); }
+.landing-menu { overflow: visible; }
+/* the toolbar keeps its own keyboard ring, not the site-wide one */
+.toolbar-button:focus-visible { outline: 2px solid rgb(255 255 255 / 0.6); outline-offset: 2px; border-radius: 999px; }
 
 .landing-light { background: var(--paper); color: var(--ink); }
 .landing { --section-y: clamp(64px, 9vw, 112px); --section-y-tight: clamp(48px, 6vw, 72px); }

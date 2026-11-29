@@ -2,7 +2,7 @@
 
 import {
   Banknote, BriefcaseBusiness, Calculator, FileCheck, GraduationCap, HandCoins, HeartHandshake, Languages, Lock,
-  MessageSquareWarning, Mic, School, Search, Shield, ShieldCheck,
+  MessageSquareWarning, Mic, School, Search, Shield, ShieldCheck, FileText, Home, ScanLine,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppShell } from "@/components/AppShell";
@@ -20,6 +20,9 @@ const THRIVE: Item[] = [
 
 export default function MorePage() {
   const t = useTranslations("nav");
+  const tc = useTranslations("common");
+  // the three everyday places, which the old bottom bar held
+  const MAIN = [["/home", tc("home"), Home], ["/documents", tc("documents"), FileText], ["/scan", t("scan"), ScanLine]] as const;
   const group = (title: string, items: Item[]) => (
     <section className="grid gap-3">
       <h2 className="text-lg font-bold">{title}</h2>
@@ -38,6 +41,16 @@ export default function MorePage() {
   return (
     <AppShell>
       <div className="grid gap-8">
+        <ul className="grid grid-cols-3 gap-2">
+          {MAIN.map(([href, label, Icon]) => (
+            <li key={href}>
+              <Link href={href} className="panel grid min-h-20 place-items-center gap-1 rounded-[10px] p-2 text-center text-[15px] font-semibold text-ink no-underline">
+                <Icon className="icon text-neel" aria-hidden="true" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
         {group(t("protect"), PROTECT)}
         {group(t("thrive"), THRIVE)}
       </div>

@@ -26,6 +26,10 @@ export default async function CreditsPage({ params }: { params: Promise<{ locale
           <span>{t("creditPeeps")}</span>
           <a className="text-neel" href="https://www.openpeeps.com" target="_blank" rel="noreferrer">openpeeps.com</a>
         </li>
+        <li className="panel grid gap-1 p-4">
+          <span lang="en">Toolbar adapted from Skiper UI (skiper-ui.com), Skiper 43</span>
+          <a className="text-neel" href="https://skiper-ui.com/v1/preview/skiper43" target="_blank" rel="noreferrer">skiper-ui.com/v1/preview/skiper43</a>
+        </li>
       </ul>
     </main>
   );

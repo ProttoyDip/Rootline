@@ -182,6 +182,7 @@ vendor/    adapted Skiper UI components (landing page)
 
 - **Team Last_Call.** Leader: Prottoy Saha Dip ([@ProttoyDip](https://github.com/ProttoyDip)).
 - Evidence from TRAC, NPR, the American Immigration Council, J-PAL, Vera, Stanford HAI, ProPublica, KFF, MPI, the Federal Register and others listed in [PLAN.md](PLAN.md).
+- Toolbar adapted from Skiper UI (skiper-ui.com), Skiper 43.
 - Design credits: the landing crowd and rolling links are adapted from [Skiper UI](https://skiper-ui.com) (Skiper 39 and Skiper 58; attribution required for its free components). The crowd builds on a [CodePen by zadvorsky](https://codepen.io/zadvorsky/pen/xxwbBQV). Illustrations: [Open Peeps](https://www.openpeeps.com) by Pablo Stanley (CC0).
 - Built for the International AI Builders Congress 2026, CloudCamp Bangladesh.
 

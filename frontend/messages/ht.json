@@ -680,5 +680,17 @@
   "expand": {
     "first": "Lwen lakay,",
     "second": "men pa poukont ou."
+  },
+  "toolbar": {
+    "label": "Prensipal",
+    "ask": "Mande",
+    "reminders": "Rapèl",
+    "remindersDue": "Rapèl: yon bagay rive sou nou",
+    "pause": "Kanpe mouvman",
+    "play": "Jwe mouvman",
+    "motionOff": "Mouvman fèmen sou aparèy sa a",
+    "privacy": "Vi prive",
+    "share": "Pataje plan an",
+    "menu": "Meni"
   }
 }
