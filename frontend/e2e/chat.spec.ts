@@ -51,6 +51,54 @@ test("the keyboard does the same: Enter opens the chat", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Help" })).toBeVisible();
 });
 
+test("the face can be dragged anywhere, stays there, and dragging never alerts or opens the chat", async ({ page }) => {
+  await signIn(page, "amina", "documents");
+  await face(page).waitFor();
+  const start = (await face(page).boundingBox())!;
+  await page.mouse.move(start.x + 32, start.y + 32);
+  await page.mouse.down();
+  await page.mouse.move(80, 220, { steps: 8 });
+  await page.waitForTimeout(1400); // longer than the alert hold: a drag must never send one
+  await page.mouse.up();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  const moved = (await face(page).boundingBox())!;
+  expect(Math.abs(moved.x + 32 - 80)).toBeLessThan(30);
+  expect(Math.abs(moved.y + 32 - 220)).toBeLessThan(30);
+
+  await page.goto("/en/more"); // the same place on another page, after a full load
+  await expect.poll(async () => Math.round((await face(page).boundingBox())!.y)).toBe(Math.round(moved.y));
+
+  await page.mouse.move(moved.x + 32, moved.y + 32);
+  await page.mouse.down();
+  await page.mouse.move(-200, -200, { steps: 5 }); // cannot be thrown off the screen
+  await page.mouse.up();
+  const corner = (await face(page).boundingBox())!;
+  expect(corner.x).toBeGreaterThanOrEqual(0);
+  expect(corner.y).toBeGreaterThanOrEqual(0);
+
+  await face(page).focus();
+  await page.keyboard.press("ArrowDown");
+  expect((await face(page).boundingBox())!.y).toBeGreaterThan(corner.y);
+
+  await face(page).click(); // still a tap, and the panel stays on screen
+  const panel = (await page.getByRole("dialog", { name: "Help" }).boundingBox())!;
+  expect(panel.y).toBeGreaterThanOrEqual(0);
+  expect(panel.y + panel.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+});
+
+test("a shaky finger during a hold still sends the alert", async ({ page }) => {
+  await signIn(page, "amina", "documents");
+  await face(page).waitFor();
+  const box = (await face(page).boundingBox())!;
+  await page.mouse.move(box.x + 32, box.y + 32);
+  await page.mouse.down();
+  await page.waitForTimeout(600);
+  await page.mouse.move(box.x + 50, box.y + 46, { steps: 3 }); // wobble after it has started turning red
+  await page.waitForTimeout(700);
+  await page.mouse.up();
+  await expect(page.getByRole("dialog", { name: "Alert started" })).toBeVisible();
+});
+
 test("a message reaches the representative and the reply comes back", async ({ page, browser }) => {
   const words = `My case needs a look ${Date.now() % 100000}`;
   await signIn(page, "amina", "documents");

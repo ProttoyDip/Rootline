@@ -9,13 +9,16 @@ import { currentPosition, flushAlerts, newAlert, queueAlert } from "@/lib/offlin
 
 const RING = 276.5;
 const TAP_MS = 400; // released sooner than this is a tap; held longer starts turning red
+const DRAG_PX = 10; // moved this far before TAP_MS: the person is moving the button, not pressing it
+const SLIP_PX = 80; // after TAP_MS a wobble is still a hold; only sliding this far away cancels it
+const ARROWS: Record<string, [number, number]> = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] };
 
 /**
  * Press and hold for 1 second (DESIGN.md) to avoid accidental taps, with a visible progress ring.
  * Space/Enter held works the same way. The alert is queued on the phone first, then sent, and the
  * confirmation opens in place (no page load), so the whole flow works with no network.
  */
-export function EmergencyButton({ size = 76, onTap, label }: { size?: number; onTap?: () => void; label?: string }) {
+export function EmergencyButton({ size = 76, onTap, onDrag, label }: { size?: number; onTap?: () => void; onDrag?: (dx: number, dy: number) => void; label?: string }) {
   const t = useTranslations("sos");
   const ring = useRef<SVGCircleElement>(null);
   const timer = useRef<number | null>(null);
@@ -24,7 +27,25 @@ export function EmergencyButton({ size = 76, onTap, label }: { size?: number; on
   // with onTap the button is the helper face: a tap opens the chat, a hold is still the alert
   const [holding, setHolding] = useState(false);
   const redden = useRef<number | null>(null);
-  const startedAt = useRef(0);
+  const held = useRef(false); // true once this press has lasted TAP_MS
+  const press = useRef<{ x: number; y: number; lastX: number; lastY: number; dragging: boolean } | null>(null);
+
+  function move(e: React.PointerEvent) {
+    const p = press.current;
+    if (!p || !onDrag) return;
+    const far = Math.hypot(e.clientX - p.x, e.clientY - p.y);
+    if (!p.dragging && !held.current && far > DRAG_PX) {
+      p.dragging = true;
+      cancel(); // a drag is never a tap or an alert
+    } else if (!p.dragging && far > SLIP_PX) {
+      cancel();
+    }
+    if (p.dragging) {
+      onDrag(e.clientX - p.lastX, e.clientY - p.lastY);
+      p.lastX = e.clientX;
+      p.lastY = e.clientY;
+    }
+  }
 
   const setRing = (p: number) => {
     if (ring.current) ring.current.style.strokeDashoffset = String(RING * (1 - p));
@@ -55,8 +76,8 @@ export function EmergencyButton({ size = 76, onTap, label }: { size?: number; on
   function begin() {
     if (timer.current) return;
     const start = performance.now();
-    startedAt.current = start;
-    if (onTap) redden.current = window.setTimeout(() => setHolding(true), TAP_MS);
+    held.current = false;
+    if (onTap) redden.current = window.setTimeout(() => { held.current = true; setHolding(true); }, TAP_MS);
     const frame = (now: number) => {
       const p = Math.min(1, (now - start) / 1000);
       setRing(p);
@@ -70,7 +91,7 @@ export function EmergencyButton({ size = 76, onTap, label }: { size?: number; on
   }
 
   function release() {
-    const tapped = timer.current !== null && performance.now() - startedAt.current < TAP_MS;
+    const tapped = timer.current !== null && !held.current;
     cancel();
     if (tapped) onTap?.();
   }
@@ -92,11 +113,24 @@ export function EmergencyButton({ size = 76, onTap, label }: { size?: number; on
           ref={opener}
           type="button"
           aria-describedby="sos-hint"
-          onPointerDown={(e) => { e.preventDefault(); begin(); }}
-          onPointerUp={release}
-          onPointerLeave={cancel}
-          onPointerCancel={cancel}
-          onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); begin(); } }}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            // a movable button follows the finger, so it keeps the pointer instead of cancelling on leave
+            if (onDrag) {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              press.current = { x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, dragging: false };
+            }
+            begin();
+          }}
+          onPointerMove={move}
+          onPointerUp={() => { press.current = null; release(); }}
+          onPointerLeave={() => { if (!onDrag) cancel(); }}
+          onPointerCancel={() => { press.current = null; cancel(); }}
+          onKeyDown={(e) => {
+            const arrow = ARROWS[e.key];
+            if (arrow && onDrag) { e.preventDefault(); onDrag(...arrow); return; }
+            if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); begin(); }
+          }}
           onKeyUp={(e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); release(); } }}
           // a screen reader "click" has no press and release: it opens the chat, which links to Emergency
           onClick={(e) => { if (e.detail === 0) onTap?.(); }}

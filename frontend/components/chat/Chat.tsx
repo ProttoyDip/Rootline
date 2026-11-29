@@ -98,7 +98,18 @@ export function ChatPanel({ onClose, onState }: { onClose?: () => void; onState?
   );
 }
 
-/** The face in the corner of every family screen: tap for the chat, hold for the emergency alert. */
+// where the person put the face, as fractions of the free space, so it stays on screen at any size
+const PLACE = "rootline-face-pos";
+type Place = { x: number; y: number };
+const within = (n: number) => Math.min(1, Math.max(0, n));
+function savedPlace(): Place | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PLACE) ?? "null") as Place | null;
+    return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: within(p.x), y: within(p.y) } : null;
+  } catch { return null; }
+}
+
+/** The face on every family screen: tap for the chat, hold for the emergency alert, drag to move it. */
 export function ChatFace() {
   const t = useTranslations("chat");
   const pathname = usePathname();
@@ -116,6 +127,28 @@ export function ChatFace() {
       .catch(() => undefined); // offline: no dot
   }, [pathname, open]);
 
+  const holder = useRef<HTMLDivElement>(null);
+  const [place, setPlace] = useState<Place | null>(savedPlace); // only ever rendered in the browser
+  useEffect(() => {
+    if (place) try { localStorage.setItem(PLACE, JSON.stringify(place)); } catch { /* private window */ }
+  }, [place]);
+
+  const drag = useCallback((dx: number, dy: number) => {
+    const box = holder.current?.getBoundingClientRect();
+    if (!box) return;
+    const w = Math.max(1, document.documentElement.clientWidth - 100), h = Math.max(1, window.innerHeight - 112);
+    setPlace((p) => {
+      const from = p ?? { x: (box.left - 8) / w, y: (box.top - 8) / h };
+      return { x: within(from.x + dx / w), y: within(from.y + dy / h) };
+    });
+  }, []);
+
+  // the panel opens on the side of the screen with room: above a low face, below a high one
+  const faceTop = place ? `(8px + ${place.y} * (100dvh - 112px))` : "";
+  const panelStyle = !place ? undefined : place.y > 0.5
+    ? { top: "auto", bottom: `calc(100dvh - ${faceTop} + 8px)`, height: `max(360px, min(560px, calc(${faceTop} - 88px)))` }
+    : { top: `calc(${faceTop} + 104px)`, bottom: "auto", height: `max(360px, min(560px, calc(100dvh - ${faceTop} - 112px)))` };
+
   function tap() {
     if (pathname === "/ask") { document.getElementById("chat-input")?.focus(); return; } // the chat is already the page
     setUnread(false);
@@ -125,12 +158,14 @@ export function ChatFace() {
   return (
     <>
       {open && pathname !== "/ask" && (
-        <div role="dialog" aria-label={t("title")} className="no-print fixed inset-x-2 bottom-[180px] top-20 z-[45] sm:inset-x-auto sm:end-4 sm:top-auto sm:h-[min(560px,calc(100dvh-200px))] sm:w-[400px]">
+        <div role="dialog" aria-label={t("title")} style={panelStyle}
+          className={`no-print fixed inset-x-2 bottom-[180px] top-20 z-[45] sm:w-[400px] ${place ? (place.x > 0.5 ? "sm:left-auto sm:right-4" : "sm:left-4 sm:right-auto") : "sm:inset-x-auto sm:end-4 sm:top-auto sm:h-[min(560px,calc(100dvh-200px))]"}`}>
           <ChatPanel onClose={close} />
         </div>
       )}
-      <div className="no-print fixed bottom-[76px] end-4 z-50">
-        <EmergencyButton size={64} onTap={tap} label={t("open")} />
+      <div ref={holder} className={`no-print fixed z-50 grid w-[84px] justify-items-center ${place ? "" : "bottom-[76px] end-2"}`}
+        style={place ? { left: `calc(8px + ${place.x} * (100% - 100px))`, top: `calc(8px + ${place.y} * (100% - 112px))` } : undefined}>
+        <EmergencyButton size={64} onTap={tap} onDrag={drag} label={t("open")} />
         {unread && <span role="status" className="pointer-events-none absolute end-1 top-0 size-4 rounded-full border-2 border-paper bg-turmeric"><span className="sr-only">{t("unread")}</span></span>}
       </div>
     </>
