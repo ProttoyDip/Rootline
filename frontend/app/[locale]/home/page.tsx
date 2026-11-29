@@ -4,7 +4,6 @@ import { BookOpen, Calendar, Clock, FileText, MapPin, Route } from "lucide-react
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { AppShell, useMe } from "@/components/AppShell";
-import { EmergencyButton } from "@/components/EmergencyButton";
 import { RootLine, WhoLine } from "@/components/RootLine";
 import { EmptyState, Loading, Pill, RuleSource, Section } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -136,10 +135,6 @@ function Home() {
       </Section>
 
       <p className="flex items-center gap-2 text-sm text-ink-soft"><BookOpen className="icon-sm" aria-hidden="true" />{tc("notLawFirm")}</p>
-
-      <div className="no-print fixed bottom-[76px] end-4 z-50">
-        <EmergencyButton />
-      </div>
     </div>
   );
 }

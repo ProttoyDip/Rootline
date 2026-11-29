@@ -20,6 +20,7 @@ DOMAINS: dict[str, list[str]] = {
     "policy": ["uscis.gov", "justice.gov", "ice.gov", "federalregister.gov"],
     "pay": ["dol.ny.gov", "dol.gov"],
     "credential": ["op.nysed.gov", "ncees.org"],
+    "help": ["uscis.gov", "justice.gov", "ice.gov", "dol.gov", "usa.gov"],
 }
 
 

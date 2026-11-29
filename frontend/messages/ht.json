@@ -491,7 +491,8 @@
       "days_to_deadline": "{value} jou",
       "detention": "Arete",
       "missing_evidence": "Manke prèv",
-      "language": "Lang: {value}"
+      "language": "Lang: {value}",
+      "question": "Te poze yon kesyon"
     },
     "policy": "Rada politik",
     "policyIntro": "Nou gade sit ofisyèl yo pou chanjman. Okenn règ pa chanje jiskaske yon avoka apwouve l.",
@@ -501,7 +502,10 @@
     "affects": "{count, plural, =0 {Okenn dosye pa afekte} one {# dosye afekte} other {# dosye afekte}}",
     "noChanges": "Poko jwenn chanjman.",
     "preflight": "Verifikasyon",
-    "translations": "Tradiksyon"
+    "translations": "Tradiksyon",
+    "messages": "Mesaj fanmi an",
+    "replyLabel": "Reponn fanmi an",
+    "replySend": "Voye repons"
   },
   "employer": {
     "title": "Rada pèmi",
@@ -697,5 +701,29 @@
     "privacy": "Vi prive",
     "share": "Pataje plan an",
     "menu": "Meni"
+  },
+  "chat": {
+    "open": "Chat. Kenbe pou Emergency",
+    "title": "Èd",
+    "intro": "Poze kesyon sou Rootline oswa papye imigrasyon. Kesyon sou pwòp dosye ou ale jwenn reprezantan ou. Pa ekri nimewo idantite.",
+    "input": "Mesaj ou",
+    "send": "Voye",
+    "toRep": "Voye bay reprezantan mwen",
+    "emergency": "Ijans",
+    "close": "Fèmen chat la",
+    "you": "Ou",
+    "bot": "Rootline",
+    "rep": "Reprezantan ou",
+    "routed": "Voye bay reprezantan ou. Yon moun ap reponn isit la.",
+    "unsure": "Mwen pa t ka reponn san risk, kidonk mwen voye li bay reprezantan ou.",
+    "no_rep": "Pa gen reprezantan ki konekte ak kont ou ankò, kidonk pèsonn pa resevwa li.",
+    "refused": "Mwen ka ede sèlman ak Rootline ak kesyon imigrasyon.",
+    "emergencyHelp": "Si yon moun an danje kounye a, kenbe bouton figi a pandan 1 segonn. Apre sa louvri kat dwa ou.",
+    "rights": "Louvri kat dwa mwen",
+    "sources": "Sous",
+    "offline": "Ou pa konekte. Chat la bezwen koneksyon. Kenbe figi a ap voye yon alèt kanmenm.",
+    "thinking": "M ap reflechi",
+    "unread": "Nouvo repons",
+    "empty": "Poko gen mesaj."
   }
 }

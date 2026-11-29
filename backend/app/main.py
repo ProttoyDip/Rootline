@@ -18,7 +18,7 @@ from sqlalchemy import select
 
 from app.config import settings
 from app.db import SessionLocal, init_db
-from app.features import documents, protect, questions, queue, thrive, vault
+from app.features import chat, documents, protect, questions, queue, thrive, vault
 
 log = logging.getLogger("rootline")
 
@@ -30,6 +30,7 @@ RATE_LIMITS = {  # path prefix -> (requests, seconds)
     "/policy-radar/scan": (5, 300),
     "/coach/session": (20, 60),
     "/questions": (10, 60),
+    "/chat": (20, 60),
     "/auth/login": (20, 60),
     "/auth/register": (5, 300),
     "/auth/forgot": (5, 300),
@@ -106,7 +107,7 @@ def create_app() -> FastAPI:
         fields = [".".join(str(p) for p in e["loc"][1:]) for e in exc.errors()]
         return JSONResponse({"code": "invalid", "message": "Some fields need fixing.", "fields": fields}, status_code=422)
 
-    for r in (vault.router, documents.router, protect.router, queue.router, questions.router, thrive.router):
+    for r in (vault.router, documents.router, protect.router, queue.router, questions.router, chat.router, thrive.router):
         app.include_router(r)
     return app
 

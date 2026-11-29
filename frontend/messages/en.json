@@ -491,7 +491,8 @@
       "days_to_deadline": "{value} days",
       "detention": "Detained",
       "missing_evidence": "Missing evidence",
-      "language": "Language: {value}"
+      "language": "Language: {value}",
+      "question": "Question asked"
     },
     "policy": "Policy radar",
     "policyIntro": "We scan official sites for changes. No rule changes until an attorney approves it.",
@@ -501,7 +502,10 @@
     "affects": "{count, plural, =0 {No cases affected} one {# case affected} other {# cases affected}}",
     "noChanges": "No changes found yet.",
     "preflight": "Pre-flight",
-    "translations": "Translations"
+    "translations": "Translations",
+    "messages": "Messages from the family",
+    "replyLabel": "Reply to the family",
+    "replySend": "Send reply"
   },
   "employer": {
     "title": "Permit radar",
@@ -697,5 +701,29 @@
     "privacy": "Privacy",
     "share": "Share plan",
     "menu": "Menu"
+  },
+  "chat": {
+    "open": "Chat. Hold for Emergency",
+    "title": "Help",
+    "intro": "Ask about Rootline or immigration paperwork. Questions about your own case go to your representative. Don't type ID numbers.",
+    "input": "Your message",
+    "send": "Send",
+    "toRep": "Send to my representative",
+    "emergency": "Emergency",
+    "close": "Close chat",
+    "you": "You",
+    "bot": "Rootline",
+    "rep": "Your representative",
+    "routed": "Sent to your representative. A person will reply here.",
+    "unsure": "I couldn't answer that safely, so I sent it to your representative.",
+    "no_rep": "No representative is linked to your account yet, so nobody has received this.",
+    "refused": "I can only help with Rootline and immigration questions.",
+    "emergencyHelp": "If someone is in danger now, hold the face button for 1 second. Then open your rights card.",
+    "rights": "Open my rights card",
+    "sources": "Sources",
+    "offline": "You're offline. Chat needs a connection. Holding the face still sends an alert.",
+    "thinking": "Thinking",
+    "unread": "New reply",
+    "empty": "No messages yet."
   }
 }

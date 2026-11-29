@@ -48,7 +48,7 @@ export function HelperMark({ state, size = 56 }: { state: EntityState; size?: nu
   }, [state, still, size]);
 
   return (
-    <span ref={ref} aria-hidden className={`relative inline-block shrink-0 rounded-full bg-neel ${state === "emergency" ? "still" : ""}`} style={{ width: size, height: size }}>
+    <span ref={ref} aria-hidden className={`helper-face relative inline-block shrink-0 rounded-full bg-neel ${state === "emergency" ? "still" : ""}`} style={{ width: size, height: size }}>
       <span className="helper-eyes absolute inset-0">
         <span className="helper-eye" style={{ left: "31%" }} />
         <span className="helper-eye" style={{ left: "56%" }} />

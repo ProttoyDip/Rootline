@@ -159,6 +159,7 @@ All variables: [CONFIGURATION.md](CONFIGURATION.md). Models in use: [docs/MODELS
 ## Live vs simulated
 
 - **Live:** NVIDIA vision and text models, NemoGuard, Tavily search, every rule, encryption, the audit log.
+- **Help chat:** tap the face button. Personal questions go to your representative; app questions and general immigration questions are answered from the app guide or official sites, with sources; anything else is refused. Holding the button for 1 second sends the emergency alert.
 - **Simulated:** SMS, WhatsApp and voice delivery (written to an outbox you can inspect); remittance provider prices (labelled examples).
 - **Not automated, by design:** the detainee locator (you check it; Rootline logs it) and anything sent to an agency or employer.
 

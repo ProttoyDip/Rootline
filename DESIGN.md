@@ -124,7 +124,7 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | From photo to lawyer | `components/landing/HowStory.tsx` |
 | Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |
 | Crowd band and rolling doors | `components/landing/CrowdBand.tsx`, `RollDoors.tsx` |
-| Ask companion | `components/HelperMark.tsx`, `components/world/World.tsx` |
+| Help chat and face button (tap: chat; hold 1 s: emergency, turns red) | `components/chat/`, `components/HelperMark.tsx`, `components/EmergencyButton.tsx` |
 | Root line growth (the one celebration) | `components/RootLine.tsx` |
 
 Owner decision (2026-11-29): the breeze stays behind the landing sections. In the dark theme its colours sit close to the paper, so it reads as a glow rather than patches.

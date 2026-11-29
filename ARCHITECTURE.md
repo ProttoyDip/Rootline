@@ -165,6 +165,7 @@ Every result keeps its URL and the date it was fetched. Nothing un-cited reaches
 - `POST /translations`, `POST /translations/{id}/sign`
 - `GET /queue`, `POST /queue/{id}/decision`
 - `POST /emergency`, `GET /emergency/{id}/log`, `GET /locator-checks`
+- `GET /chat`, `POST /chat`, `POST /queue/{id}/reply` (help chat: fixed rules keep personal text inside; representatives reply)
 - `GET /benefits/{household_id}`, `GET /permit-radar`, `GET /matches`
 - `POST /coach/session`, `POST /coach/answer`
 - `GET /remittance/estimate`, `POST /pay-entries`, `GET /renter-packet`

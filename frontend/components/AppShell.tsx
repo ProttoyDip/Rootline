@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useState, useSyncExt
 import { ThemeToggle } from "@/components/Chrome";
 import { MotionToggle } from "@/components/MotionToggle";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { ChatFace } from "@/components/chat/Chat";
 import { AppDock } from "@/components/nav/AppDock";
 import { LanguageMenu } from "@/components/nav/LanguageMenu";
 import { appPage, canOpen, homeFor, isStaff as staffRole } from "@/lib/access";
@@ -132,7 +133,7 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
           {t("offline")}
         </div>
       )}
-      <main id="main" className={`mx-auto px-4 pb-32 pt-6 ${width}`}>
+      <main id="main" className={`mx-auto px-4 pt-6 ${isImmigrant ? "pb-48" : "pb-32"} ${width}`}>
         {/* page-in is opacity only, so fixed bars inside a page stay put */}
         <div key={pathname} className={still ? undefined : "app-enter"}>
           {blocked ? (
@@ -145,6 +146,8 @@ export function AppShell({ children, publicPage = false }: { children: ReactNode
         </div>
       </main>
       {isImmigrant && !blocked && <AppDock />}
+      {/* /emergency has its own large button */}
+      {isImmigrant && !blocked && pathname !== "/emergency" && <ChatFace />}
       </div>
     </MeContext.Provider>
   );

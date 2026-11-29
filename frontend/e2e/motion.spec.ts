@@ -173,7 +173,7 @@ test("the toolbar: 208 by 48 as the original, label follows keyboard focus, shor
   await login(page);
   await page.goto("/en/ask");
   const dock = page.getByRole("navigation", { name: "Main" });
-  await expect(dock.getByRole("button")).toHaveCount(6);
+  await expect(dock.getByRole("button")).toHaveCount(5);
   await dock.getByRole("button", { name: "Privacy" }).focus();
   await expect.poll(() => dock.locator("[aria-hidden] > div.flex").first().evaluate((el) => Number(getComputedStyle(el).opacity))).toBeGreaterThan(0.9);
   await page.locator("textarea").first().click();

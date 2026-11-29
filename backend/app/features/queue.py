@@ -17,7 +17,8 @@ from app.clock import as_utc, clock
 from app.db import get_db
 from app.engines.route.summary import Fact, compose
 from app.features.common import bad_request, refresh_review, unavailable
-from app.models import Case, Deadline, Document, ReviewItem, RuleChange, RuleOverride, User
+from app.features.chat import message_dict
+from app.models import Case, ChatMessage, Deadline, Document, ReviewItem, RuleChange, RuleOverride, User
 from app.search.tavily import search
 
 router = APIRouter()
@@ -82,7 +83,32 @@ def queue_item(item_id: str, db: Session = Depends(get_db), user: User = Depends
         raise not_found("case")
     case = case_for(db, user, it.case_id, reason="case review")
     summary = compose(case_facts(db, case))
-    return {**item_dict(db, it), "summary": summary["sentences"], "dropped": summary["dropped"], "summary_mode": summary["mode"]}
+    # only what was sent to the legal team, never the family's chat with the bot
+    thread = db.scalars(select(ChatMessage).where(ChatMessage.household_id == case.household_id,
+                                                  ChatMessage.to_rep == True).order_by(ChatMessage.seq))  # noqa: E712
+    return {**item_dict(db, it), "summary": summary["sentences"], "dropped": summary["dropped"], "summary_mode": summary["mode"],
+            "chat": [message_dict(m) for m in thread]}
+
+
+class ReplyIn(BaseModel):
+    text: str = Field(min_length=1, max_length=2000)
+
+
+@router.post("/queue/{item_id}/reply", status_code=201)
+def reply(item_id: str, body: ReplyIn, db: Session = Depends(get_db),
+          user: User = Depends(require("accredited_rep", "attorney"))) -> dict[str, Any]:
+    it = db.get(ReviewItem, item_id)
+    if not it:
+        raise not_found("case")
+    case = case_for(db, user, it.case_id, reason="case reply")
+    message = ChatMessage(household_id=case.household_id, sender="rep", author_id=user.id, kind="message",
+                          text=body.text.strip(), to_rep=True)
+    db.add(message)
+    if it.kind == "question":
+        it.status, it.decided_by, it.decided_at = "answered", user.id, clock.now()
+    db.commit()
+    audit(db, user, "reply", f"review_item:{it.id}", "replied to the family")
+    return message_dict(message)
 
 
 class DecisionIn(BaseModel):

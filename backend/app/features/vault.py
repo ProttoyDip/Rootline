@@ -19,6 +19,7 @@ from app.db import get_db
 from app.engines.remind import notifier
 from app.features.common import bad_request
 from app.models import (
+    ChatMessage,
     AuditLog,
     CoachSession,
     Credential,
@@ -257,7 +258,7 @@ def _export(db: Session, hid: str) -> dict[str, Any]:
     return {"exported_at": clock.now().isoformat(), "household": {"name": hh.name, "state": hh.state} if hh else None,
             "people": rows(Person), "documents": rows(Document), "deadlines": rows(Deadline), "plan": rows(PlanItem),
             "pay": rows(PayEntry), "translations": rows(Translation), "evidence": rows(EvidenceEntry),
-            "emergencies": rows(EmergencyEvent), "locator_checks": rows(LocatorCheck), "files": files}
+            "emergencies": rows(EmergencyEvent), "locator_checks": rows(LocatorCheck), "chat": rows(ChatMessage), "files": files}
 
 
 _export_offered: set[str] = set()
@@ -289,7 +290,7 @@ def delete_me(body: DeleteIn, response: Response, db: Session = Depends(get_db),
     # children before parents: nothing cascades in the database
     db.execute(delete(Reminder).where(Reminder.deadline_id.in_(select(Deadline.id).where(Deadline.household_id == hid))))
     for model in (Deadline, Document, Share, PlanItem, PayEntry, Translation, EvidenceEntry, ScreenerResult, EmergencyEvent,
-                  LocatorCheck, OutboxMessage, Credential, CoachSession, Absence, Employment, Person):
+                  LocatorCheck, OutboxMessage, Credential, CoachSession, Absence, Employment, ChatMessage, Person):
         db.execute(delete(model).where(model.household_id == hid))
     db.execute(delete(ReviewItem).where(ReviewItem.case_id.in_(case_ids)))
     db.execute(delete(CaseAssignment).where(CaseAssignment.case_id.in_(case_ids) | CaseAssignment.user_id.in_(members)))

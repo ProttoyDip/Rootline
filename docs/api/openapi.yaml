@@ -755,6 +755,50 @@ paths:
       responses:
         "201": { description: "Logged" }
 
+  /chat:
+    get:
+      tags: [queue]
+      x-roles: [immigrant]
+      summary: The family's help-chat history, oldest first, with representative replies.
+      responses:
+        "200": { description: "Messages" }
+    post:
+      tags: [queue]
+      x-roles: [immigrant]
+      summary: Send a chat message. Sensitive ones go to a representative; app and general questions may be answered with sources; anything else is refused.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 2000 }
+                locale: { type: string }
+                to_rep: { type: boolean }
+      responses:
+        "201": { description: "The message and the reply" }
+
+  /queue/{item_id}/reply:
+    post:
+      tags: [queue]
+      x-roles: [accredited_rep, attorney]
+      summary: Reply to the family. Recorded in the audit trail.
+      parameters:
+        - { name: item_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 2000 }
+      responses:
+        "201": { description: "The reply" }
+
   /questions:
     post:
       tags: [queue]

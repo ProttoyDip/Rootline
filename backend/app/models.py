@@ -370,6 +370,21 @@ class CoachSession(Base):
     outcome: Mapped[str | None] = mapped_column(String(10), nullable=True)
 
 
+class ChatMessage(Base):
+    """The help chat. `seq` keeps the order: SQL Server returns rows in none unless asked."""
+
+    __tablename__ = "chat_message"
+    seq: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    sender: Mapped[str] = mapped_column(String(10))  # family | bot | rep
+    author_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    kind: Mapped[str] = mapped_column(String(12))  # message | answer | routed | unsure | no_rep | refused | emergency
+    text: Mapped[str] = mapped_column(Text)
+    sources: Mapped[list[dict[str, str]]] = mapped_column(JSON, default=list)
+    to_rep: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class Employment(Base):
     __tablename__ = "employment"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)

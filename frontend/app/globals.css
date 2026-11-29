@@ -457,6 +457,11 @@ html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900m
 /* the toolbar keeps its own keyboard ring, not the site-wide one */
 .toolbar-button:focus-visible { outline: 2px solid rgb(255 255 255 / 0.6); outline-offset: 2px; border-radius: 999px; }
 
+/* ---------- the face that is also the emergency button: navy, turning bright red while held ---------- */
+.face-sos .helper-face { background: #1d4e6b; box-shadow: var(--shadow-lift); transition: background-color 600ms linear; }
+.face-sos .helper-eye { background: #ffffff; }
+.face-sos[data-holding] .helper-face { background: var(--red-fill); }
+
 /* ---------- signed-in screens: a living light, cards that answer, sections that arrive ---------- */
 /* its own stacking context, or body's background paints over the light */
 .app-screen { position: relative; isolation: isolate; }

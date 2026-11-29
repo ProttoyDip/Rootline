@@ -1,21 +1,22 @@
 "use client";
 
-import { AlertTriangle, BookOpen, CalendarClock, Check, EyeOff, FileCheck, FileText, FileX, Languages, Lock, Pencil, X } from "lucide-react";
+import { AlertTriangle, BookOpen, CalendarClock, Check, EyeOff, FileCheck, FileText, FileX, Languages, Lock, Pencil, X, MessageCircle } from "lucide-react";
 import { m } from "motion/react";
 import { SPRING } from "@/components/Motion";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppShell, useMe } from "@/components/AppShell";
 import { EmptyState, ErrorNote, Loading, Pill } from "@/components/ui";
+import { RepThread, type ChatMessage } from "@/components/chat/RepThread";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError, type Citation } from "@/lib/api";
 
-type Factor = { name: "days_to_deadline" | "detention" | "missing_evidence" | "language"; value: string; points: number };
+type Factor = { name: "days_to_deadline" | "detention" | "missing_evidence" | "language" | "question"; value: string; points: number };
 type Item = { id: string; case_id: string; client_label: string; case_kind: string; language: string; detained: boolean; score: number; factors: Factor[]; status: string; decided_at: string | null; note: string | null };
-type Detail = Item & { summary: { text: string; citations: Citation[] }[]; dropped: number; summary_mode: string };
+type Detail = Item & { summary: { text: string; citations: Citation[] }[]; dropped: number; summary_mode: string; chat: ChatMessage[] };
 
-const FACTOR_ICON = { days_to_deadline: CalendarClock, detention: Lock, missing_evidence: FileX, language: Languages } as const;
-const FACTOR_TONE = { days_to_deadline: "caution", detention: "danger", missing_evidence: "caution", language: "neutral" } as const;
+const FACTOR_ICON = { days_to_deadline: CalendarClock, detention: Lock, missing_evidence: FileX, language: Languages, question: MessageCircle } as const;
+const FACTOR_TONE = { days_to_deadline: "caution", detention: "danger", missing_evidence: "caution", language: "neutral", question: "caution" } as const;
 
 export default function QueuePage() {
   return <AppShell><Queue /></AppShell>;
@@ -138,6 +139,10 @@ function Queue() {
               </ul>
               <p className="flex items-start gap-2 text-sm text-ink-soft"><EyeOff className="icon-sm mt-0.5" aria-hidden="true" />{t("dropped", { count: detail.dropped })}</p>
             </div>
+            {detail.chat.length > 0 && (
+              <RepThread key={detail.id} itemId={detail.id} messages={detail.chat} canReply={Boolean(canDecide)}
+                onSent={(m) => setDetail((d) => (d ? { ...d, chat: [...d.chat, m] } : d))} />
+            )}
             <Link className="btn btn-quiet w-fit" href={`/preflight?case=${detail.case_id}`}><FileCheck className="icon" aria-hidden="true" />{t("preflight")}</Link>
             {canDecide ? (
               <div className="grid gap-3">

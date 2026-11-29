@@ -1,6 +1,6 @@
 "use client";
 
-import { Command, Eye, Inbox, LogOut, Menu, MessageCircle, ToggleLeft, ToggleRight } from "lucide-react";
+import { Command, Eye, Inbox, LogOut, Menu, ToggleLeft, ToggleRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { TooltipToolbar, type ToolbarItem } from "@/components/nav/TooltipToolbar";
@@ -26,13 +26,12 @@ export function AppDock() {
       .catch(() => undefined); // offline: no badge
   }, [pathname]);
 
-  // C or A opens Ask, Ctrl/⌘ K the menu; never while someone is typing
+  // Ctrl/⌘ K opens the menu; never while someone is typing (chat is the face button)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (typing(e.target) || e.altKey || e.repeat) return;
       const key = e.key.toLowerCase();
       if ((e.metaKey || e.ctrlKey) && key === "k") { e.preventDefault(); router.push("/more"); }
-      else if (!e.metaKey && !e.ctrlKey && !e.shiftKey && (key === "a" || key === "c")) router.push("/ask");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -40,7 +39,6 @@ export function AppDock() {
 
   const Toggle = paused ? ToggleRight : ToggleLeft;
   const items: ToolbarItem[] = [
-    { icon: <MessageCircle className={icon} />, label: t("ask"), labelHasKeyword: ["A"], onClick: () => router.push("/ask") },
     { icon: <Inbox className={icon} />, label: due ? t("remindersDue") : t("reminders"), hasBadge: due, onClick: () => router.push("/home") },
     { icon: <Toggle className={icon} />, label: reducedByOs ? t("motionOff") : paused ? t("play") : t("pause"), pressed: paused, onClick: () => { if (!reducedByOs) setPaused(!paused); } },
     { icon: <Eye className={icon} strokeDasharray="3.5" />, label: t("privacy"), onClick: () => router.push("/privacy") },

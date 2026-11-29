@@ -491,7 +491,8 @@
       "days_to_deadline": "{value} días",
       "detention": "Detenido",
       "missing_evidence": "Faltan pruebas",
-      "language": "Idioma: {value}"
+      "language": "Idioma: {value}",
+      "question": "Hizo una pregunta"
     },
     "policy": "Radar de políticas",
     "policyIntro": "Revisamos sitios oficiales en busca de cambios. Ninguna regla cambia hasta que un abogado lo apruebe.",
@@ -501,7 +502,10 @@
     "affects": "{count, plural, =0 {Ningún caso afectado} one {# caso afectado} other {# casos afectados}}",
     "noChanges": "Aún no se encontraron cambios.",
     "preflight": "Revisión previa",
-    "translations": "Traducciones"
+    "translations": "Traducciones",
+    "messages": "Mensajes de la familia",
+    "replyLabel": "Responder a la familia",
+    "replySend": "Enviar respuesta"
   },
   "employer": {
     "title": "Radar de permisos",
@@ -697,5 +701,29 @@
     "privacy": "Privacidad",
     "share": "Compartir plan",
     "menu": "Menú"
+  },
+  "chat": {
+    "open": "Chat. Mantenga para Emergencia",
+    "title": "Ayuda",
+    "intro": "Pregunte sobre Rootline o trámites de inmigración. Las preguntas sobre su propio caso van a su representante. No escriba números de identificación.",
+    "input": "Su mensaje",
+    "send": "Enviar",
+    "toRep": "Enviar a mi representante",
+    "emergency": "Emergencia",
+    "close": "Cerrar chat",
+    "you": "Usted",
+    "bot": "Rootline",
+    "rep": "Su representante",
+    "routed": "Enviado a su representante. Una persona responderá aquí.",
+    "unsure": "No pude responder con seguridad, así que lo envié a su representante.",
+    "no_rep": "Aún no hay un representante vinculado a su cuenta, así que nadie lo ha recibido.",
+    "refused": "Solo puedo ayudar con Rootline y preguntas de inmigración.",
+    "emergencyHelp": "Si alguien está en peligro ahora, mantenga el botón de la cara 1 segundo. Luego abra su tarjeta de derechos.",
+    "rights": "Abrir mi tarjeta de derechos",
+    "sources": "Fuentes",
+    "offline": "No tiene conexión. El chat la necesita. Mantener la cara aún envía una alerta.",
+    "thinking": "Pensando",
+    "unread": "Respuesta nueva",
+    "empty": "Aún no hay mensajes."
   }
 }

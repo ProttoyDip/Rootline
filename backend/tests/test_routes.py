@@ -52,7 +52,7 @@ ID_CASES = [(p, m, op["x-roles"][0]) for p, m, op in OPS if "{" in p and "x-role
 
 @pytest.mark.parametrize("path,method,role", ID_CASES, ids=[f"{m} {p}" for p, m, _ in ID_CASES])
 def test_missing_record_is_404(path: str, method: str, role: str, login) -> None:  # type: ignore[no-untyped-def]
-    bodies = {"/queue/{item_id}/decision": {"decision": "approve"}, "/deadlines/{deadline_id}/confirm": {},
+    bodies = {"/queue/{item_id}/decision": {"decision": "approve"}, "/queue/{item_id}/reply": {"text": "x"}, "/deadlines/{deadline_id}/confirm": {},
               "/documents/{document_id}/fields/{field}": {"value": "x"}, "/family-plan/items/{item_id}": {"done": True},
               "/preflight/{case_id}": {"form": "I-765"}, "/translations/{translation_id}/sign":
               {"translator_name": "Test", "attestation": True}}
