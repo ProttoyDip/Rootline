@@ -184,3 +184,37 @@ test("the toolbar: 208 by 48 as the original, label follows keyboard focus, shor
   await expect(page).toHaveURL(/\/en\/more$/);
   await expect(page.getByRole("link", { name: "Scan notice" })).toBeVisible();
 });
+
+test("signed-in screens are alive, and Pause motion stills them", async ({ page }) => {
+  await login(page);
+  await page.goto("/en/documents");
+  const blob = page.locator(".app-aurora span").first();
+  const moving = () => blob.evaluate((el) => el.getAnimations().length);
+  await expect.poll(moving).toBeGreaterThan(0);
+  // running is not enough: it has to be seen, so hiding it must change the pixels
+  const corner = () => page.screenshot({ clip: { x: 0, y: 120, width: 200, height: 200 }, animations: "disabled" });
+  const shown = await corner();
+  await page.locator(".app-aurora").evaluate((el) => (el.style.display = "none"));
+  expect((await corner()).equals(shown)).toBe(false);
+  await page.locator(".app-aurora").evaluate((el) => (el.style.display = ""));
+  await page.getByRole("button", { name: "Pause motion" }).click();
+  await expect.poll(moving).toBe(0);
+  await page.getByRole("button", { name: "Play motion" }).click();
+  await page.goto("/en/emergency");
+  await expect(page.locator(".app-aurora")).toHaveCount(0);
+});
+
+test("a phone gets the effects too: live light, sign-in art, the drifting background", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  await page.goto("/en");
+  await page.locator("[data-world]").first().scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-world=live]").first()).toBeAttached({ timeout: 10_000 });
+  await page.goto("/en/login");
+  await expect(page.locator("aside img")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await login(page);
+  await page.goto("/en/documents");
+  await expect.poll(() => page.locator(".app-aurora span").first().evaluate((el) => el.getAnimations().length)).toBeGreaterThan(0);
+  await ctx.close();
+});

@@ -112,13 +112,14 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Scroll reveal | `lib/reveal.ts`, `components/Reveal.tsx` |
 | Smooth wheel scroll (fine pointer only) | `components/SmoothScroll.tsx` |
 | Pause switch | `lib/motion-pref.ts`, `components/MotionToggle.tsx` |
-| Slow light (WebGL; phones keep a still gradient) | `components/world/`, `components/landing/Breeze.tsx` |
+| Slow light (WebGL, phones included at the owner's request) | `components/world/`, `components/landing/Breeze.tsx` |
 | Floating landing bar (native popover menu on phones) | `components/landing/LandingNav.tsx` |
 | Video hero (poster until a video is in `public/hero/`), word pull-up | `components/landing/VideoHero.tsx`, `HeroVideo.tsx`, `WordsPullUp.tsx` |
 | Notice moment and document lens | `components/landing/NoticeDemo.tsx` |
 | Headline depth | `components/landing/DriftLine.tsx`, `lib/usePointerDepth.ts` |
 | Count-up figures: once, fixed width (locale-aware) | `components/landing/CountUp.tsx` |
 | Scroll-to-expand media (follows normal scrolling) | `components/landing/ScrollExpand.tsx` |
+| Signed-in screens: drifting light, rising sections, card spotlight (never on crisis screens) | `app/globals.css`, `components/AppShell.tsx` |
 | Red-flag marquee | `components/landing/RedFlagMarquee.tsx` |
 | From photo to lawyer | `components/landing/HowStory.tsx` |
 | Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |

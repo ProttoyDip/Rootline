@@ -8,9 +8,6 @@ import { usePauseMotion, motionAllowed } from "@/lib/motion-pref";
 /** False on the server and during hydration: the canvas is never in the server HTML. */
 const useClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
 
-/** Phones keep the still CSS light: the shader cost them the landing page's speed budget (DESIGN.md). */
-const onPhone = () => window.matchMedia("(max-width: 767px)").matches;
-
 function subscribeTheme(cb: () => void) {
   const mo = new MutationObserver(cb);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
@@ -60,7 +57,6 @@ export function ClothWorld({ config, darkConfig, className = "" }: { config: Wor
     io.observe(canvas);
     const start = () => { void import("./engine").then((m) => { if (!dead) { create = m.createWorld; build(); } }); };
     // requestIdleCallback where it exists (not Safari): the h1 stays the LCP
-    if (onPhone()) return () => io.disconnect();
     const idle = typeof requestIdleCallback === "function" ? requestIdleCallback(start, { timeout: 2500 }) : Number(setTimeout(start, 1200));
     const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); w?.pointer(e.clientX - r.left, e.clientY - r.top); };
     document.addEventListener("visibilitychange", sync);
@@ -77,7 +73,7 @@ export function ClothWorld({ config, darkConfig, className = "" }: { config: Wor
     };
   }, [client, paused, active, gen]);
 
-  // The CSS fallback: the same colours as a still gradient. It is what paused, phone-capped and no-WebGL readers see.
+  // The CSS fallback: the same colours as a still gradient. It is what paused and no-WebGL readers see.
   return (
     <div aria-hidden data-world={on && !paused ? "live" : "still"} data-tone={dark ? "dark" : "light"} className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
       style={{ background: `radial-gradient(120% 90% at 20% 0%, ${active.colorB}, ${active.bgColor} 65%)` }}>

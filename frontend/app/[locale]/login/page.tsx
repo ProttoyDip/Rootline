@@ -1,15 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { AuthShell, GoogleButton, PasswordField } from "@/components/auth/AuthShell";
 import { ErrorNote } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
+import { appPage, canOpen, homeFor } from "@/lib/access";
 import { api, ApiError, type Me } from "@/lib/api";
+
+// the three doors on the landing page, so the sign-in screen can say which one was opened
+const AUDIENCE = { "/home": "families", "/pro": "legal", "/employer": "employers" } as const;
+const wanted = () => appPage(new URLSearchParams(window.location.search).get("next"));
 
 export default function LoginPage() {
   const t = useTranslations("login");
   const ta = useTranslations("account");
+  const tl = useTranslations("landing");
+  const next = useSyncExternalStore(() => () => {}, wanted, () => null);
+  const audience = next ? AUDIENCE[next as keyof typeof AUDIENCE] : undefined;
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -21,8 +29,8 @@ export default function LoginPage() {
     setError(null);
     try {
       const me = await api<Me>("/auth/login", { method: "POST", json: { email: f.get("email"), password: f.get("password") } });
-      const home = ["caseworker", "accredited_rep", "attorney"].includes(me.role) ? "/pro" : me.role === "recruiter" ? "/employer" : "/home";
-      router.replace(home, { locale: me.locale as never });
+      const target = wanted();
+      router.replace(target && canOpen(target, me.role) ? target : homeFor(me.role), { locale: me.locale as never });
     } catch (err) {
       setError(err instanceof ApiError && err.status !== 401 && err.status !== 0 ? err.message : t("bad"));
     } finally {
@@ -31,7 +39,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthShell title={ta("loginTitle")} intro={ta("loginIntro")} art="signin" quote={ta("quoteLogin")}>
+    <AuthShell title={ta("loginTitle")} intro={audience ? `${tl(audience)}. ${tl(`${audience}Desc`)}` : ta("loginIntro")} art="signin" quote={ta("quoteLogin")}>
       <form onSubmit={submit} className="grid gap-5" noValidate>
         <div>
           <label htmlFor="email" className="field-label">{t("email")}</label>

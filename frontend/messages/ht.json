@@ -41,7 +41,10 @@
     "themeDark": "fonse",
     "motionPause": "Kanpe mouvman",
     "motionPlay": "Jwe mouvman",
-    "demoTag": "Demonstrasyon: done envante"
+    "demoTag": "Demonstrasyon: done envante",
+    "wrongRole": "Paj sa a se pou yon lòt kalite kont.",
+    "myPage": "Ale sou paj mwen",
+    "switchAccount": "Konekte ak yon lòt kont"
   },
   "login": {
     "title": "Konekte nan Rootline",

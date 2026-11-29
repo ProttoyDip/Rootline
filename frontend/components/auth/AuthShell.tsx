@@ -98,7 +98,7 @@ export function AuthShell({ title, intro, art, quote, children }: { title: strin
           {children}
         </main>
       </div>
-      <aside className="hidden flex-col items-center justify-center gap-6 px-8 lg:flex">
+      <aside className="flex flex-col items-center justify-center gap-6 px-6 pb-12 lg:px-8 lg:pb-0">
         {/* eslint-disable-next-line @next/next/no-img-element -- decorative art, already sized */}
         <img src={`/auth/${art}.webp`} alt="" width={577} height={433} className="h-auto w-full max-w-[600px]" />
         <blockquote className="grid gap-2 text-center">

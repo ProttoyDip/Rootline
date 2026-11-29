@@ -29,14 +29,14 @@ function notice(daysOut: number): string {
 test("1. scan a notice and get 3 reminders", async ({ page }) => {
   await login(page, "amina", "en");
   await expect(page.getByText("Next up")).toBeVisible();
-  await page.screenshot({ path: `${SHOTS}/immigrant-home.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/immigrant-home.png`, fullPage: true });
   await page.goto("/en/scan");
   await page.locator("#file").setInputFiles({ name: "karim-notice.txt", mimeType: "text/plain", buffer: Buffer.from(notice(14)) });
   await page.getByRole("button", { name: "Read this document" }).click();
   await page.waitForURL(/\/documents\//);
   await expect(page.getByText("3 reminders set")).toBeVisible();
   await expect(page.getByText(/judge can order you removed|বিচারক/).first()).toBeVisible(); // reminders use the person's own language
-  await page.screenshot({ path: `${SHOTS}/scan-result.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/scan-result.png`, fullPage: true });
 });
 
 test("2. a scam message is likely a scam, with sources", async ({ page }) => {
@@ -46,7 +46,7 @@ test("2. a scam message is likely a scam, with sources", async ({ page }) => {
   await page.getByRole("button", { name: "Check this message" }).click();
   await expect(page.getByRole("heading", { name: "Likely a scam" })).toBeVisible();
   await expect(page.locator("a[href^='https://www.uscis.gov']").first()).toBeVisible();
-  await page.screenshot({ path: `${SHOTS}/scam-shield-verdict.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/scam-shield-verdict.png`, fullPage: true });
 });
 
 test("3. pre-flight catches the MD RAHMAN mismatch", async ({ page }) => {
@@ -56,7 +56,7 @@ test("3. pre-flight catches the MD RAHMAN mismatch", async ({ page }) => {
   await expect(page.getByText("MD RAHMAN")).toBeVisible();
   await expect(page.getByText("Md. Rahman")).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.screenshot({ path: `${SHOTS}/filing-preflight-diff.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/filing-preflight-diff.png`, fullPage: true });
 });
 
 test("4. the case tops the attorney queue and is approved with an audit row", async ({ page }) => {
@@ -67,7 +67,7 @@ test("4. the case tops the attorney queue and is approved with an audit row", as
   await expect(firstRow).toContainText("Amina Rahman");
   await expect(firstRow).toContainText("Missing evidence");
   await expect(page.getByText("Summary, every sentence cited")).toBeVisible({ timeout: 45_000 }); // live AI summary
-  await page.screenshot({ path: `${SHOTS}/attorney-queue.png` });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/attorney-queue.png` });
   await page.locator("table").focus();
   await page.keyboard.press("a");
   await expect(page.getByRole("status").filter({ hasText: "Amina Rahman: Approved" })).toBeVisible();
@@ -89,11 +89,13 @@ test("5. the emergency tap works offline and sends on reconnect", async ({ page,
   await page.waitForTimeout(1300);
   await page.mouse.up();
   await expect(page.getByRole("dialog")).toBeVisible(); // opens in place: no page load needed offline
+  // nothing floats over the alert, the toolbar included
+  expect(await page.getByRole("navigation", { name: "Main" }).evaluate((el) => { const r = el.firstElementChild!.getBoundingClientRect(); return !!document.elementFromPoint(r.x + r.width / 2, r.bottom - 20)?.closest("[role=dialog]"); })).toBe(true);
   await expect(page.getByText(/You're offline\. 1 alert is waiting/)).toBeVisible();
   await context.setOffline(false);
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
   await expect(page.getByText("Delivered").first()).toBeVisible({ timeout: 20_000 });
-  await page.screenshot({ path: `${SHOTS}/emergency-sent.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/emergency-sent.png`, fullPage: true });
 });
 
 test("Arabic renders right to left, and the rights card comes from the vetted file", async ({ page }) => {
@@ -101,7 +103,7 @@ test("Arabic renders right to left, and the rights card comes from the vetted fi
   await page.goto("/ar/encounter");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { name: "اعرف حقوقك" })).toBeVisible();
-  await page.screenshot({ path: `${SHOTS}/encounter-mode-arabic.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/encounter-mode-arabic.png`, fullPage: true });
   await page.goto("/ar/home");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
@@ -112,11 +114,11 @@ test("Employer sees only consenting employees; remittance shows the cash tax", a
   await page.waitForURL(/\/employer/);
   await expect(page.getByText("Rosa Delgado")).toBeVisible();
   await expect(page.getByText("Kwame Mensah")).toHaveCount(0);
-  await page.screenshot({ path: `${SHOTS}/employer-permit-radar.png` });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/employer-permit-radar.png` });
   await page.context().clearCookies();
   await page.setViewportSize({ width: 390, height: 844 });
   await login(page, "amina", "en");
   await page.goto("/en/remit");
   await expect(page.getByText("Cash tax (1%)")).toBeVisible();
-  await page.screenshot({ path: `${SHOTS}/remittance-saver.png`, fullPage: true });
+  await page.screenshot({ animations: "disabled", path: `${SHOTS}/remittance-saver.png`, fullPage: true });
 });

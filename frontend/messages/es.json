@@ -41,7 +41,10 @@
     "themeDark": "oscuro",
     "motionPause": "Pausar animaciones",
     "motionPlay": "Activar animaciones",
-    "demoTag": "Demostración: datos inventados"
+    "demoTag": "Demostración: datos inventados",
+    "wrongRole": "Esta página es para otro tipo de cuenta.",
+    "myPage": "Ir a mi página",
+    "switchAccount": "Entrar con otra cuenta"
   },
   "login": {
     "title": "Entrar a Rootline",

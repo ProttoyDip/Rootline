@@ -13,7 +13,8 @@ export const buttonStyles = { primary: "btn btn-primary", secondary: "btn btn-qu
 export function PageHeader({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return (
     <header className="mb-6 grid gap-2">
-      <h1 className="font-display text-[clamp(30px,4vw,40px)] leading-[1.1]">{title}</h1>
+      <h1 className="font-display text-[clamp(32px,4.4vw,44px)] leading-[1.08]">{title}</h1>
+      <span aria-hidden className="title-stitch" />
       {intro && <p className="max-w-[68ch] text-ink-soft">{intro}</p>}
       {children}
     </header>

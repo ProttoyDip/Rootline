@@ -52,10 +52,13 @@ function Home() {
 
   return (
     <div className="grid gap-6">
-      <p className="text-[1.375rem] font-bold">{t("hello", { name: me.name.split(" ")[0] })}</p>
+      <div className="grid gap-1">
+        <p className="font-display text-[clamp(32px,6vw,44px)] leading-[1.08]">{t("hello", { name: me.name.split(" ")[0] })}</p>
+        <span aria-hidden className="title-stitch" />
+      </div>
 
       {next ? (
-        <article aria-labelledby="next-title" className={`panel relative grid gap-3 p-4 ${days !== null && days <= 7 ? "border-s-[6px] border-s-turmeric" : ""}`}>
+        <article aria-labelledby="next-title" className={`panel next-card relative grid gap-3 p-5 sm:p-6 ${days !== null && days <= 7 ? "next-soon" : ""}`}>
           <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
             <Calendar className="icon-sm" aria-hidden="true" />
             {t("nextUp")}
@@ -134,7 +137,7 @@ function Home() {
 
       <p className="flex items-center gap-2 text-sm text-ink-soft"><BookOpen className="icon-sm" aria-hidden="true" />{tc("notLawFirm")}</p>
 
-      <div className="no-print fixed bottom-[76px] end-4 z-30">
+      <div className="no-print fixed bottom-[76px] end-4 z-50">
         <EmergencyButton />
       </div>
     </div>
