@@ -1,8 +1,10 @@
 """REMIND: scheduler + notifier.
 
-Channels: email (real when SMTP_USER and SMTP_PASSWORD are set), and a simulator for SMS, WhatsApp and voice.
-Every message is recorded in the outbox: "sent" only when it really left, else "simulated" or "failed". Every reminder says what happens if it's missed and asks for a plan.
-Sends are idempotent: a row moves scheduled -> sending -> sent in one transaction, and (deadline, offset) is unique.
+Channels: email (real when SMTP_USER and SMTP_PASSWORD are set), and a simulator for SMS, WhatsApp
+and voice. Every message is recorded in the outbox: "sent" only when it really left, else
+"simulated" or "failed". Every reminder says what happens if it's missed and asks for a plan.
+Sends are idempotent: a row moves scheduled -> sending -> sent in one transaction, and
+(deadline, offset) is unique.
 """
 from __future__ import annotations
 
