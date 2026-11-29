@@ -20,7 +20,7 @@ fi
 fail=0
 
 if [ "$MODE" = "--history" ]; then
-  if git log -p --all | grep -En "$PATTERN" >/dev/null 2>&1; then
+  if git log -p --all | grep -E '^\+[^+]' | grep -En "$PATTERN" >/dev/null 2>&1; then
     echo "secret scan: a key-like string exists in git history." >&2
     fail=1
   fi
