@@ -462,6 +462,23 @@ html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900m
 .face-sos .helper-eye { background: #ffffff; }
 .face-sos[data-holding] .helper-face { background: var(--red-fill); }
 
+/* ---------- the chat window: above or below the face on a phone, beside it on wider screens ---------- */
+.chat-pop { position: fixed; z-index: 45; left: 8px; right: 8px; top: 72px; bottom: 180px; }
+@media (max-width: 639px) {
+  .chat-pop[data-place="low"] { bottom: calc(100dvh - var(--face-top) + 8px); }
+  .chat-pop[data-place="high"] { top: calc(var(--face-top) + 104px); bottom: 8px; }
+}
+@media (min-width: 640px) {
+  .chat-pop { top: auto; bottom: 16px; height: min(600px, calc(100dvh - 88px)); width: min(400px, calc(100% - 120px)); left: auto; right: 108px; }
+  [dir="rtl"] .chat-pop:not([data-side]) { left: 108px; right: auto; }
+  .chat-pop[data-side="right"] { right: max(8px, min(calc(100% - var(--face-left) + 8px), calc(100% - 408px))); left: auto; }
+  .chat-pop[data-side="left"] { left: max(8px, min(calc(var(--face-left) + 92px), calc(100% - 408px))); right: auto; }
+}
+/* after .btn, or its larger padding wins and the two buttons stack */
+.btn.chat-btn { min-height: 44px; padding-inline: 12px; gap: 6px; font-size: 15px; }
+.chat-pop > .panel { box-shadow: var(--shadow-lift); text-wrap: pretty; }
+html.motion-ok .chat-pop > .panel { animation: rise-in 180ms var(--ease-out-quint) backwards; }
+
 /* ---------- signed-in screens: a living light, cards that answer, sections that arrive ---------- */
 /* its own stacking context, or body's background paints over the light */
 .app-screen { position: relative; isolation: isolate; }

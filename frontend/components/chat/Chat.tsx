@@ -2,7 +2,7 @@
 
 import { Send, Siren, UserRound, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import type { ChatMessage } from "@/components/chat/RepThread";
 import { EmergencyButton } from "@/components/EmergencyButton";
 import type { EntityState } from "@/components/world/entity";
@@ -58,17 +58,17 @@ export function ChatPanel({ onClose, onState }: { onClose?: () => void; onState?
   const said = (m: ChatMessage) => (m.sender !== "bot" || m.kind === "answer" ? m.text : t(m.kind === "emergency" ? "emergencyHelp" : (m.kind as "routed" | "unsure" | "no_rep" | "refused")));
 
   return (
-    <div className="panel flex h-full min-h-0 flex-col gap-3 p-3" onKeyDown={(e) => { if (e.key === "Escape") onClose?.(); }}>
+    <div className="panel flex h-full min-h-0 flex-col gap-2 overflow-y-auto p-3" onKeyDown={(e) => { if (e.key === "Escape") onClose?.(); }}>
       {onClose && (
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <h2 className="me-auto font-display text-xl">{t("title")}</h2>
           <Link href="/emergency" className="btn btn-quiet min-h-11 px-3 text-red"><Siren aria-hidden="true" className="icon-sm" />{t("emergency")}</Link>
           <button type="button" className="nav-pill" aria-label={t("close")} onClick={onClose}><X aria-hidden="true" size={18} /></button>
         </div>
       )}
-      {onClose && <p className="text-sm text-ink-soft">{t("intro")}</p>}
-      <div ref={log} role="log" aria-live="polite" aria-label={t("title")} tabIndex={0} className="grid min-h-24 flex-1 content-start gap-2 overflow-y-auto">
-        {messages?.length === 0 && <p className="text-sm text-ink-soft">{t("empty")}</p>}
+      <div ref={log} role="log" aria-live="polite" aria-label={t("title")} tabIndex={0} className="grid min-h-10 flex-1 basis-0 content-start gap-2 overflow-y-auto">
+        {onClose && <p className="text-sm text-ink-soft">{t("intro")}</p>}
+        {messages?.length === 0 && !busy && <p className="text-sm text-ink-soft">{t("empty")}</p>}
         {messages?.map((m) => (
           <div key={m.id} className={`grid max-w-[85%] gap-1 rounded-[16px] px-3 py-2 ${m.sender === "family" ? "justify-self-end bg-neel text-on-neel" : "justify-self-start bg-paper-sunk text-ink"}`}>
             <span className="text-xs font-semibold">{t(m.sender === "family" ? "you" : m.sender === "rep" ? "rep" : "bot")}</span>
@@ -84,14 +84,14 @@ export function ChatPanel({ onClose, onState }: { onClose?: () => void; onState?
         {busy && <p className="text-sm text-ink-soft">{t("thinking")}…</p>}
       </div>
       <ErrorNote error={error} />
-      <form className="grid gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); void send(false); }}>
+      <form className="grid shrink-0 gap-2" onSubmit={(e: FormEvent) => { e.preventDefault(); void send(false); }}>
         <label htmlFor="chat-input" className="sr-only">{t("input")}</label>
-        <textarea id="chat-input" ref={input} className="input min-h-20" maxLength={2000} placeholder={t("input")} value={text}
+        <textarea id="chat-input" ref={input} className="input min-h-16 resize-none" rows={2} maxLength={2000} placeholder={t("input")} value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(false); } }} />
-        <div className="flex flex-wrap gap-2">
-          <button className="btn btn-primary min-h-11" disabled={busy || !text.trim()}><Send aria-hidden="true" className="icon-sm mirror" />{t("send")}</button>
-          <button type="button" className="btn btn-quiet min-h-11" disabled={busy || !text.trim()} onClick={() => void send(true)}><UserRound aria-hidden="true" className="icon-sm" />{t("toRep")}</button>
+        <div className="flex flex-wrap gap-1.5">
+          <button className="btn btn-primary chat-btn" disabled={busy || !text.trim()}><Send aria-hidden="true" className="icon-sm mirror" />{t("send")}</button>
+          <button type="button" className="btn btn-quiet chat-btn" disabled={busy || !text.trim()} onClick={() => void send(true)}><UserRound aria-hidden="true" className="icon-sm" />{t("toRep")}</button>
         </div>
       </form>
     </div>
@@ -143,11 +143,10 @@ export function ChatFace() {
     });
   }, []);
 
-  // the panel opens on the side of the screen with room: above a low face, below a high one
-  const faceTop = place ? `(8px + ${place.y} * (100dvh - 112px))` : "";
-  const panelStyle = !place ? undefined : place.y > 0.5
-    ? { top: "auto", bottom: `calc(100dvh - ${faceTop} + 8px)`, height: `max(360px, min(560px, calc(${faceTop} - 88px)))` }
-    : { top: `calc(${faceTop} + 104px)`, bottom: "auto", height: `max(360px, min(560px, calc(100dvh - ${faceTop} - 112px)))` };
+  // where the face is, for the stylesheet to place the window beside it (wide) or above and below it (phone)
+  const panelVars = place
+    ? ({ "--face-top": `calc(8px + ${place.y} * (100dvh - 112px))`, "--face-left": `calc(8px + ${place.x} * (100% - 100px))` } as CSSProperties)
+    : undefined;
 
   function tap() {
     if (pathname === "/ask") { document.getElementById("chat-input")?.focus(); return; } // the chat is already the page
@@ -158,8 +157,8 @@ export function ChatFace() {
   return (
     <>
       {open && pathname !== "/ask" && (
-        <div role="dialog" aria-label={t("title")} style={panelStyle}
-          className={`no-print fixed inset-x-2 bottom-[180px] top-20 z-[45] sm:w-[400px] ${place ? (place.x > 0.5 ? "sm:left-auto sm:right-4" : "sm:left-4 sm:right-auto") : "sm:inset-x-auto sm:end-4 sm:top-auto sm:h-[min(560px,calc(100dvh-200px))]"}`}>
+        <div role="dialog" aria-label={t("title")} style={panelVars} className="chat-pop no-print"
+          data-side={place ? (place.x > 0.5 ? "right" : "left") : undefined} data-place={place ? (place.y > 0.5 ? "low" : "high") : undefined}>
           <ChatPanel onClose={close} />
         </div>
       )}

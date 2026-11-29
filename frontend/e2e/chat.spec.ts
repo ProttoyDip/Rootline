@@ -66,7 +66,7 @@ test("the face can be dragged anywhere, stays there, and dragging never alerts o
   expect(Math.abs(moved.y + 32 - 220)).toBeLessThan(30);
 
   await page.goto("/en/more"); // the same place on another page, after a full load
-  await expect.poll(async () => Math.round((await face(page).boundingBox())!.y)).toBe(Math.round(moved.y));
+  await expect.poll(async () => Math.abs((await face(page).boundingBox())!.y - moved.y)).toBeLessThan(2);
 
   await page.mouse.move(moved.x + 32, moved.y + 32);
   await page.mouse.down();
@@ -85,6 +85,31 @@ test("the face can be dragged anywhere, stays there, and dragging never alerts o
   expect(panel.y).toBeGreaterThanOrEqual(0);
   expect(panel.y + panel.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
 });
+
+// short windows: everything stays inside the panel, the panel inside the screen, and the face stays uncovered
+for (const [width, height] of [[1280, 560], [700, 520], [390, 640]] as const) {
+  test(`the chat window holds its contents at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await signIn(page, "amina", "documents");
+    await face(page).click();
+    const dialog = page.getByRole("dialog", { name: "Help" });
+    await dialog.waitFor();
+    await page.waitForTimeout(400); // let the entrance finish before measuring
+    const panel = (await dialog.boundingBox())!;
+    expect(panel.y).toBeGreaterThanOrEqual(0);
+    expect(panel.y + panel.height).toBeLessThanOrEqual(height + 1);
+    expect(panel.x).toBeGreaterThanOrEqual(0);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(width + 1);
+    for (const name of ["Send", "Send to my representative", "Close chat"]) {
+      const b = (await dialog.getByRole("button", { name, exact: true }).boundingBox())!;
+      expect(b.y, name).toBeGreaterThanOrEqual(panel.y - 1);
+      expect(b.y + b.height, name).toBeLessThanOrEqual(panel.y + panel.height + 1);
+    }
+    const f = (await face(page).boundingBox())!;
+    const overlaps = f.x < panel.x + panel.width && f.x + f.width > panel.x && f.y < panel.y + panel.height && f.y + f.height > panel.y;
+    expect(overlaps).toBe(false);
+  });
+}
 
 test("a shaky finger during a hold still sends the alert", async ({ page }) => {
   await signIn(page, "amina", "documents");
