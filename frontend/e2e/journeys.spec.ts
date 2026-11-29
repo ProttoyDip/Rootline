@@ -94,7 +94,8 @@ test("5. the emergency tap works offline and sends on reconnect", async ({ page,
   await expect(page.getByText(/You're offline\. 1 alert is waiting/)).toBeVisible();
   await context.setOffline(false);
   await page.evaluate(() => window.dispatchEvent(new Event("online")));
-  await expect(page.getByText("Delivered").first()).toBeVisible({ timeout: 20_000 });
+  // demo addresses cannot receive mail, so the screen must not claim delivery
+  await expect(page.getByText("Simulated, not sent").first()).toBeVisible({ timeout: 20_000 });
   await page.screenshot({ animations: "disabled", path: `${SHOTS}/emergency-sent.png`, fullPage: true });
 });
 

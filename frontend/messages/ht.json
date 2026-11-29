@@ -102,7 +102,9 @@
     "started": "Kòmanse a {time}",
     "offlineQueued": "Ou pa konekte. {count, plural, one {# alèt ap tann} other {# alèt ap tann}} epi l ap pati depi ou konekte ankò.",
     "shareLocation": "Pataje kote m ye ak alèt la",
-    "none": "Poko gen alèt."
+    "none": "Poko gen alèt.",
+    "simulated": "Similasyon, pa voye",
+    "notSent": "Pa voye"
   },
   "scan": {
     "title": "Eskane yon avi",

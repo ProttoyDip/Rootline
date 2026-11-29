@@ -37,6 +37,11 @@ class Settings:
     session_secret: str = "change-me"
     web_origin: str = "http://localhost:3000"
     notifier: str = "simulator"
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
     ai_mode: str = "live"
     tick_secret: str = "change-me"
     upload_max_bytes: int = 10 * 1024 * 1024
@@ -65,6 +70,11 @@ def load_settings() -> Settings:
         session_secret=e("SESSION_SECRET", "change-me"),
         web_origin=e("WEB_ORIGIN", "http://localhost:3000"),
         notifier=e("NOTIFIER", "simulator").split()[0],
+        smtp_host=e("SMTP_HOST", "") or "smtp.gmail.com",
+        smtp_port=int(e("SMTP_PORT", "") or 587),
+        smtp_user=e("SMTP_USER", ""),
+        smtp_password=e("SMTP_PASSWORD", "").replace(" ", ""),  # Google shows app passwords with spaces
+        smtp_from=e("SMTP_FROM", ""),
         ai_mode=e("AI_MODE", "live").split()[0],
         tick_secret=e("TICK_SECRET", "change-me").split()[0],
     )

@@ -66,8 +66,9 @@ def _recipients(db: Session, household_id: str) -> list[dict[str, Any]]:
     for s in db.scalars(select(Share).where(Share.household_id == household_id, Share.scope == "emergency_card")):
         u = db.get(User, s.grantee_user_id)
         if u:
-            out.append({"name": u.name, "role": u.role, "channel": "sms_sim" if u.phone else "email",
-                        "address": u.phone or u.email})
+            text = bool(u.phone) and not notifier.mail_ready()  # texts are only simulated: prefer real email
+            out.append({"name": u.name, "role": u.role, "channel": "sms_sim" if text else "email",
+                        "address": u.phone if text else u.email})
     from app.features.common import open_case
     from app.models import CaseAssignment
 

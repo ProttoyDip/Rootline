@@ -3,9 +3,11 @@ from __future__ import annotations
 import os
 
 os.environ["AI_MODE"] = "fixtures"
-os.environ["DATABASE_URL"] = "sqlite://"
+# TEST_DATABASE_URL runs the same suite on SQL Server (use a throwaway database: tables are dropped)
+os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or "sqlite://"
 os.environ.setdefault("FIELD_ENCRYPTION_KEY", "")
 os.environ["TICK_SECRET"] = "test-tick"
+os.environ["SMTP_USER"] = os.environ["SMTP_PASSWORD"] = ""  # tests never use the owner's mail account
 
 from collections.abc import Iterator  # noqa: E402
 from datetime import UTC, datetime  # noqa: E402

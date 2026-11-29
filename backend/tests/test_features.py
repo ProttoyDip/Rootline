@@ -386,8 +386,19 @@ def test_shortfall_and_complaint_is_only_a_draft(login, app_db) -> None:  # type
 def test_delete_requires_export_first_then_removes_everything(login, app_db) -> None:  # type: ignore[no-untyped-def]
     from app.models import Deadline, Document, Household, Person
 
+    from datetime import date
+
+    from app.models import Absence, AuthSession, Employment, PasswordReset, User
+
     c = login("immigrant")
     hid = c.get("/me").json()["household_id"]
+    login("trusted_contact")  # a second person's session
+    c.post("/auth/forgot", json={"email": "amina@demo.rootline.test"})
+    with app_db() as db:
+        kid = db.scalars(select(Person).where(Person.household_id == hid, Person.relation == "child")).first()
+        db.add(Absence(household_id=hid, person_id=kid.id, day=date(2026, 11, 2)))
+        db.commit()
+        members = [u.id for u in db.scalars(select(User).where(User.household_id == hid))]
     assert c.request("DELETE", "/me", json={"confirm": "DELETE", "export_offered": True}).status_code == 409
     exp = c.post("/me/export").json()["export"]
     assert exp["files"] and exp["people"]
@@ -396,6 +407,10 @@ def test_delete_requires_export_first_then_removes_everything(login, app_db) -> 
         for model in (Document, Deadline, Person):
             assert not db.scalars(select(model).where(model.household_id == hid)).all()
         assert db.get(Household, hid) is None
+        for model in (Absence, Employment):
+            assert not db.scalars(select(model).where(model.household_id == hid)).all()
+        for model in (AuthSession, PasswordReset):
+            assert not db.scalars(select(model).where(model.user_id.in_(members))).all()
 
 
 def test_staff_view_writes_audit_row_visible_to_family(login) -> None:  # type: ignore[no-untyped-def]

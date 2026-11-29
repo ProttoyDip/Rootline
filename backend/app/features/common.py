@@ -62,7 +62,8 @@ def deadline_dict(d: Deadline, reminders: list[Any] | None = None) -> dict[str, 
         "due_at": as_utc(d.due_at).isoformat() if d.due_at else None, "timezone": d.timezone, "place": d.place,
         "status": d.status, "source_document_id": d.source_document_id, "travel_plan": d.travel_plan,
         "rule": {"rule_id": d.rule_id, "version": d.rule_version, "source_url": d.source_url},
-        "reminders": [reminder_dict(r) for r in (reminders or [])],
+        # sorted here: SQL Server returns rows in no particular order unless asked
+            "reminders": [reminder_dict(r) for r in sorted(reminders or [], key=lambda r: r.send_at)],
     }
 
 

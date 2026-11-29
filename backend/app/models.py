@@ -1,4 +1,7 @@
-"""Core tables (ARCHITECTURE.md, Data model). Personal fields marked `_enc` hold ciphertext."""
+"""Core tables (ARCHITECTURE.md, Data model). Personal fields marked `_enc` hold ciphertext.
+
+No ON DELETE cascades: SQL Server rejects overlapping ones. features/vault.py delete_me removes rows in order.
+"""
 from __future__ import annotations
 
 import uuid
@@ -14,10 +17,12 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     LargeBinary,
-    String,
-    Text,
     UniqueConstraint,
 )
+
+# Unicode types on purpose: SQL Server's plain VARCHAR turns Bangla and Arabic into question marks.
+from sqlalchemy import Unicode as String
+from sqlalchemy import UnicodeText as Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.clock import clock
@@ -57,7 +62,7 @@ class Household(Base):
 class Person(Base):
     __tablename__ = "person"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     full_name: Mapped[str] = mapped_column(String(200))
     relation: Mapped[str] = mapped_column(String(20))  # self | spouse | child
     birth_date: Mapped[date | None] = mapped_column(Date, nullable=True)
@@ -73,7 +78,7 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(200))
     role: Mapped[str] = mapped_column(String(20))
     locale: Mapped[str] = mapped_column(String(2), default="en")
-    household_id: Mapped[str | None] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), nullable=True)
+    household_id: Mapped[str | None] = mapped_column(ForeignKey("household.id"), nullable=True)
     org_id: Mapped[str | None] = mapped_column(ForeignKey("org.id"), nullable=True)
     phone: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
@@ -82,7 +87,7 @@ class AuthSession(Base):
     __tablename__ = "auth_session"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     revoked: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -92,7 +97,7 @@ class PasswordReset(Base):
     __tablename__ = "password_reset"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used: Mapped[bool] = mapped_column(Boolean, default=False)
 
@@ -100,7 +105,7 @@ class PasswordReset(Base):
 class Case(Base):
     __tablename__ = "legal_case"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     org_id: Mapped[str] = mapped_column(ForeignKey("org.id"))
     kind: Mapped[str] = mapped_column(String(40))
     stage: Mapped[str] = mapped_column(String(40), default="open")
@@ -112,15 +117,15 @@ class Case(Base):
 
 class CaseAssignment(Base):
     __tablename__ = "case_assignment"
-    case_id: Mapped[str] = mapped_column(ForeignKey("legal_case.id", ondelete="CASCADE"), primary_key=True)
-    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id", ondelete="CASCADE"), primary_key=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("legal_case.id"), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id"), primary_key=True)
 
 
 class Document(Base):
     __tablename__ = "document"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
-    person_id: Mapped[str | None] = mapped_column(ForeignKey("person.id", ondelete="CASCADE"), nullable=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    person_id: Mapped[str | None] = mapped_column(ForeignKey("person.id"), nullable=True)
     kind: Mapped[str] = mapped_column(String(40))
     filename: Mapped[str] = mapped_column(String(200))
     mime: Mapped[str] = mapped_column(String(80))
@@ -136,8 +141,8 @@ class Document(Base):
 class Deadline(Base):
     __tablename__ = "deadline"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
-    case_id: Mapped[str | None] = mapped_column(ForeignKey("legal_case.id", ondelete="CASCADE"), nullable=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    case_id: Mapped[str | None] = mapped_column(ForeignKey("legal_case.id"), nullable=True)
     kind: Mapped[str] = mapped_column(String(40))
     title: Mapped[str] = mapped_column(String(200))
     due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
@@ -148,7 +153,7 @@ class Deadline(Base):
     rule_id: Mapped[str] = mapped_column(String(80), nullable=False)
     rule_version: Mapped[str] = mapped_column(String(20), nullable=False)
     source_url: Mapped[str] = mapped_column(String(500), nullable=False)
-    source_document_id: Mapped[str | None] = mapped_column(ForeignKey("document.id", ondelete="SET NULL"), nullable=True)
+    source_document_id: Mapped[str | None] = mapped_column(ForeignKey("document.id"), nullable=True)
     travel_plan: Mapped[str | None] = mapped_column(Text, nullable=True)
     superseded_by: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
@@ -157,7 +162,7 @@ class Reminder(Base):
     __tablename__ = "reminder"
     __table_args__ = (UniqueConstraint("deadline_id", "offset", name="uq_reminder_offset"),)
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    deadline_id: Mapped[str] = mapped_column(ForeignKey("deadline.id", ondelete="CASCADE"), index=True)
+    deadline_id: Mapped[str] = mapped_column(ForeignKey("deadline.id"), index=True)
     offset: Mapped[str] = mapped_column(String(20))  # 7d | 2d | morning_of
     channel: Mapped[str] = mapped_column(String(20))
     send_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
@@ -171,7 +176,7 @@ class OutboxMessage(Base):
 
     __tablename__ = "outbox"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str | None] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), nullable=True, index=True)
+    household_id: Mapped[str | None] = mapped_column(ForeignKey("household.id"), nullable=True, index=True)
     channel: Mapped[str] = mapped_column(String(20))
     recipient: Mapped[str] = mapped_column(String(200))
     body: Mapped[str] = mapped_column(Text)
@@ -186,7 +191,7 @@ class OutboxMessage(Base):
 class ReviewItem(Base):
     __tablename__ = "review_item"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    case_id: Mapped[str] = mapped_column(ForeignKey("legal_case.id", ondelete="CASCADE"), index=True)
+    case_id: Mapped[str] = mapped_column(ForeignKey("legal_case.id"), index=True)
     kind: Mapped[str] = mapped_column(String(40))
     score: Mapped[int] = mapped_column(Integer, default=0)
     factors: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
@@ -200,8 +205,8 @@ class ReviewItem(Base):
 class Share(Base):
     __tablename__ = "share"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
-    grantee_user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    grantee_user_id: Mapped[str] = mapped_column(ForeignKey("user_account.id"), index=True)
     scope: Mapped[str] = mapped_column(String(30))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
@@ -249,7 +254,7 @@ class RuleOverride(Base):
 class EmergencyEvent(Base):
     __tablename__ = "emergency_event"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     client_id: Mapped[str] = mapped_column(String(64), unique=True)
     kind: Mapped[str] = mapped_column(String(20))  # emergency | encounter
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
@@ -262,7 +267,7 @@ class EmergencyEvent(Base):
 class LocatorCheck(Base):
     __tablename__ = "locator_check"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     checked_by: Mapped[str] = mapped_column(String(32))
     result: Mapped[str] = mapped_column(String(20))
@@ -274,7 +279,7 @@ class LocatorCheck(Base):
 class Translation(Base):
     __tablename__ = "translation"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     source_locale: Mapped[str] = mapped_column(String(5))
     target_locale: Mapped[str] = mapped_column(String(5))
     source_text: Mapped[str] = mapped_column(Text)
@@ -290,7 +295,7 @@ class Translation(Base):
 class EvidenceEntry(Base):
     __tablename__ = "evidence_entry"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     occurred_on: Mapped[date] = mapped_column(Date)
     note_enc: Mapped[bytes] = mapped_column(LargeBinary)
     logged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
@@ -299,7 +304,7 @@ class EvidenceEntry(Base):
 class ScreenerResult(Base):
     __tablename__ = "screener_result"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     answers_enc: Mapped[bytes] = mapped_column(LargeBinary)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
@@ -307,7 +312,7 @@ class ScreenerResult(Base):
 class PlanItem(Base):
     __tablename__ = "plan_item"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     key: Mapped[str] = mapped_column(String(60))
     done: Mapped[bool] = mapped_column(Boolean, default=False)
     value: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -317,8 +322,8 @@ class Absence(Base):
     __tablename__ = "absence"
     __table_args__ = (UniqueConstraint("person_id", "day", name="uq_absence_day"),)
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
-    person_id: Mapped[str] = mapped_column(ForeignKey("person.id", ondelete="CASCADE"))
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    person_id: Mapped[str] = mapped_column(ForeignKey("person.id"))
     day: Mapped[date] = mapped_column(Date)
 
 
@@ -335,8 +340,8 @@ class JobListing(Base):
 class Credential(Base):
     __tablename__ = "credential"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
-    person_id: Mapped[str | None] = mapped_column(ForeignKey("person.id", ondelete="CASCADE"), nullable=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
+    person_id: Mapped[str | None] = mapped_column(ForeignKey("person.id"), nullable=True)
     field: Mapped[str] = mapped_column(String(60))
     degree: Mapped[str] = mapped_column(String(60))
     country: Mapped[str] = mapped_column(String(60))
@@ -346,7 +351,7 @@ class Credential(Base):
 class PayEntry(Base):
     __tablename__ = "pay_entry"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     week_of: Mapped[date] = mapped_column(Date)
     hours: Mapped[float] = mapped_column(Float)
     paid_usd: Mapped[float] = mapped_column(Float)
@@ -355,7 +360,7 @@ class PayEntry(Base):
 class CoachSession(Base):
     __tablename__ = "coach_session"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"), index=True)
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"), index=True)
     mode: Mapped[str] = mapped_column(String(30))
     question_ids: Mapped[list[str]] = mapped_column(JSON, default=list)
     asked: Mapped[int] = mapped_column(Integer, default=0)
@@ -369,7 +374,7 @@ class Employment(Base):
     __tablename__ = "employment"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_id)
     org_id: Mapped[str] = mapped_column(ForeignKey("org.id"))
-    household_id: Mapped[str] = mapped_column(ForeignKey("household.id", ondelete="CASCADE"))
+    household_id: Mapped[str] = mapped_column(ForeignKey("household.id"))
     person_label: Mapped[str] = mapped_column(String(200))
     permit_category: Mapped[str] = mapped_column(String(10))
     permit_expires: Mapped[date] = mapped_column(Date)

@@ -102,7 +102,9 @@
     "started": "Started {time}",
     "offlineQueued": "You're offline. {count, plural, one {# alert is} other {# alerts are}} waiting and will send as soon as you're back online.",
     "shareLocation": "Share my location with the alert",
-    "none": "No alerts yet."
+    "none": "No alerts yet.",
+    "simulated": "Simulated, not sent",
+    "notSent": "Not sent"
   },
   "scan": {
     "title": "Scan a notice",

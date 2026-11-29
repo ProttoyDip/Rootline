@@ -5,7 +5,7 @@ import base64
 import secrets
 from typing import Any
 
-from fastapi import APIRouter, Cookie, Depends, Header, Response
+from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, Header, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -107,8 +107,17 @@ class ForgotIn(BaseModel):
 RESET_MINUTES = 30
 
 
+def _mail_reset(email: str, user_id: str, household_id: str | None, body: str) -> None:
+    from app.db import SessionLocal
+
+    with SessionLocal() as db:
+        notifier.send(db, channel="email", recipient=email, kind="password_reset", ref=user_id,
+                      household_id=household_id, body=body)
+        db.commit()
+
+
 @router.post("/auth/forgot", status_code=202)
-def forgot(body: ForgotIn, db: Session = Depends(get_db)) -> dict[str, Any]:
+def forgot(body: ForgotIn, background: BackgroundTasks, db: Session = Depends(get_db)) -> dict[str, Any]:
     """Same answer whether or not the email exists, so accounts can't be discovered."""
     import hashlib
     from datetime import timedelta
@@ -120,10 +129,10 @@ def forgot(body: ForgotIn, db: Session = Depends(get_db)) -> dict[str, Any]:
         token = secrets.token_urlsafe(32)
         db.add(PasswordReset(token_hash=hashlib.sha256(token.encode()).hexdigest(), user_id=user.id,
                              expires_at=clock.now() + timedelta(minutes=RESET_MINUTES)))
-        notifier.send(db, channel="email", recipient=user.email, kind="password_reset", ref=user.id, household_id=user.household_id,
-                      body=f"Rootline: reset your password at {settings.web_origin}/{user.locale}/reset?token={token} "
-                           f"(valid {RESET_MINUTES} minutes). If you did not ask for this, ignore this message.")
         db.commit()
+        background.add_task(_mail_reset, user.email, user.id, user.household_id,
+                            f"Rootline: reset your password at {settings.web_origin}/{user.locale}/reset?token={token} "
+                            f"(valid {RESET_MINUTES} minutes). If you did not ask for this, ignore this message.")
     return {"sent": True, "message": "If that email has an account, we sent a link to reset the password."}
 
 
@@ -259,19 +268,22 @@ def delete_me(body: DeleteIn, response: Response, db: Session = Depends(get_db),
         raise bad_request("confirm", "Type DELETE to confirm.", 422)
     if not body.export_offered or user.id not in _export_offered:
         raise bad_request("export_first", "Download your data first, then delete.", 409)
+    from app.models import Absence, AuthSession, Case, CaseAssignment, Employment, PasswordReset, ReviewItem
+
     hid = user.household_id
+    case_ids = [c.id for c in db.scalars(select(Case).where(Case.household_id == hid))]
+    members = [u.id for u in db.scalars(select(User).where(User.household_id == hid))]
+    # children before parents: nothing cascades in the database
     db.execute(delete(Reminder).where(Reminder.deadline_id.in_(select(Deadline.id).where(Deadline.household_id == hid))))
     for model in (Deadline, Document, Share, PlanItem, PayEntry, Translation, EvidenceEntry, ScreenerResult, EmergencyEvent,
-                  LocatorCheck, OutboxMessage, Credential, CoachSession, Person):
+                  LocatorCheck, OutboxMessage, Credential, CoachSession, Absence, Employment, Person):
         db.execute(delete(model).where(model.household_id == hid))
-    from app.models import Absence, AuthSession, Case, CaseAssignment, ReviewItem
-
-    db.execute(delete(Absence).where(Absence.household_id == hid))
-    case_ids = [c.id for c in db.scalars(select(Case).where(Case.household_id == hid))]
     db.execute(delete(ReviewItem).where(ReviewItem.case_id.in_(case_ids)))
-    db.execute(delete(CaseAssignment).where(CaseAssignment.case_id.in_(case_ids)))
+    db.execute(delete(CaseAssignment).where(CaseAssignment.case_id.in_(case_ids) | CaseAssignment.user_id.in_(members)))
     db.execute(delete(Case).where(Case.household_id == hid))
-    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+    db.execute(delete(Share).where(Share.grantee_user_id.in_(members)))
+    db.execute(delete(AuthSession).where(AuthSession.user_id.in_(members)))
+    db.execute(delete(PasswordReset).where(PasswordReset.user_id.in_(members)))
     db.execute(delete(User).where(User.household_id == hid))
     db.execute(delete(Household).where(Household.id == hid))
     db.commit()

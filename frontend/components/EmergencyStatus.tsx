@@ -57,9 +57,9 @@ export function EmergencyStatus({ clientId, startedAt, onClose }: { clientId: st
                 <span className="truncate font-semibold">{d.recipient}</span>
                 <span className="num text-sm text-ink-soft">{d.channel.replace("_sim", " (simulated)")}, {fmtTime(locale, d.at)}</span>
               </span>
-              {d.status === "sent" || d.status === "delivered"
-                ? <Pill tone="safe" icon={Check}>{t("delivered")}</Pill>
-                : <Pill tone="caution" icon={Clock}>{t("waiting")}</Pill>}
+              {d.status === "sent" || d.status === "delivered" ? <Pill tone="safe" icon={Check}>{t("delivered")}</Pill>
+                : d.status === "failed" ? <Pill tone="danger" icon={X}>{t("notSent")}</Pill>
+                : <Pill tone="caution" icon={Clock}>{t(d.status === "simulated" ? "simulated" : "waiting")}</Pill>}
             </li>
           )) : (
             <li className="flex min-h-16 items-center gap-3 px-4"><Pill tone="caution" icon={Clock}>{t("waiting")}</Pill></li>

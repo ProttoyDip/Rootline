@@ -102,7 +102,9 @@
     "started": "Iniciada a las {time}",
     "offlineQueued": "No tiene conexión. {count, plural, one {# alerta espera} other {# alertas esperan}} y se enviará en cuanto vuelva la conexión.",
     "shareLocation": "Compartir mi ubicación con la alerta",
-    "none": "Aún no hay alertas."
+    "none": "Aún no hay alertas.",
+    "simulated": "Simulado, no enviado",
+    "notSent": "No enviado"
   },
   "scan": {
     "title": "Escanear un aviso",

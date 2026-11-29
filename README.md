@@ -76,7 +76,7 @@ flowchart LR
   API --> VAULT["VAULT: encryption, export, delete"]
   READ --> NV["NVIDIA API Catalog (key pool)"]
   API --> TV["Tavily (official domains only)"]
-  API --> DB[("Postgres + RLS / SQLite locally")]
+  API --> DB[("SQL Server in Docker / SQLite in tests")]
 ```
 
 Every feature is built from four engines: READ turns documents into fields with a confidence each, RULE computes dates, fees and eligibility from sourced YAML rows, REMIND sends reminders that state the consequence, and ROUTE puts anything that needs judgement in front of a person with a transparent score. **AI reads · rules decide · people judge:** the model never decides a deadline, a fee or an eligibility, and anything about a person's own case is routed to their representative. Full detail: [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -121,6 +121,9 @@ Prerequisites: Python 3.12+ and Node 22+.
 ```bash
 git clone <this repo> rootline && cd rootline
 cp .env.example .env            # add NVIDIA and Tavily keys, or leave them empty for the manual paths
+# database: SQL Server in Docker. Set the same password in MSSQL_SA_PASSWORD and DATABASE_URL first.
+# (No Docker? Set DATABASE_URL=sqlite:///./rootline.db and skip this line.)
+docker compose up -d --wait
 cd backend && python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt   # .venv/bin on macOS/Linux
 DEMO_PASSWORD=pick-a-password .venv/Scripts/python -m app.seed --reset
 .venv/Scripts/python -m uvicorn app.main:app --port 8000
@@ -148,7 +151,8 @@ Open http://localhost:3000. Demo accounts (invented people, all with the passwor
 | `NVIDIA_API_KEYS` | Comma-separated; used round-robin, a failing key cools for 60 s, all failing means the manual path for 5 minutes. |
 | `TAVILY_API_KEYS` | Same pool behaviour; every search is limited to official domains. |
 | `FIELD_ENCRYPTION_KEY` | Encrypts documents and IDs; required in production. |
-| `DATABASE_URL` | SQLite locally, Postgres in production. |
+| `DATABASE_URL` | SQL Server in Docker (see `docker-compose.yml`), or SQLite. |
+| `SMTP_USER`, `SMTP_PASSWORD` | Gmail address and App Password. Empty means messages are only simulated. |
 
 All variables: [CONFIGURATION.md](CONFIGURATION.md). Models in use: [docs/MODELS.md](docs/MODELS.md).
 

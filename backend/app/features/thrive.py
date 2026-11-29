@@ -266,7 +266,7 @@ def matches(db: Session = Depends(get_db), user: User = Depends(require("immigra
                  "visible_to_recruiter": hh.consent_recruiter} for j in jobs]
     out = []
     jobs = db.scalars(select(JobListing).where(JobListing.org_id == user.org_id)).all()
-    for hh in db.scalars(select(Household).where(Household.consent_recruiter.is_(True))):
+    for hh in db.scalars(select(Household).where(Household.consent_recruiter == True)):  # noqa: E712 (SQL Server rejects "IS 1")
         for c in db.scalars(select(Credential).where(Credential.household_id == hh.id)):
             mf = set(r.value["goals"][c.goal]["match_fields"])
             for j in jobs:
