@@ -5,12 +5,14 @@ import { CallDemo } from "@/components/landing/CallDemo";
 import { CountUp } from "@/components/landing/CountUp";
 import { CrowdBand } from "@/components/landing/CrowdBand";
 import { DriftLine } from "@/components/landing/DriftLine";
+import { HeroVideo } from "@/components/landing/HeroVideo";
 import { HowStory } from "@/components/landing/HowStory";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { NoticeDemo } from "@/components/landing/NoticeDemo";
 import { RedFlagMarquee } from "@/components/landing/RedFlagMarquee";
 import { RollDoors } from "@/components/landing/RollDoors";
-import { VideoHero } from "@/components/landing/VideoHero";
+import { ScrollExpand } from "@/components/landing/ScrollExpand";
+import { heroFiles, VideoHero } from "@/components/landing/VideoHero";
 import { MotionToggle } from "@/components/MotionToggle";
 import { Link } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
@@ -27,6 +29,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   const t = await getTranslations("landing");
   const tc = await getTranslations("common");
   const call = await getTranslations("call");
+  const ex = await getTranslations("expand");
 
   // Figures and links come from PLAN.md's evidence table (E1, E2, E4).
   const n = (value: number, percent = false) => function Figure() {
@@ -49,6 +52,15 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
 
         {/* "And here are all the people around you" */}
         <CrowdBand pauseLabel={t("pause")} playLabel={t("play")} />
+
+        <ScrollExpand first={ex("first")} second={ex("second")}>
+          <picture>
+            <source srcSet="/hero/alone-poster.avif" type="image/avif" />
+            {/* the same still as the hero, until the clip plays */}
+            <img src="/hero/alone-poster.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+          <HeroVideo files={heroFiles()} testId="expand-video" buttonClass="end-3 top-3" />
+        </ScrollExpand>
 
         <section aria-labelledby="promise-h" className="relative isolate">
           <HeadBreeze />

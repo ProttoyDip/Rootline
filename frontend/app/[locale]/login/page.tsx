@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { AppShell } from "@/components/AppShell";
+import { AuthShell, GoogleButton, PasswordField } from "@/components/auth/AuthShell";
 import { ErrorNote } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError, type Me } from "@/lib/api";
@@ -31,27 +31,20 @@ export default function LoginPage() {
   }
 
   return (
-    <AppShell publicPage>
-      <div className="mx-auto grid max-w-md gap-6">
-        <h1 className="text-[1.75rem] font-bold">{t("title")}</h1>
-        <form onSubmit={submit} className="panel grid gap-4 p-5" noValidate>
-          <div>
-            <label htmlFor="email" className="field-label">{t("email")}</label>
-            <input id="email" name="email" type="email" autoComplete="username" required className="input" />
-          </div>
-          <div>
-            <label htmlFor="password" className="field-label">{t("password")}</label>
-            <input id="password" name="password" type="password" autoComplete="current-password" required className="input" />
-          </div>
-          <ErrorNote error={error} />
-          <button className="btn btn-primary" disabled={busy}>{t("submit")}</button>
-        </form>
-        <div className="flex flex-wrap justify-between gap-3">
-          <Link href="/forgot" className="text-neel">{ta("forgot")}</Link>
-          <Link href="/register" className="text-neel">{ta("register")}</Link>
+    <AuthShell title={ta("loginTitle")} intro={ta("loginIntro")} art="signin" quote={ta("quoteLogin")}>
+      <form onSubmit={submit} className="grid gap-5" noValidate>
+        <div>
+          <label htmlFor="email" className="field-label">{t("email")}</label>
+          <input id="email" name="email" type="email" autoComplete="username" required placeholder="you@example.com" className="input" />
         </div>
-        <p className="text-sm text-ink-soft">{t("demoNote")}</p>
-      </div>
-    </AppShell>
+        <PasswordField id="password" label={t("password")} autoComplete="current-password" required placeholder={t("password")} />
+        <Link href="/forgot" className="inline-flex min-h-11 items-center justify-self-end text-[15px] text-ink-soft">{ta("forgot")}</Link>
+        <ErrorNote error={error} />
+        <button type="submit" className="btn auth-button" disabled={busy}>{t("submit")}</button>
+      </form>
+      <p className="text-center">{ta("noAccount")} <Link href="/register" className="inline-flex min-h-11 items-center ps-2 font-semibold text-ink">{ta("signUp")}</Link></p>
+      <GoogleButton />
+      <p className="text-center text-sm text-ink-soft">{t("demoNote")}</p>
+    </AuthShell>
   );
 }

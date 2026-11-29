@@ -47,7 +47,7 @@ test("the video plays on screen, stops off screen, and the button pauses the who
   await expect.poll(paused).toBe(true);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect.poll(paused).toBe(false);
-  await page.getByRole("button", { name: "Pause video" }).click();
+  await page.locator(".video-hero").getByRole("button", { name: "Pause video" }).click();
   await expect.poll(paused).toBe(true);
   await expect(page.locator("html")).not.toHaveClass(/motion-ok/);
 });

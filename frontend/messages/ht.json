@@ -571,7 +571,22 @@
     "done": "Modpas ou chanje. Konekte ak nouvo a.",
     "badLink": "Lyen sa a pa valab ankò. Mande yon lòt.",
     "taken": "Gen yon kont ak imèl sa a deja. Konekte, oswa chanje modpas ou.",
-    "staffNote": "Ekip legal ak patwon: se òganizasyon w ki kreye kont ou."
+    "staffNote": "Ekip legal ak patwon: se òganizasyon w ki kreye kont ou.",
+    "loginTitle": "Konekte sou kont ou",
+    "loginIntro": "Antre imel ou ak modpas ou",
+    "registerIntro": "Antre enfòmasyon ou pou kreye kont lan",
+    "namePlaceholder": "Non ak siyati",
+    "showPassword": "Montre modpas la",
+    "hidePassword": "Kache modpas la",
+    "noAccount": "Ou pa gen kont?",
+    "signUp": "Enskri",
+    "already": "Ou gen yon kont deja?",
+    "orContinue": "Oswa kontinye ak",
+    "google": "Kontinye ak Google",
+    "googleSoon": "Koneksyon ak Google poko disponib.",
+    "quoteLogin": "Byenvini ankò. Moun ou yo la.",
+    "quoteRegister": "Kreye yon kont. Ou pa poukont ou.",
+    "quoteForgot": "Sa ka rive. N ap ede w antre ankò."
   },
   "hero": {
     "noticeTitle": "Avi odyans",
@@ -661,5 +676,9 @@
     "play": "Jwe videyo a",
     "menu": "Meni",
     "closeMenu": "Fèmen meni an"
+  },
+  "expand": {
+    "first": "Lwen lakay,",
+    "second": "men pa poukont ou."
   }
 }

@@ -10,7 +10,7 @@ async function login(page: Page, who: string, locale = "en") {
   await page.goto(`/${locale}/login`);
   await page.getByLabel(/email|correo|ইমেইল|البريد/i).fill(`${who}@demo.rootline.test`);
   await page.locator("#password").fill(PASSWORD);
-  await page.locator("form button").click();
+  await page.locator("form button[type=submit]").click();
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
   if (who === "amina") await page.goto(`/${locale}/home`);
 }

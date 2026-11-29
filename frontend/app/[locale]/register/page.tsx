@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { AppShell } from "@/components/AppShell";
+import { AuthShell, GoogleButton, PasswordField } from "@/components/auth/AuthShell";
 import { ErrorNote } from "@/components/ui";
 import { Link, useRouter } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api";
@@ -27,19 +27,17 @@ export default function RegisterPage() {
   }
 
   return (
-    <AppShell publicPage>
-      <div className="mx-auto grid max-w-md gap-6">
-        <h1 className="text-[1.75rem] font-bold">{t("register")}</h1>
-        <form onSubmit={submit} className="panel grid gap-4 p-5">
-          <div><label htmlFor="name" className="field-label">{t("name")}</label><input id="name" name="name" required minLength={2} autoComplete="name" className="input" /></div>
-          <div><label htmlFor="email" className="field-label">{tl("email")}</label><input id="email" name="email" type="email" required autoComplete="email" className="input" /></div>
-          <div><label htmlFor="password" className="field-label">{t("password")}</label><input id="password" name="password" type="password" required minLength={10} autoComplete="new-password" className="input" /></div>
-          <ErrorNote error={error} />
-          <button className="btn btn-primary">{t("create")}</button>
-        </form>
-        <Link href="/login" className="text-neel">{t("haveAccount")}</Link>
-        <p className="text-sm text-ink-soft">{t("staffNote")}</p>
-      </div>
-    </AppShell>
+    <AuthShell title={t("register")} intro={t("registerIntro")} art="signup" quote={t("quoteRegister")}>
+      <form onSubmit={submit} className="grid gap-5">
+        <div><label htmlFor="name" className="field-label">{t("name")}</label><input id="name" name="name" required minLength={2} autoComplete="name" placeholder={t("namePlaceholder")} className="input" /></div>
+        <div><label htmlFor="email" className="field-label">{tl("email")}</label><input id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="input" /></div>
+        <PasswordField id="password" label={t("password")} required minLength={10} autoComplete="new-password" />
+        <ErrorNote error={error} />
+        <button type="submit" className="btn auth-button">{t("create")}</button>
+      </form>
+      <p className="text-center">{t("already")} <Link href="/login" className="inline-flex min-h-11 items-center ps-2 font-semibold text-ink">{tl("submit")}</Link></p>
+      <GoogleButton />
+      <p className="text-center text-sm text-ink-soft">{t("staffNote")}</p>
+    </AuthShell>
   );
 }

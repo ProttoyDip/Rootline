@@ -8,6 +8,9 @@ import { Link } from "@/i18n/navigation";
 
 const has = (name: string) => existsSync(join(process.cwd(), "public", "hero", name));
 
+/** Which clips are in public/hero/ at build time. */
+export const heroFiles = () => ({ webm1080: has("alone-1080.webm"), mp41080: has("alone-1080.mp4"), mp4720: has("alone-720.mp4") });
+
 /**
  * "Far from home, not alone": a full-bleed frame, the word Rootline across the bottom, a notch of navigation.
  * Layers: poster, video, a legibility gradient, film grain, then the words. Rebuilt from the PrismaHero
@@ -16,7 +19,7 @@ const has = (name: string) => existsSync(join(process.cwd(), "public", "hero", n
 export async function VideoHero() {
   const t = await getTranslations("videoHero");
   const tl = await getTranslations("landing");
-  const files = { webm1080: has("alone-1080.webm"), mp41080: has("alone-1080.mp4"), mp4720: has("alone-720.mp4") };
+  const files = heroFiles();
   return (
     <section aria-labelledby="hero-h" className="video-hero h-[100svh] min-h-[640px] md:p-3">
       <div className="relative isolate h-full w-full overflow-hidden rounded-[16px] bg-[#0b2233] text-[var(--hero-ink)] md:rounded-[32px]">

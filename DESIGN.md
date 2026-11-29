@@ -118,6 +118,7 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Notice moment and document lens | `components/landing/NoticeDemo.tsx` |
 | Headline depth | `components/landing/DriftLine.tsx`, `lib/usePointerDepth.ts` |
 | Count-up figures: once, fixed width (locale-aware) | `components/landing/CountUp.tsx` |
+| Scroll-to-expand media (follows normal scrolling) | `components/landing/ScrollExpand.tsx` |
 | Red-flag marquee | `components/landing/RedFlagMarquee.tsx` |
 | From photo to lawyer | `components/landing/HowStory.tsx` |
 | Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |

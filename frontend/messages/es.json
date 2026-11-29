@@ -571,7 +571,22 @@
     "done": "Su contraseña cambió. Entre con la nueva.",
     "badLink": "Este enlace ya no es válido. Pida uno nuevo.",
     "taken": "Ya existe una cuenta con este correo. Entre o restablezca su contraseña.",
-    "staffNote": "Equipos legales y empleadores: su organización crea su cuenta."
+    "staffNote": "Equipos legales y empleadores: su organización crea su cuenta.",
+    "loginTitle": "Inicie sesión en su cuenta",
+    "loginIntro": "Escriba su correo y su contraseña",
+    "registerIntro": "Escriba sus datos para crear la cuenta",
+    "namePlaceholder": "Nombre y apellido",
+    "showPassword": "Mostrar la contraseña",
+    "hidePassword": "Ocultar la contraseña",
+    "noAccount": "¿No tiene cuenta?",
+    "signUp": "Regístrese",
+    "already": "¿Ya tiene una cuenta?",
+    "orContinue": "O continúe con",
+    "google": "Continuar con Google",
+    "googleSoon": "El acceso con Google todavía no está activado.",
+    "quoteLogin": "Qué bueno verle. Su gente está aquí.",
+    "quoteRegister": "Cree su cuenta. No está solo.",
+    "quoteForgot": "A todos nos pasa. Le ayudamos a volver a entrar."
   },
   "hero": {
     "noticeTitle": "Aviso de audiencia",
@@ -661,5 +676,9 @@
     "play": "Reproducir video",
     "menu": "Menú",
     "closeMenu": "Cerrar menú"
+  },
+  "expand": {
+    "first": "Lejos de casa,",
+    "second": "no está solo."
   }
 }

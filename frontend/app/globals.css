@@ -425,6 +425,23 @@ html.motion-ok .hero-stitch { animation: draw-x 800ms var(--ease-out-quint) 900m
 /* the crowd stays light line art, dimmed so it is not a white stripe in the dark theme */
 :root[data-theme="dark"] .crowd-band { filter: brightness(0.72); }
 
+/* ---------- sign-in screens: one near-black look in both themes (the owner's reference) ---------- */
+.auth-screen {
+  color-scheme: dark;
+  --paper: #070707; --paper-raised: #070707; --paper-sunk: #111111; --ink: #fafafa; --ink-soft: #a6a6a6; --ink-faint: #616161;
+  --rule: #262626; --rule-strong: #333333; --neel: #e5e5e5; --neel-hover: #ffffff; --neel-tint: #1c1c1c; --on-neel: #070707;
+  --red: #f2877c; --amber: #f3a560; --amber-tint: #362312; --green: #67c897; --green-tint: #0f2e1e; --green-line: #22573b;
+  background: var(--paper);
+  color: var(--ink);
+}
+.auth-screen .input { min-height: 50px; border-radius: 16px; padding-inline: 16px; }
+.auth-screen .input::placeholder { color: #8a8a8a; }
+.auth-screen select.input { min-height: 44px; width: auto; border-radius: 999px; }
+.auth-pill { min-height: 44px; border-radius: 999px; border-color: var(--rule-strong); color: var(--ink); background: transparent; padding-inline: 14px; }
+.auth-button { width: 100%; min-height: 52px; border-radius: 16px; border-color: var(--rule-strong); background: transparent; color: var(--ink); }
+.auth-button:hover:not(:disabled) { background: var(--paper-sunk); border-color: var(--ink-faint); }
+.auth-screen input[type="password"]::-ms-reveal { display: none; }
+
 .landing-light { background: var(--paper); color: var(--ink); }
 .landing { --section-y: clamp(64px, 9vw, 112px); --section-y-tight: clamp(48px, 6vw, 72px); }
 

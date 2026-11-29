@@ -38,7 +38,7 @@ for (const [name, path, who] of SCREENS) {
       await page.goto("/en/login");
       await page.locator("#email").fill(`${who}@demo.rootline.test`);
       await page.locator("#password").fill(PASSWORD);
-      await page.locator("form button").click();
+      await page.locator("form button[type=submit]").click();
       await page.waitForURL((u) => !u.pathname.endsWith("/login"));
       state = await ctx.storageState();
       await ctx.close();

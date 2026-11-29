@@ -571,7 +571,22 @@
     "done": "Your password is changed. Sign in with the new one.",
     "badLink": "This link is not valid any more. Ask for a new one.",
     "taken": "An account with this email already exists. Sign in, or reset your password.",
-    "staffNote": "Legal teams and employers: your organisation creates your account."
+    "staffNote": "Legal teams and employers: your organisation creates your account.",
+    "loginTitle": "Sign in to your account",
+    "loginIntro": "Enter your email and password to sign in",
+    "registerIntro": "Enter your details below to sign up",
+    "namePlaceholder": "First and last name",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "already": "Already have an account?",
+    "orContinue": "Or continue with",
+    "google": "Continue with Google",
+    "googleSoon": "Google sign-in is not set up yet.",
+    "quoteLogin": "Welcome back. Your people are here.",
+    "quoteRegister": "Create an account. You are not alone.",
+    "quoteForgot": "Locked out happens. We will get you back in."
   },
   "hero": {
     "noticeTitle": "Notice of hearing",
@@ -661,5 +676,9 @@
     "play": "Play video",
     "menu": "Menu",
     "closeMenu": "Close menu"
+  },
+  "expand": {
+    "first": "Far from home,",
+    "second": "not alone."
   }
 }

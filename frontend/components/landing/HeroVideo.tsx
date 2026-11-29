@@ -12,7 +12,7 @@ type Files = { webm1080: boolean; mp41080: boolean; mp4720: boolean };
  * connection is not Save-Data or 2g, and the frame is on screen. Otherwise the poster underneath is the hero.
  * The button is the site-wide Pause motion switch (WCAG 2.2.2: the loop is longer than 5 seconds).
  */
-export function HeroVideo({ files }: { files: Files }) {
+export function HeroVideo({ files, testId = "hero-video", buttonClass = "end-3 top-[5.5rem] lg:end-5 lg:top-[6.25rem]" }: { files: Files; testId?: string; buttonClass?: string }) {
   const t = useTranslations("videoHero");
   const { paused, reducedByOs, setPaused } = usePauseMotion();
   const saveData = useSaveData();
@@ -59,13 +59,13 @@ export function HeroVideo({ files }: { files: Files }) {
   if (!hasVideo) return null;
   return (
     <>
-      <video ref={ref} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} data-testid="hero-video"
+      <video ref={ref} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} data-testid={testId}
         onPlaying={() => setPlaying(true)}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing && !paused ? "opacity-100" : "opacity-0"}`} />
       {!reducedByOs && (
         <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}
           aria-label={paused ? t("play") : t("pause")} title={paused ? t("play") : t("pause")}
-          className="absolute end-3 top-[5.5rem] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-[var(--hero-ink)] bg-[#101820]/70 text-[var(--hero-ink)] lg:end-5 lg:top-[6.25rem]">
+          className={`absolute ${buttonClass} z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-[var(--hero-ink)] bg-[#101820]/70 text-[var(--hero-ink,#e1e0cc)]`}>
           {paused ? <Play aria-hidden size={18} /> : <Pause aria-hidden size={18} />}
         </button>
       )}

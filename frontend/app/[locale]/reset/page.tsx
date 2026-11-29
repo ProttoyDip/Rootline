@@ -3,13 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
-import { AppShell } from "@/components/AppShell";
+import { AuthShell, PasswordField } from "@/components/auth/AuthShell";
 import { ErrorNote, Pill } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 
 export default function ResetPage() {
-  return <AppShell publicPage><Suspense><Reset /></Suspense></AppShell>;
+  return <Suspense><Reset /></Suspense>;
 }
 
 function Reset() {
@@ -30,16 +30,15 @@ function Reset() {
   }
 
   return (
-    <div className="mx-auto grid max-w-md gap-6">
-      <h1 className="text-[1.75rem] font-bold">{t("resetTitle")}</h1>
-      {done ? <p role="status"><Pill tone="safe">{t("done")}</Pill></p> : (
-        <form onSubmit={submit} className="panel grid gap-4 p-5">
-          <div><label htmlFor="password" className="field-label">{t("newPassword")}</label><input id="password" name="password" type="password" required minLength={10} autoComplete="new-password" className="input" /></div>
+    <AuthShell title={t("resetTitle")} art="signup" quote={t("quoteForgot")}>
+      {done ? <p role="status" className="text-center"><Pill tone="safe">{t("done")}</Pill></p> : (
+        <form onSubmit={submit} className="grid gap-5">
+          <PasswordField id="password" label={t("newPassword")} required minLength={10} autoComplete="new-password" />
           <ErrorNote error={error} />
-          <button className="btn btn-primary">{t("save")}</button>
+          <button type="submit" className="btn auth-button">{t("save")}</button>
         </form>
       )}
-      <Link href="/login" className="text-neel">{tl("submit")}</Link>
-    </div>
+      <Link href="/login" className="inline-flex min-h-11 items-center self-center font-semibold text-ink">{tl("submit")}</Link>
+    </AuthShell>
   );
 }

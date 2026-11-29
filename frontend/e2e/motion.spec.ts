@@ -7,7 +7,7 @@ async function login(page: Page) {
   await page.goto("/en/login");
   await page.locator("#email").fill("amina@demo.rootline.test");
   await page.locator("#password").fill(PASSWORD);
-  await page.locator("form button").click();
+  await page.locator("form button[type=submit]").click();
   await page.waitForURL((u) => !u.pathname.endsWith("/login"));
 }
 
@@ -111,4 +111,45 @@ test("evidence figures count once, never move the words around them, and end tru
   await page.evaluate(() => window.scrollTo(0, 0));
   await section.locator("p").last().scrollIntoViewIfNeeded();
   expect(await figures()).toEqual(["63%", "32%", "50,000", "26%"]); // no replay
+});
+
+const mediaWidth = (page: Page) => page.getByTestId("expand-media").evaluate((el) => el.getBoundingClientRect().width);
+
+test("the media grows with the reader's own scrolling, which is never blocked", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en");
+  const section = page.locator(".scroll-expand");
+  const top = await section.evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+  await page.evaluate((y) => window.scrollTo(0, y), top);
+  await page.waitForTimeout(400);
+  const small = await mediaWidth(page);
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(700, 450);
+  for (let i = 0; i < 14; i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(60); }
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 800);
+  await expect.poll(() => mediaWidth(page)).toBeGreaterThan(small * 2);
+});
+
+test("reduced motion: the media is already full and nothing is pinned", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/en");
+  await expect(page.locator(".scroll-expand")).not.toHaveAttribute("data-live", "");
+  await expect(page.locator(".scroll-expand h2")).toHaveText("Far from home, not alone.");
+  expect(await mediaWidth(page)).toBeGreaterThan(1000);
+  await ctx.close();
+});
+
+test("the sign-in screens: password can be shown, Google says it is not set up, back works", async ({ page }) => {
+  await page.goto("/en/login");
+  const password = page.locator("#password");
+  await expect(password).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Show password" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeDisabled();
+  await expect(page.getByText("Google sign-in is not set up yet.")).toBeVisible();
+  await page.getByRole("link", { name: "Forgot your password?" }).click();
+  await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+  await page.getByRole("button", { name: "Back" }).click();
+  await expect(page).toHaveURL(/\/en\/login$/);
 });
