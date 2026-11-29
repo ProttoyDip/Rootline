@@ -18,9 +18,13 @@ function subscribeTheme(cb: () => void) {
   mq.addEventListener("change", cb);
   return () => { mo.disconnect(); mq.removeEventListener("change", cb); };
 }
-/** The page's real paper colour decides: covers the toggle and the system setting. */
+/**
+ * The paper the light sits on decides. The landing page stays light while the system is dark (.landing-light),
+ * so the document's own colour would put dark light behind dark text.
+ */
 function isDark(): boolean {
-  const n = parseInt(getComputedStyle(document.body).getPropertyValue("--paper").trim().slice(1), 16);
+  const page = document.querySelector(".landing-light") ?? document.body;
+  const n = parseInt(getComputedStyle(page).getPropertyValue("--paper").trim().slice(1), 16);
   return ((n >> 16) & 255) + ((n >> 8) & 255) + (n & 255) < 384;
 }
 
@@ -75,7 +79,7 @@ export function ClothWorld({ config, darkConfig, className = "" }: { config: Wor
 
   // The CSS fallback: the same colours as a still gradient. It is what paused, phone-capped and no-WebGL readers see.
   return (
-    <div aria-hidden data-world={on && !paused ? "live" : "still"} className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    <div aria-hidden data-world={on && !paused ? "live" : "still"} data-tone={dark ? "dark" : "light"} className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
       style={{ background: `radial-gradient(120% 90% at 20% 0%, ${active.colorB}, ${active.bgColor} 65%)` }}>
       {client && !paused && (
         <canvas key={`${dark ? "d" : "l"}-${gen}`} ref={ref} className="absolute inset-0 h-full w-full transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />

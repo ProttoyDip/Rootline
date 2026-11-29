@@ -38,7 +38,7 @@ export const DAWN_CONFIG = {
 /** Dawn for the dark theme: night ink warmed toward marigold, so light text stays readable on it. */
 export const DAWN_DARK_CONFIG = {
   ...BREEZE_CONFIG,
-  bgColor: "#0B1418", colorA: "#13191F", colorB: "#221E1C", colorC: "#2C2520", colorD: "#172430",
+  bgColor: "#0A141B", colorA: "#0E1C26", colorB: "#122532", colorC: "#0F202B", colorD: "#172A36",
 };
 
 /**

@@ -69,3 +69,18 @@ test("a door label that wraps on a phone never shows its spare copy", async ({ p
   await door.scrollIntoViewIfNeeded();
   expect(await door.locator(".roll-in").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "0"))).toBe(true);
 });
+
+// The landing page is light while the system is dark, unless the reader picks dark: the light must follow the page.
+for (const [name, stored, tone] of [["a dark system", null, "light"], ["the dark theme picked", "dark", "dark"]] as const) {
+  test(`landing light with ${name} uses ${tone} colours`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: "dark" });
+    if (stored) await ctx.addInitScript((t) => localStorage.setItem("theme", t), stored);
+    const page = await ctx.newPage();
+    await page.goto("/en");
+    const lights = page.locator("[data-world]:not(.dyed-band [data-world])");
+    await expect.poll(() => lights.first().getAttribute("data-tone")).toBe(tone);
+    // every light but the dark band's own, which is one colour in both themes
+    expect(await page.locator("section:not(.dyed-band) [data-world]").evaluateAll((els, t) => els.every((e) => e.getAttribute("data-tone") === t), tone)).toBe(true);
+    await ctx.close();
+  });
+}
