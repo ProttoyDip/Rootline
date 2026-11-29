@@ -117,7 +117,6 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Video hero (poster until a video is in `public/hero/`), word pull-up | `components/landing/VideoHero.tsx`, `HeroVideo.tsx`, `WordsPullUp.tsx` |
 | Notice moment and document lens | `components/landing/NoticeDemo.tsx` |
 | Headline depth | `components/landing/DriftLine.tsx`, `lib/usePointerDepth.ts` |
-| Count-up figures (locale-aware) | `components/landing/CountUp.tsx` |
 | Red-flag marquee | `components/landing/RedFlagMarquee.tsx` |
 | From photo to lawyer | `components/landing/HowStory.tsx` |
 | Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |

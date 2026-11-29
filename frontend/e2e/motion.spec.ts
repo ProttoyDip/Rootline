@@ -78,12 +78,16 @@ test("landing sections are flat, and the bar turns solid past the hero", async (
   await expect(page.locator(".landing-nav")).toHaveAttribute("data-solid", "");
 });
 
-test("an evidence figure counts once and then stays true", async ({ page }) => {
+test("the evidence sentences are still: true figures, no fade, no count", async ({ page }) => {
   await page.goto("/en");
-  const figures = page.locator("section[aria-labelledby=why-h] b");
+  const section = page.locator("section[aria-labelledby=why-h]");
+  const read = () => section.evaluate((el) => ({ text: (el as HTMLElement).innerText, animations: el.getAnimations({ subtree: true }).length }));
+  const before = await read();
   await page.locator("#why-h").scrollIntoViewIfNeeded();
-  await expect.poll(() => figures.first().innerText()).toBe("63%");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator("#why-h").scrollIntoViewIfNeeded();
-  expect(await figures.first().innerText()).toBe("63%"); // no replay through wrong numbers
+  await page.waitForTimeout(400);
+  expect(await read()).toEqual(before);
+  expect(before.animations).toBe(0);
+  expect(before.text).toContain("63%");
+  expect(before.text).toContain("50,000");
+  await expect(section.locator("p").first()).toHaveCSS("opacity", "1");
 });

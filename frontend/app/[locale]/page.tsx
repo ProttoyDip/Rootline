@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoTag, ThemeToggle } from "@/components/Chrome";
 import { CallDemo } from "@/components/landing/CallDemo";
-import { CountUp } from "@/components/landing/CountUp";
 import { CrowdBand } from "@/components/landing/CrowdBand";
 import { DriftLine } from "@/components/landing/DriftLine";
 import { HowStory } from "@/components/landing/HowStory";
@@ -28,8 +27,10 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   const call = await getTranslations("call");
 
   // Figures and links come from PLAN.md's evidence table (E1, E2, E4).
+  // Plain text, never animated: a half-counted statistic is a wrong statistic.
   const n = (value: number, percent = false) => function Figure() {
-    return <b className="font-display text-neel"><CountUp value={value} locale={locale} percent={percent} /></b>;
+    const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG" : locale === "bn" ? "bn-BD" : locale, percent ? { style: "percent" } : {});
+    return <b className="font-display text-neel">{fmt.format(percent ? value / 100 : value)}</b>;
   };
   const from = n(63, true), to = n(32, true), orders = n(50000), cut = n(26, true);
   const evidence = [
@@ -65,8 +66,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         <section aria-labelledby="why-h" className="border-y border-rule bg-paper-raised py-[var(--section-y)]">
           <div className="mx-auto grid max-w-[760px] gap-8 px-5 sm:px-8">
             <h2 id="why-h" className={H2}>{t("evidenceTitle")}</h2>
-            {evidence.map((e, i) => (
-              <p key={e.key} className="text-[clamp(22px,2.4vw,30px)] leading-snug" {...reveal(i * 80)}>
+            {evidence.map((e) => (
+              <p key={e.key} className="text-[clamp(22px,2.4vw,30px)] leading-snug">
                 {e.text}{" "}
                 <a href={e.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center align-middle text-base font-semibold text-neel">{e.source}</a>
               </p>
