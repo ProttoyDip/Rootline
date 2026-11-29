@@ -60,7 +60,7 @@ def test_a_real_address_is_emailed(app_db, smtp) -> None:  # type: ignore[no-unt
     row = _send(app_db, "someone@mailhost.org")
     assert row.status == "sent"
     assert smtp.sent[0]["To"] == "someone@mailhost.org"
-    assert "বিচারক" in smtp.sent[0].get_content()
+    assert "বিচারক" in _part(smtp.sent[0], "plain") and "বিচারক" in _part(smtp.sent[0], "html")
 
 
 @pytest.mark.parametrize("recipient,channel", [("amina@demo.rootline.test", "email"), ("x@example.com", "email"),
@@ -78,5 +78,50 @@ def test_a_mail_server_failure_is_recorded_not_raised(app_db, smtp) -> None:  # 
 
 def test_a_delivered_reset_link_is_not_kept_in_the_database(app_db, smtp) -> None:  # type: ignore[no-untyped-def]
     row = _send(app_db, "someone@mailhost.org", kind="password_reset", body="reset: http://x/reset?token=SECRET123")
-    assert "SECRET123" in smtp.sent[0].get_content()
+    assert "SECRET123" in _part(smtp.sent[0], "plain") and "SECRET123" in _part(smtp.sent[0], "html")
     assert "SECRET123" not in row.body
+
+
+def _part(message, kind):  # type: ignore[no-untyped-def]
+    return message.get_body(preferencelist=(kind,)).get_content()
+
+
+def test_the_email_carries_the_site_design_with_a_button_and_escaped_text(app_db, smtp) -> None:  # type: ignore[no-untyped-def]
+    _send(app_db, "someone@mailhost.org", kind="password_reset", body="Reset:\nhttp://x/en/reset?token=abc&b=1\n<script>x</script>")
+    html = _part(smtp.sent[0], "html")
+    assert "#1d4e6b" in html and "Rootline" in html  # the harbour blue and the name
+    assert 'href="http://x/en/reset?token=abc&amp;b=1"' in html
+    assert "<script>" not in html and "&lt;script&gt;" in html
+
+
+def test_arabic_mail_reads_right_to_left(app_db, smtp) -> None:  # type: ignore[no-untyped-def]
+    with app_db() as db:
+        notifier.send(db, channel="email", recipient="someone@mailhost.org", body="مرحبا", kind="reminder", ref="r",
+                      household_id=None, locale="ar")
+    assert 'dir="rtl"' in _part(smtp.sent[0], "html")
+
+
+def test_a_discreet_message_is_plain_text_with_no_branding(app_db, smtp) -> None:  # type: ignore[no-untyped-def]
+    with app_db() as db:
+        notifier.send(db, channel="email", recipient="someone@mailhost.org", body="Call when free.", kind="reminder",
+                      ref="r", household_id=None, discreet=True)
+    assert not smtp.sent[0].is_multipart() and "Rootline" not in smtp.sent[0].as_string().split("Call")[1]
+    assert smtp.sent[0]["Subject"] == "A message for you"
+
+
+def test_the_reset_mail_is_in_the_persons_language(client, app_db) -> None:  # type: ignore[no-untyped-def]
+    client.post("/auth/forgot", json={"email": "amina@demo.rootline.test"})  # Amina reads Bangla
+    with app_db() as db:
+        row = db.scalar(select(OutboxMessage).where(OutboxMessage.kind == "password_reset"))
+    assert "পাসওয়ার্ড" in row.body and "/bn/reset?token=" in row.body
+
+
+def test_a_reminder_shows_the_court_time_not_utc() -> None:
+    from datetime import UTC, datetime
+
+    from app.models import Deadline
+
+    nine_in_new_york = Deadline(title="Court hearing", kind="hearing", due_at=datetime(2026, 12, 5, 14, 0, tzinfo=UTC),
+                                timezone="America/New_York")
+    body = notifier.reminder_body(nine_in_new_york, "7d", "en")
+    assert "2026-12-05 09:00" in body and "14:00" not in body

@@ -514,7 +514,7 @@ def test_register_forgot_and_reset(client, app_db) -> None:  # type: ignore[no-u
     assert unknown.status_code == known.status_code == 202 and unknown.json() == known.json()  # no account discovery
     with app_db() as db:
         msg = db.scalars(select(OutboxMessage).where(OutboxMessage.kind == "password_reset")).one()
-    token = msg.body.split("token=")[1].split(" ")[0]
+    token = msg.body.split("token=")[1].split()[0]
     assert client.post("/auth/reset", json={"token": token, "password": "a-new-long-pass"}).json()["reset"] is True
     assert client.post("/auth/reset", json={"token": token, "password": "another-pass-1"}).status_code == 400  # single use
     assert client.get("/me").status_code == 401  # old sessions ended
@@ -529,7 +529,7 @@ def test_reset_link_expires(client, app_db) -> None:  # type: ignore[no-untyped-
     client.post("/auth/forgot", json={"email": "amina@demo.rootline.test"})
     with app_db() as db:
         body = db.scalars(select(OutboxMessage).where(OutboxMessage.kind == "password_reset")).one().body
-    token = body.split("token=")[1].split(" ")[0]
+    token = body.split("token=")[1].split()[0]
     clock.freeze(clock.now() + timedelta(minutes=31))
     assert client.post("/auth/reset", json={"token": token, "password": "too-late-pass-1"}).status_code == 400
 

@@ -105,14 +105,26 @@ class ForgotIn(BaseModel):
 
 
 RESET_MINUTES = 30
+RESET_TEXT = {
+    "en": ("Use this link to choose a new password.",
+           "The link works for {minutes} minutes. If you did not ask for this, ignore this message."),
+    "es": ("Use este enlace para elegir una contraseña nueva.",
+           "El enlace funciona durante {minutes} minutos. Si usted no lo pidió, ignore este mensaje."),
+    "bn": ("নতুন পাসওয়ার্ড বেছে নিতে এই লিংকটি ব্যবহার করুন।",
+           "লিংকটি {minutes} মিনিট কাজ করবে। আপনি এটি না চাইলে এই বার্তাটি উপেক্ষা করুন।"),
+    "ht": ("Sèvi ak lyen sa a pou chwazi yon nouvo modpas.",
+           "Lyen an bon pou {minutes} minit. Si se pa ou ki te mande sa, pa okipe mesaj sa a."),
+    "ar": ("استخدم هذا الرابط لاختيار كلمة مرور جديدة.",
+           "يعمل الرابط لمدة {minutes} دقيقة. إذا لم تطلب ذلك، تجاهل هذه الرسالة."),
+}
 
 
-def _mail_reset(email: str, user_id: str, household_id: str | None, body: str) -> None:
+def _mail_reset(email: str, user_id: str, household_id: str | None, body: str, locale: str) -> None:
     from app.db import SessionLocal
 
     with SessionLocal() as db:
         notifier.send(db, channel="email", recipient=email, kind="password_reset", ref=user_id,
-                      household_id=household_id, body=body)
+                      household_id=household_id, body=body, locale=locale)
         db.commit()
 
 
@@ -130,9 +142,10 @@ def forgot(body: ForgotIn, background: BackgroundTasks, db: Session = Depends(ge
         db.add(PasswordReset(token_hash=hashlib.sha256(token.encode()).hexdigest(), user_id=user.id,
                              expires_at=clock.now() + timedelta(minutes=RESET_MINUTES)))
         db.commit()
+        intro, note = RESET_TEXT.get(user.locale, RESET_TEXT["en"])
         background.add_task(_mail_reset, user.email, user.id, user.household_id,
-                            f"Rootline: reset your password at {settings.web_origin}/{user.locale}/reset?token={token} "
-                            f"(valid {RESET_MINUTES} minutes). If you did not ask for this, ignore this message.")
+                            f"Rootline: {intro}\n{settings.web_origin}/{user.locale}/reset?token={token}\n"
+                            f"{note.format(minutes=RESET_MINUTES)}", user.locale)
     return {"sent": True, "message": "If that email has an account, we sent a link to reset the password."}
 
 

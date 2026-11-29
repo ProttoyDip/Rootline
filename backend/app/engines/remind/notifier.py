@@ -12,12 +12,14 @@ import ssl
 from datetime import datetime
 from email.message import EmailMessage
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
-from app.clock import clock
+from app.clock import as_utc, clock
 from app.config import settings
+from app.engines.remind import email_html
 from app.engines.rule import compute
 from app.models import Deadline, EmergencyEvent, OutboxMessage, Reminder, User
 
@@ -46,8 +48,10 @@ def default_channel() -> str:
 
 def reminder_body(deadline: Deadline, offset: str, locale: str) -> str:
     lead = OFFSET_LEAD.get(locale, OFFSET_LEAD["en"])[offset]
-    when = deadline.due_at.isoformat(timespec="minutes") if deadline.due_at else ""
-    return f"Rootline: {lead}: {deadline.title} ({when}). {compute.consequence(deadline.kind, locale)} " \
+    # the clock time at the court, never the stored UTC
+    zone = ZoneInfo(deadline.timezone or "America/New_York")
+    when = as_utc(deadline.due_at).astimezone(zone).strftime("%Y-%m-%d %H:%M") if deadline.due_at else ""
+    return f"Rootline: {lead}: {deadline.title}\n{when}\n{compute.consequence(deadline.kind, locale)}\n" \
            f"{PLAN_QUESTION.get(locale, PLAN_QUESTION['en'])}"
 
 
@@ -84,7 +88,7 @@ def mail_ready() -> bool:
     return bool(settings.smtp_user and settings.smtp_password)
 
 
-def _email(recipient: str, body: str, discreet: bool) -> str:
+def _email(recipient: str, body: str, discreet: bool, kind: str = "update", locale: str = "en") -> str:
     """Send one message. Returns the outbox status; never raises."""
     if not mail_ready() or recipient.lower().endswith(NO_MAIL):
         return "simulated"
@@ -92,8 +96,10 @@ def _email(recipient: str, body: str, discreet: bool) -> str:
         message = EmailMessage()
         message["From"] = settings.smtp_from or settings.smtp_user
         message["To"] = recipient
-        message["Subject"] = "A message for you" if discreet else "Rootline"
+        message["Subject"] = "A message for you" if discreet else f"Rootline: {email_html.heading(kind, locale)}"
         message.set_content(body)
+        if not discreet:  # a discreet message stays plain: no name or colours to recognise over a shoulder
+            message.add_alternative(email_html.render(body, kind, locale), subtype="html")
         with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=10) as server:
             server.starttls(context=ssl.create_default_context())
             server.login(settings.smtp_user, settings.smtp_password)
@@ -105,9 +111,9 @@ def _email(recipient: str, body: str, discreet: bool) -> str:
 
 
 def send(db: Session, *, channel: str, recipient: str, body: str, kind: str, ref: str | None,
-         household_id: str | None, discreet: bool = False) -> OutboxMessage:
+         household_id: str | None, discreet: bool = False, locale: str = "en") -> OutboxMessage:
     if channel == "email":
-        status = _email(recipient, body, discreet)
+        status = _email(recipient, body, discreet, kind, locale)
     else:
         status = "sent" if channel == "in_app" else "simulated"
     if kind == "password_reset" and status == "sent":
@@ -139,7 +145,7 @@ def tick(db: Session, now: datetime | None = None) -> dict[str, int]:
         try:
             address = owner.email if r.channel == "email" else owner.phone or owner.email
             msg = send(db, channel=r.channel, recipient=address, body=reminder_body(d, r.offset, owner.locale),
-                       kind="reminder", ref=r.id, household_id=d.household_id)
+                       kind="reminder", ref=r.id, household_id=d.household_id, locale=owner.locale)
             if msg.status == "failed":  # mail server down: try again next tick
                 r.status = "scheduled"
                 failed += 1
