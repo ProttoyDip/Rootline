@@ -19,8 +19,8 @@ from app.db import get_db
 from app.engines.remind import notifier
 from app.features.common import bad_request
 from app.models import (
-    ChatMessage,
     AuditLog,
+    ChatMessage,
     CoachSession,
     Credential,
     Deadline,

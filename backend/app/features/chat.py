@@ -124,7 +124,8 @@ def send(body: ChatIn, db: Session = Depends(get_db), user: User = Depends(requi
     locale = body.locale if body.locale in LANGUAGES else (user.locale if user.locale in LANGUAGES else "en")
     mine = ChatMessage(household_id=hh.id, sender="family", author_id=user.id, kind="message", text=text)
 
-    reply, sources, kind = "", [], ""
+    reply, kind = "", ""
+    sources: list[dict[str, str]] = []
     if is_emergency(text) and not body.to_rep:
         kind = "emergency"  # only holding the face sends an alert
     elif body.to_rep or is_sensitive(text):

@@ -16,8 +16,8 @@ from app.auth.deps import STAFF, case_for, not_found, require, staff_households
 from app.clock import as_utc, clock
 from app.db import get_db
 from app.engines.route.summary import Fact, compose
-from app.features.common import bad_request, refresh_review, unavailable
 from app.features.chat import message_dict
+from app.features.common import bad_request, refresh_review, unavailable
 from app.models import Case, ChatMessage, Deadline, Document, ReviewItem, RuleChange, RuleOverride, User
 from app.search.tavily import search
 

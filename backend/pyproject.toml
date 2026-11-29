@@ -18,4 +18,5 @@ warn_unused_ignores = false
 [tool.ruff.lint.per-file-ignores]
 "app/features/*.py" = ["E501"]
 "app/seed.py" = ["E501"]
+"app/engines/remind/email_html.py" = ["E501"]  # inline-styled HTML and translated strings
 "tests/*.py" = ["E501"]
