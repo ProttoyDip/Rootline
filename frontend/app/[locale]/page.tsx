@@ -6,6 +6,7 @@ import { CountUp } from "@/components/landing/CountUp";
 import { CrowdBand } from "@/components/landing/CrowdBand";
 import { DriftLine } from "@/components/landing/DriftLine";
 import { HowStory } from "@/components/landing/HowStory";
+import { LandingNav } from "@/components/landing/LandingNav";
 import { NoticeDemo } from "@/components/landing/NoticeDemo";
 import { RedFlagMarquee } from "@/components/landing/RedFlagMarquee";
 import { RollDoors } from "@/components/landing/RollDoors";
@@ -41,6 +42,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   return (
     <div className="landing landing-light">
       <a className="skip" href="#main">{tc("skip")}</a>
+      <LandingNav />
+
       <main id="main">
         <VideoHero />
 
@@ -74,7 +77,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section id="how" aria-labelledby="how-h" className="relative isolate border-t border-rule py-[var(--section-y)]">
+        <section id="how" aria-labelledby="how-h" className="relative isolate py-[var(--section-y)]">
           <Breeze />
           <div className={WRAP}>
             <h2 id="how-h" className={H2}>{t("howTitle")}</h2>

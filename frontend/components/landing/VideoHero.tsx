@@ -17,16 +17,6 @@ export async function VideoHero() {
   const t = await getTranslations("videoHero");
   const tl = await getTranslations("landing");
   const files = { webm1080: has("alone-1080.webm"), mp41080: has("alone-1080.mp4"), mp4720: has("alone-720.mp4") };
-  const nav = [
-    { label: t("navFamilies"), href: "/home" },
-    { label: t("navLegal"), href: "/pro" },
-    { label: t("navEmployers"), href: "/employer" },
-    { label: t("navHow"), href: "#how" },
-    { label: t("navLanguages"), href: "#languages" },
-    { label: tl("signIn"), href: "/login" },
-  ];
-  const link = "inline-flex min-h-11 items-center px-2.5 text-[14px] font-semibold text-[var(--hero-ink)] opacity-80 no-underline hover:opacity-100 focus-visible:opacity-100 sm:px-3.5";
-
   return (
     <section aria-labelledby="hero-h" className="video-hero h-[100svh] min-h-[640px] md:p-3">
       <div className="relative isolate h-full w-full overflow-hidden rounded-[16px] bg-[#0b2233] text-[var(--hero-ink)] md:rounded-[32px]">
@@ -36,18 +26,9 @@ export async function VideoHero() {
           <img src="/hero/alone-poster.webp" alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         <HeroVideo files={files} />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-black/10 via-35% to-black/65" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.35),rgb(0_0_0/0.1)_35%,rgb(0_0_0/0.68)_72%,rgb(0_0_0/0.75))]" />
         <div aria-hidden className="grain pointer-events-none absolute inset-0" />
 
-        <nav aria-label={t("navLabel")} className="absolute inset-x-0 top-0 z-10 flex justify-center px-2">
-          <ul className="flex max-w-full flex-wrap justify-center rounded-b-[18px] bg-[#101820] px-2 md:rounded-b-[24px] md:px-4">
-            {nav.map((n) => (
-              <li key={n.href}>
-                {n.href.startsWith("#") ? <a href={n.href} className={link}>{n.label}</a> : <Link href={n.href} className={link}>{n.label}</Link>}
-              </li>
-            ))}
-          </ul>
-        </nav>
 
         <div className="absolute inset-x-0 bottom-0 z-10 grid items-end gap-x-6 gap-y-5 px-4 pb-6 sm:px-8 lg:grid-cols-12 lg:pb-8">
           <h1 id="hero-h" className="min-w-0 lg:col-span-8">

@@ -384,7 +384,24 @@ html.motion-ok .helper-eye { animation: helper-blink 5.4s ease-in-out infinite; 
 @keyframes helper-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.12); } }
 
 /* ---------- video hero (dark video in both themes) ---------- */
-.video-hero { --hero-ink: #e1e0cc; }
+.video-hero, .landing-nav { --hero-ink: #e1e0cc; }
+
+/* the floating landing bar: one ink look over the dark hero and the light page */
+.landing-nav { position: fixed; inset-inline: 0; top: 0.75rem; z-index: 40; padding-inline: 0.75rem; color: var(--hero-ink); }
+@media (min-width: 768px) { .landing-nav { top: 1.5rem; padding-inline: 1.5rem; } }
+.landing-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem; border-radius: 999px; font-size: 15px; font-weight: 500; color: rgb(225 224 204 / 0.82); text-decoration: none; }
+.landing-link:hover, .landing-link:focus-visible { color: var(--hero-ink); background: rgb(255 255 255 / 0.08); }
+.landing-nav .input, .landing-nav button.rounded-chip, .landing-icon {
+  min-height: 44px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 999px; background-color: transparent; color: var(--hero-ink);
+}
+.landing-nav .input { font-size: 14px; padding-inline: 0.75rem; }
+.landing-nav .input option { color: #101820; }
+.landing-icon { display: inline-flex; width: 44px; align-items: center; justify-content: center; cursor: pointer; }
+@media (min-width: 1024px) { .landing-nav .landing-menu-btn { display: none; } }
+.landing-nav :focus-visible { outline-color: var(--hero-ink); }
+.hero-stitch-mini { background: repeating-linear-gradient(90deg, var(--hero-ink) 0 6px, transparent 6px 10px); opacity: 0.6; }
+.landing-menu { position: fixed; inset: 5.5rem 0.75rem auto 0.75rem; width: auto; margin: 0; padding: 1rem; border: 1px solid rgb(255 255 255 / 0.15); border-radius: 24px; background: #101820; color: var(--hero-ink); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7); }
+html.motion-ok .landing-menu:popover-open { animation: page-in 200ms var(--ease-out-quint); }
 .grain { opacity: 0.07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 @keyframes pull-up { from { opacity: 0.01; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 .pull-up > span > span { display: inline-block; }

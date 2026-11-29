@@ -656,8 +656,10 @@
     "navHow": "Kijan sa mache",
     "navLanguages": "Lang",
     "lead": "Lwen lakay ou, ou pa poukont ou. Rootline kenbe dat ou, papye ou ak moun pa ou nan yon sèl kote ki an sekirite, ak yon vrè avoka dèyè chak repons.",
-    "scene": "Yon moun chita poukont li nan yon ti chanm lwen lakay li.",
+    "scene": "Yon moun chita poukont li ak yon òdinatè sou yon falèz anwo nwaj yo, lwen lakay li.",
     "pause": "Kanpe videyo a",
-    "play": "Jwe videyo a"
+    "play": "Jwe videyo a",
+    "menu": "Meni",
+    "closeMenu": "Fèmen meni an"
   }
 }

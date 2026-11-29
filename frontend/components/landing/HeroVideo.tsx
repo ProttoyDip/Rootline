@@ -41,11 +41,15 @@ export function HeroVideo({ files }: { files: Files }) {
       } else v.pause();
     };
     const io = new IntersectionObserver(([e]) => { near = !!e?.isIntersecting; sync(); }, { threshold: 0.25 });
-    // one frame after paint, so the video never competes with the first render
-    const raf = requestAnimationFrame(() => io.observe(v));
+    // after load and an idle moment, so downloading and decoding never compete with the page becoming usable
+    let timer = 0;
+    const start = () => { timer = window.setTimeout(() => io.observe(v), 1200); };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
     document.addEventListener("visibilitychange", sync);
     return () => {
-      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+      window.removeEventListener("load", start);
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
       v.pause();
@@ -61,7 +65,7 @@ export function HeroVideo({ files }: { files: Files }) {
       {!reducedByOs && (
         <button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}
           aria-label={paused ? t("play") : t("pause")} title={paused ? t("play") : t("pause")}
-          className="absolute end-3 top-[6.75rem] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-[var(--hero-ink)] bg-[#101820]/70 text-[var(--hero-ink)] lg:end-5 lg:top-5">
+          className="absolute end-3 top-[5.5rem] z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-[var(--hero-ink)] bg-[#101820]/70 text-[var(--hero-ink)] lg:end-5 lg:top-[6.25rem]">
           {paused ? <Play aria-hidden size={18} /> : <Pause aria-hidden size={18} />}
         </button>
       )}

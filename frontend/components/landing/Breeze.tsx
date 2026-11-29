@@ -10,7 +10,9 @@ const TONES = {
 /** A slow light behind a whole section (the section needs `relative isolate`). Landing-like pages only. */
 export function Breeze({ tone = "harbour" }: { tone?: keyof typeof TONES }) {
   const [config, dark] = TONES[tone];
-  return <ClothWorld config={config} darkConfig={dark} className="-z-10" />;
+  // light tones fade in and out, so neighbouring sections blend instead of meeting at a hard edge
+  const blend = tone === "dye" ? "" : " [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]";
+  return <ClothWorld config={config} darkConfig={dark} className={`-z-10${blend}`} />;
 }
 
 /** The light behind a page's head only, fading before the reading column. Parent: `relative isolate`. */

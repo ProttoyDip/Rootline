@@ -56,9 +56,27 @@ test("Arabic: the page mirrors, the brand word stays left to right", async ({ pa
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("#hero-h > span").first()).toHaveAttribute("dir", "ltr");
-  const first = await page.locator(".video-hero nav li").first().boundingBox();
-  const second = await page.locator(".video-hero nav li").nth(1).boundingBox();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const first = await page.locator(".landing-nav header li, .landing-nav li").first().boundingBox();
+  const second = await page.locator(".landing-nav li").nth(1).boundingBox();
   expect(first!.x).toBeGreaterThan(second!.x); // reads from the right
   const arrow = page.locator(".video-hero .hero-cta svg").first();
   expect(await arrow.evaluate((el) => getComputedStyle(el).transform)).toContain("-1");
+});
+
+test("on a phone the menu opens, holds the links and closes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/en");
+  const menu = page.locator("#landing-menu");
+  await expect(menu).toBeHidden();
+  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await expect(menu.getByRole("link", { name: "Legal teams" })).toBeVisible();
+  await menu.getByRole("link", { name: "How it works" }).click();
+  await expect(menu).toBeHidden();
+});
+
+test("the bar stays reachable after scrolling", async ({ page }) => {
+  await page.goto("/en");
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect(page.locator(".landing-nav").getByRole("link", { name: "Sign in" })).toBeInViewport();
 });

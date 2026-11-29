@@ -656,8 +656,10 @@
     "navHow": "How it works",
     "navLanguages": "Languages",
     "lead": "Far from home, you are not alone. Rootline keeps your dates, your papers and your people in one safe place, with a real lawyer behind every answer.",
-    "scene": "A person sits alone in a small room far from home.",
+    "scene": "A person sits alone with a laptop on a high ledge above the clouds, far from home.",
     "pause": "Pause video",
-    "play": "Play video"
+    "play": "Play video",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
   }
 }

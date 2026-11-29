@@ -32,7 +32,7 @@ export const BREEZE_DARK_CONFIG = {
 /** The warm turn of the breeze, for alternate landing sections: dawn light on the paper, marigold only as a hint. */
 export const DAWN_CONFIG = {
   ...BREEZE_CONFIG,
-  bgColor: "#F6F2EA", colorA: "#F2EADC", colorB: "#EDE1CC", colorC: "#E6EEF0", colorD: "#F3F6F5",
+  bgColor: "#F1F5F5", colorA: "#E9F0F2", colorB: "#DFEBF0", colorC: "#EEF2F1", colorD: "#F3F6F5",
 };
 
 /** Dawn for the dark theme: night ink warmed toward marigold, so light text stays readable on it. */

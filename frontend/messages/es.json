@@ -656,8 +656,10 @@
     "navHow": "Cómo funciona",
     "navLanguages": "Idiomas",
     "lead": "Lejos de casa, no está solo. Rootline guarda sus fechas, sus papeles y su gente en un lugar seguro, con un abogado de verdad detrás de cada respuesta.",
-    "scene": "Una persona está sentada sola en un cuarto pequeño, lejos de casa.",
+    "scene": "Una persona está sentada sola con una computadora en un risco sobre las nubes, lejos de casa.",
     "pause": "Pausar video",
-    "play": "Reproducir video"
+    "play": "Reproducir video",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú"
   }
 }
