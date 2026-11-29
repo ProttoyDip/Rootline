@@ -384,11 +384,9 @@ def test_shortfall_and_complaint_is_only_a_draft(login, app_db) -> None:  # type
 
 # ---------- 17. Privacy Vault ----------
 def test_delete_requires_export_first_then_removes_everything(login, app_db) -> None:  # type: ignore[no-untyped-def]
-    from app.models import Deadline, Document, Household, Person
-
     from datetime import date
 
-    from app.models import Absence, AuthSession, Employment, PasswordReset, User
+    from app.models import Absence, AuthSession, Deadline, Document, Employment, Household, PasswordReset, Person, User
 
     c = login("immigrant")
     hid = c.get("/me").json()["household_id"]
