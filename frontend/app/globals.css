@@ -397,7 +397,8 @@ html.motion-ok .helper-eye { animation: helper-blink 5.4s ease-in-out infinite; 
   min-height: 44px; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 999px; background-color: transparent; color: var(--hero-ink);
 }
 .landing-nav .input { font-size: 14px; padding-inline: 0.75rem; }
-.landing-nav .input option { color: #101820; }
+/* the opened list is drawn by the system: give it its own pair, or it inherits the bar's text onto a light or dark sheet */
+.landing-nav .input option { background-color: #101820; color: var(--hero-ink); }
 .landing-icon { display: inline-flex; width: 44px; align-items: center; justify-content: center; cursor: pointer; }
 @media (min-width: 1024px) { .landing-nav .landing-menu-btn { display: none; } }
 .landing-nav :focus-visible { outline-color: var(--hero-ink); }

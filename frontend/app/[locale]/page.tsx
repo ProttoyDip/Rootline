@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DemoTag, ThemeToggle } from "@/components/Chrome";
+import { Breeze, HeadBreeze } from "@/components/landing/Breeze";
 import { CallDemo } from "@/components/landing/CallDemo";
+import { CountUp } from "@/components/landing/CountUp";
 import { CrowdBand } from "@/components/landing/CrowdBand";
 import { DriftLine } from "@/components/landing/DriftLine";
 import { HowStory } from "@/components/landing/HowStory";
@@ -27,10 +29,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   const call = await getTranslations("call");
 
   // Figures and links come from PLAN.md's evidence table (E1, E2, E4).
-  // Plain text, never animated: a half-counted statistic is a wrong statistic.
   const n = (value: number, percent = false) => function Figure() {
-    const fmt = new Intl.NumberFormat(locale === "ar" ? "ar-EG" : locale === "bn" ? "bn-BD" : locale, percent ? { style: "percent" } : {});
-    return <b className="font-display text-neel">{fmt.format(percent ? value / 100 : value)}</b>;
+    return <b className="font-display text-neel"><CountUp value={value} locale={locale} percent={percent} /></b>;
   };
   const from = n(63, true), to = n(32, true), orders = n(50000), cut = n(26, true);
   const evidence = [
@@ -50,7 +50,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         {/* "And here are all the people around you" */}
         <CrowdBand pauseLabel={t("pause")} playLabel={t("play")} />
 
-        <section aria-labelledby="promise-h">
+        <section aria-labelledby="promise-h" className="relative isolate">
+          <HeadBreeze />
           <div className={`${WRAP} grid items-center gap-10 py-[var(--section-y)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]`}>
             <div className="min-w-0">
               <h2 id="promise-h" className="font-display text-[clamp(34px,4.2vw,54px)] leading-[1.08]">
@@ -63,11 +64,12 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section aria-labelledby="why-h" className="border-y border-rule bg-paper-raised py-[var(--section-y)]">
+        <section aria-labelledby="why-h" className="relative isolate py-[var(--section-y)]">
+          <Breeze tone="dawn" />
           <div className="mx-auto grid max-w-[760px] gap-8 px-5 sm:px-8">
             <h2 id="why-h" className={H2}>{t("evidenceTitle")}</h2>
-            {evidence.map((e) => (
-              <p key={e.key} className="text-[clamp(22px,2.4vw,30px)] leading-snug">
+            {evidence.map((e, i) => (
+              <p key={e.key} className="text-[clamp(22px,2.4vw,30px)] leading-snug" {...reveal(i * 80)}>
                 {e.text}{" "}
                 <a href={e.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center align-middle text-base font-semibold text-neel">{e.source}</a>
               </p>
@@ -75,7 +77,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section id="how" aria-labelledby="how-h" className="py-[var(--section-y)]">
+        <section id="how" aria-labelledby="how-h" className="relative isolate py-[var(--section-y)]">
+          <Breeze />
           <div className={WRAP}>
             <h2 id="how-h" className={H2}>{t("howTitle")}</h2>
             <HowStory locale={locale} />
@@ -84,7 +87,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
 
         <RedFlagMarquee />
 
-        <section aria-labelledby="call-h" className="dyed-band py-[var(--section-y)]">
+        <section aria-labelledby="call-h" className="dyed-band relative isolate py-[var(--section-y)]">
+          <Breeze tone="dye" />
           <div className={`${WRAP} grid items-start gap-10 lg:grid-cols-2`}>
             <div className="grid min-w-0 gap-4">
               <h2 id="call-h" className={H2}>{call("title")}</h2>
@@ -94,7 +98,8 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           </div>
         </section>
 
-        <section aria-labelledby="who-h" className="bg-paper-raised py-[var(--section-y)]">
+        <section aria-labelledby="who-h" className="relative isolate py-[var(--section-y)]">
+          <Breeze tone="dawn" />
           <div className={`${WRAP} grid gap-8`}>
             <h2 id="who-h" className={H2}>{t("whoFor")}</h2>
             <RollDoors

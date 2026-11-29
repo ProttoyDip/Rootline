@@ -70,24 +70,45 @@ test("a door label that wraps on a phone never shows its spare copy", async ({ p
   expect(await door.locator(".roll-in").evaluateAll((els) => els.every((e) => getComputedStyle(e).opacity === "0"))).toBe(true);
 });
 
-test("landing sections are flat, and the bar turns solid past the hero", async ({ page }) => {
+test("the bar turns solid past the hero", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.locator("main [data-world]")).toHaveCount(0);
   await expect(page.locator(".landing-nav")).not.toHaveAttribute("data-solid", "");
   await page.locator("#why-h").scrollIntoViewIfNeeded();
   await expect(page.locator(".landing-nav")).toHaveAttribute("data-solid", "");
 });
 
-test("the evidence sentences are still: true figures, no fade, no count", async ({ page }) => {
+// The landing page is light while the system is dark, unless the reader picks dark: the light must follow the page.
+for (const [name, stored, tone] of [["a dark system", null, "light"], ["the dark theme picked", "dark", "dark"]] as const) {
+  test(`landing light with ${name} uses ${tone} colours`, async ({ browser }) => {
+    const ctx = await browser.newContext({ colorScheme: "dark" });
+    if (stored) await ctx.addInitScript((v) => localStorage.setItem("theme", v), stored);
+    const page = await ctx.newPage();
+    await page.goto("/en");
+    const lights = page.locator("section:not(.dyed-band) [data-world]");
+    await expect.poll(() => lights.first().getAttribute("data-tone")).toBe(tone);
+    expect(await lights.evaluateAll((els, v) => els.every((x) => x.getAttribute("data-tone") === v), tone)).toBe(true);
+    await ctx.close();
+  });
+}
+
+test("the language list on the landing bar is readable", async ({ page }) => {
+  await page.goto("/en");
+  const option = page.locator(".landing-nav .input option").first();
+  await expect(option).toHaveCSS("background-color", "rgb(16, 24, 32)");
+  await expect(option).toHaveCSS("color", "rgb(225, 224, 204)");
+});
+
+test("evidence figures count once, never move the words around them, and end true", async ({ page }) => {
   await page.goto("/en");
   const section = page.locator("section[aria-labelledby=why-h]");
-  const read = () => section.evaluate((el) => ({ text: (el as HTMLElement).innerText, animations: el.getAnimations({ subtree: true }).length }));
-  const before = await read();
-  await page.locator("#why-h").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(400);
-  expect(await read()).toEqual(before);
-  expect(before.animations).toBe(0);
-  expect(before.text).toContain("63%");
-  expect(before.text).toContain("50,000");
-  await expect(section.locator("p").first()).toHaveCSS("opacity", "1");
+  const widths = () => section.locator("p b").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+  const figures = () => section.locator("p b span span[aria-hidden]").allInnerTexts();
+  const before = await widths();
+  await section.locator("p").last().scrollIntoViewIfNeeded(); // a figure counts when it is seen
+  await page.waitForTimeout(900);
+  expect(await widths()).toEqual(before);
+  await expect.poll(figures).toEqual(["63%", "32%", "50,000", "26%"]);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await section.locator("p").last().scrollIntoViewIfNeeded();
+  expect(await figures()).toEqual(["63%", "32%", "50,000", "26%"]); // no replay
 });

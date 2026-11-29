@@ -117,6 +117,7 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Video hero (poster until a video is in `public/hero/`), word pull-up | `components/landing/VideoHero.tsx`, `HeroVideo.tsx`, `WordsPullUp.tsx` |
 | Notice moment and document lens | `components/landing/NoticeDemo.tsx` |
 | Headline depth | `components/landing/DriftLine.tsx`, `lib/usePointerDepth.ts` |
+| Count-up figures: once, fixed width (locale-aware) | `components/landing/CountUp.tsx` |
 | Red-flag marquee | `components/landing/RedFlagMarquee.tsx` |
 | From photo to lawyer | `components/landing/HowStory.tsx` |
 | Reminder call, labelled "Planned" | `components/landing/CallDemo.tsx` |
@@ -124,7 +125,7 @@ Token **names** are the master's, so its components work unchanged. **Values** l
 | Ask companion | `components/HelperMark.tsx`, `components/world/World.tsx` |
 | Root line growth (the one celebration) | `components/RootLine.tsx` |
 
-Owner decision (2026-11-29): the landing sections use flat bands, not the breeze; the moving light smudged the text and banded between sections. It remains on Credits and behind Ask.
+Owner decision (2026-11-29): the breeze stays behind the landing sections. In the dark theme its colours sit close to the paper, so it reads as a glow rather than patches.
 
 ## Anti-slop list (fail the review if any appear)
 - gradient blobs, mesh backgrounds (the slow breeze light above is the one exception), glassmorphism
