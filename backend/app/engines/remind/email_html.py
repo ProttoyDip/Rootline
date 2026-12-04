@@ -69,12 +69,15 @@ def render(body: str, kind: str, locale: str) -> str:
     title = escape(heading(kind, locale))
     return f"""<!doctype html>
 <html lang="{locale}" dir="{direction}">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{title}</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>{title}</title></head>
 <body style="margin:0;padding:0;background:{PAPER};font-family:{FONT};color:{INK}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{PAPER}">
 <tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="{direction}" style="max-width:560px;background:{CARD};border:1px solid {RULE};border-radius:20px;overflow:hidden">
-<tr><td bgcolor="{HARBOUR}" style="background:{HARBOUR};background-image:linear-gradient(150deg,#133753,{HARBOUR} 55%,#081a27);padding:28px 32px;text-align:{side}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="{direction}"
+ style="max-width:560px;background:{CARD};border:1px solid {RULE};border-radius:20px;overflow:hidden">
+<tr><td bgcolor="{HARBOUR}"
+ style="background:{HARBOUR};background-image:linear-gradient(150deg,#133753,{HARBOUR} 55%,#081a27);padding:28px 32px;text-align:{side}">
 <div style="font-size:24px;font-weight:700;color:{HARBOUR_INK}">Rootline</div>
 <div style="display:inline-block;width:72px;border-top:3px dashed {HARBOUR_STITCH};margin-top:8px;font-size:0;line-height:0">&nbsp;</div>
 </td></tr>
@@ -83,11 +86,15 @@ def render(body: str, kind: str, locale: str) -> str:
 {text}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr>
 <td bgcolor="{NEEL}" style="background:{NEEL};border-radius:10px">
-<a href="{href}" style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">{escape(label)}</a>
+<a href="{href}"
+ style="display:inline-block;padding:14px 26px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">{escape(label)}</a>
 </td></tr></table>
 {fallback}
 </td></tr>
-<tr><td style="padding:18px 32px 26px;border-top:1px solid {RULE};text-align:{side};font-size:13px;line-height:1.5;color:{SOFT}">{escape(words["footer"])}</td></tr>
+<tr>
+<td style="padding:18px 32px 26px;border-top:1px solid {RULE};text-align:{side};
+ font-size:13px;line-height:1.5;color:{SOFT}">{escape(words["footer"])}</td>
+</tr>
 </table>
 </td></tr>
 </table>
